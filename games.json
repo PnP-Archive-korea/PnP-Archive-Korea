@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-28T22:27:28.091Z",
-  "count": 263,
+  "generatedAt": "2026-11-29T02:53:46.578Z",
+  "count": 264,
   "facets": {
     "playtime": [
       "120분 이상",
@@ -115,6 +115,50 @@
     ]
   },
   "games": [
+    {
+      "id": "427aa7a1591180a2bc5df3e87b5a9d79",
+      "slug": "monster-inside-me-427aa7",
+      "ko": "몬스터 인사이드 미",
+      "en": "Monster Inside Me",
+      "author": "Dmitry Wigandt",
+      "desc": "《Monster Inside Me》는 금연에 도전하는 사람의 역할을 맡는 1인용 카드게임입니다. 플레이어는 금연을 방해하는 마음속 함정과 변명, 유혹, 여러 생각에 맞서게 됩니다.\n\n중독은 사람의 내면에 자리 잡은 괴물로 표현됩니다. 이 괴물은 끊임없이 함정을 만들어 내고, 그것이 자신의 생각이라고 믿게 만듭니다. 하지만 실제로는 중독이 만들어 낸 또 하나의 함정일 뿐입니다.",
+      "players": "1명",
+      "playersMin": 1,
+      "playersMax": 1,
+      "playtime": "30분 이하",
+      "age": "",
+      "mech": [
+        "덱빌딩",
+        "솔로/솔로테어 게임",
+        "자원 관리",
+        "다중 사용 카드"
+      ],
+      "theme": [
+        "현대",
+        "카드게임"
+      ],
+      "price": "무료",
+      "year": 2026,
+      "lang": [
+        "한국어"
+      ],
+      "url": "https://boardlife.co.kr/bbs_detail.php?tb=info_files&bbs_num=13780&view=new",
+      "infoUrl": "https://boardgamegeek.com/thread/3723673",
+      "playUrl": "https://playingcards.io/yan5ra",
+      "origin": "해외 번역",
+      "translator": "ingg",
+      "components": [
+        "큐브·토큰·미플"
+      ],
+      "thumb": "/assets/thumbs/monster-inside-me-427aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/monster-inside-me-427aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/monster-inside-me-427aa7-raw.webp",
+      "grad": "linear-gradient(135deg,#8C4A5B,#C4818F)",
+      "icon": "🏙️",
+      "createdAt": "2026-11-29T02:46:00.000Z",
+      "updatedAt": "2026-11-29T02:53:00.000Z",
+      "publishedAt": "2026-11-29T02:53:43.952Z"
+    },
     {
       "id": "425aa7a1591181aa9818da75e76b3de6",
       "slug": "low-wins-425aa7",
