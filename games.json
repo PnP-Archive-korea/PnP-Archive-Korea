@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-11-30T14:58:31.931Z",
-  "count": 264,
+  "generatedAt": "2026-12-01T03:01:34.108Z",
+  "count": 265,
   "facets": {
     "playtime": [
       "120분 이상",
@@ -115,6 +115,48 @@
     ]
   },
   "games": [
+    {
+      "id": "429aa7a1591180428704c3d42f7d7445",
+      "slug": "matching-socks-429aa7",
+      "ko": "양말 맞추기",
+      "en": "Matching socks",
+      "author": "D. Teuber",
+      "desc": "빨래가 다 끝났습니다. 이제 건조기에서 빨래를 꺼내 양말 짝을 맞출 시간입니다!",
+      "players": "1명",
+      "playersMin": 1,
+      "playersMax": 1,
+      "playtime": "30분 이하",
+      "age": "8세 이상",
+      "mech": [
+        "퍼즐 풀이",
+        "그리드 이동",
+        "인핸드",
+        "솔로/솔로테어 게임"
+      ],
+      "theme": [
+        "퍼즐",
+        "현대"
+      ],
+      "price": "무료",
+      "year": 2025,
+      "lang": [
+        "한국어"
+      ],
+      "url": "https://www.dropbox.com/scl/fo/p0ycdmfk2f3it8eu1e4jt/AK8Xw4NRoGSDcnHvB0bO9TA?rlkey=5dzg2gzdvqjdxn1zo3cv5548s&st=d5w4odf8&dl=0",
+      "infoUrl": "https://boardgamegeek.com/thread/3494402",
+      "playUrl": "https://playingcards.io/ju78uw",
+      "origin": "해외 번역",
+      "translator": "정성훈",
+      "components": [],
+      "thumb": "/assets/thumbs/matching-socks-429aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/matching-socks-429aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/matching-socks-429aa7-raw.webp",
+      "grad": "linear-gradient(135deg,#2E3A4E,#5B6E8C)",
+      "icon": "🎲",
+      "createdAt": "2026-12-01T02:34:00.000Z",
+      "updatedAt": "2026-12-01T02:55:00.000Z",
+      "publishedAt": "2026-12-01T03:01:32.167Z"
+    },
     {
       "id": "427aa7a1591180a2bc5df3e87b5a9d79",
       "slug": "monster-inside-me-427aa7",
