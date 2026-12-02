@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>댓글 관리 · PnP 아카이브 KOREA</title>
+<!--
+  운영자 전용 댓글 관리 화면 (2026-12-02)
+  - 접근 제어는 Firestore 보안 규칙이 합니다. 이 페이지 주소가 알려져도 운영자(admins/{uid} 문서가 있는 계정)가 아니면 삭제·차단이 되지 않습니다.
+  - AI 일일 검토 보고서의 링크(admin.html#ids=댓글ID,댓글ID)로 열면 표시된 댓글이 맨 위에 선택된 채로 나옵니다.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Outfit:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#F1F3E8;--surface:#FBFCF5;--surface-2:#E6EBD6;--ink:#1B2410;--ink-soft:#3F4A2B;--muted:#5C6747;--line:#D9DEC8;--line-strong:#B9C2A0;--brand:#314D03;--brand-mid:#476814;--brand-hi:#5F8426;--on-brand:#F6F1E2;--gold:#F9B365;--gold-deep:#A85F1A}
+@media (prefers-color-scheme:dark){:root{--bg:#10160B;--surface:#182112;--surface-2:#222D19;--ink:#ECEFE0;--ink-soft:#C6CEB0;--muted:#A3AD8C;--line:#2C3823;--line-strong:#43532C;--brand:#9DC45A;--brand-mid:#B5D57E;--brand-hi:#B3D47A;--on-brand:#14200A;--gold-deep:#F2A65A}}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Noto Sans KR",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all}
+a{color:inherit}
+[hidden]{display:none!important}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;max-width:1080px;margin:0 auto;padding:20px 24px}
+.top h1{font-size:22px;font-weight:900;letter-spacing:-.03em;margin-right:auto}
+.top h1 a{text-decoration:none;color:var(--muted);font-weight:700;font-size:15px;margin-right:6px}
+main{max-width:1080px;margin:0 auto;padding:0 24px 80px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 16px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;position:sticky;top:8px;z-index:5}
+.bar .sum{margin-right:auto;font-size:14px;color:var(--muted)}
+select,.b{height:38px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;padding:0 14px;cursor:pointer}
+.b{font-weight:700}
+.b.danger{background:#B83A36;border-color:#B83A36;color:#fff}
+.b:disabled{opacity:.45;cursor:default}
+.msg{padding:28px;border-radius:16px;background:var(--surface);border:1px dashed var(--line-strong);color:var(--ink-soft)}
+.msg code{font-family:ui-monospace,monospace;background:var(--surface-2);padding:2px 6px;border-radius:6px;user-select:all}
+.msg ol{margin:10px 0 0 20px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;vertical-align:top;padding:11px 12px;font-size:14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:12.5px;color:var(--muted);font-weight:500;background:var(--surface-2)}
+td.c{width:34px}
+td.c input{width:17px;height:17px;accent-color:#B83A36}
+td.when{white-space:nowrap;color:var(--muted);font-size:13px}
+td.who b{display:block}
+td.who small{color:var(--muted);font-family:ui-monospace,monospace;font-size:11px}
+td.text{white-space:pre-wrap;word-break:break-word;max-width:460px}
+td.game a{font-weight:700;text-decoration:none;color:var(--brand-mid)}
+td.act{white-space:nowrap}
+td.act button{border:0;background:none;font:inherit;font-size:13px;color:var(--muted);cursor:pointer;padding:3px 6px;border-radius:6px}
+td.act button:hover{background:var(--surface-2);color:#B83A36}
+tr.flag td{background:color-mix(in srgb,#D9534F 8%,var(--surface))}
+tr.flag td.text::before{content:"AI 표시";display:inline-block;font-size:11px;font-weight:700;color:#B83A36;border:1px solid currentColor;border-radius:999px;padding:0 7px;margin-right:6px;line-height:18px}
+tr.banned td.who b::after{content:" (차단됨)";color:#B83A36;font-weight:500;font-size:12px}
+@media (max-width:760px){thead{display:none}table,tbody,tr,td{display:block}tr{border-bottom:1px solid var(--line);padding:8px 4px}td{border:0;padding:4px 10px}td.c{display:inline-block}td.when{display:inline-block}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1><a href="/#/home">← 사이트</a> 댓글 관리</h1>
+  <span data-acct hidden></span>
+</div>
+<main>
+  <div id="gate" class="msg">불러오는 중…</div>
+  <div id="panel" hidden>
+    <div class="bar">
+      <span class="sum" id="sum"></span>
+      <label for="range" style="font-size:13px;color:var(--muted)">기간</label>
+      <select id="range"><option value="1">최근 24시간</option><option value="7" selected>최근 7일</option><option value="30">최근 30일</option><option value="3650">전체</option></select>
+      <button class="b" id="onlyFlag" type="button" hidden aria-pressed="false">AI 표시만 보기</button>
+      <button class="b danger" id="delSel" type="button" disabled>선택 삭제</button>
+    </div>
+    <table>
+      <thead><tr><th></th><th>작성</th><th>게임</th><th>작성자</th><th>내용</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+<script type="module">
+import "/assets/community.js";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const flagged = new Set(decodeURIComponent((location.hash.match(/ids=([^&]*)/) || [])[1] || "").split(",").map((s) => s.trim()).filter(Boolean));
+let rows = [], titles = new Map(), banned = new Set(), onlyFlag = flagged.size > 0, loading = false;
+const pc = window.PnPCommunity;
+
+fetch("/games.json").then((r) => r.json()).then((j) => { (j.games || []).forEach((g) => titles.set(g.slug, g.ko)); draw(); }).catch(() => {});
+
+function gate() {
+  const st = pc.state();
+  if (!pc.enabled) { $("gate").innerHTML = "Firebase 설정 전이에요. <code>assets/community.js</code>의 FIREBASE_CONFIG를 먼저 채워 주세요."; return false; }
+  if (!st.authReady) { $("gate").textContent = "로그인 상태를 확인하고 있어요…"; return false; }
+  if (!st.signedIn) { $("gate").innerHTML = `운영자 계정으로 로그인해 주세요. <button class="b" data-pc-login type="button" style="margin-left:8px">구글로 로그인</button>`; return false; }
+  if (!st.isAdmin) {
+    $("gate").innerHTML = `이 계정은 운영자로 등록되어 있지 않아요.
+      <ol><li>Firebase 콘솔 → Firestore Database → 데이터에서 <b>admins</b> 컬렉션을 만들고</li>
+      <li>문서 ID에 아래 값을 넣은 뒤(필드는 아무거나, 예: note = 운영자) 저장하세요.</li></ol>
+      <p style="margin-top:10px">내 UID: <code>${esc(st.uid)}</code></p><p style="margin-top:6px">저장 후 이 페이지를 새로고침하면 됩니다.</p>`;
+    return false;
+  }
+  return true;
+}
+
+async function load() {
+  if (!gate()) { $("gate").hidden = false; $("panel").hidden = true; return; }
+  $("gate").hidden = true; $("panel").hidden = false;
+  if (loading) return; loading = true;
+  $("sum").textContent = "불러오는 중…";
+  const { db, F } = await pc.firebase();
+  const since = F.Timestamp.fromMillis(Date.now() - Number($("range").value) * 86400000);
+  try {
+    const snap = await F.getDocs(F.query(F.collection(db, "comments"), F.where("createdAt", ">=", since), F.orderBy("createdAt", "desc"), F.limit(500)));
+    const map = new Map(snap.docs.map((d) => [d.id, { id: d.id, ...d.data() }]));
+    // AI가 표시한 댓글은 기간과 상관없이 가져옴
+    await Promise.all([...flagged].filter((id) => !map.has(id)).map(async (id) => {
+      const d = await F.getDoc(F.doc(db, "comments", id));
+      if (d.exists()) map.set(id, { id, ...d.data() });
+    }));
+    rows = [...map.values()].map((c) => ({ ...c, ms: c.createdAt?.toMillis?.() || 0 }));
+    rows.sort((a, b) => (flagged.has(b.id) - flagged.has(a.id)) || b.ms - a.ms);
+    const uids = [...new Set(rows.map((r) => r.uid))];
+    banned = new Set();
+    await Promise.all(uids.map(async (u) => { try { const d = await F.getDoc(F.doc(db, "users", u)); if (d.exists() && d.data().banned) banned.add(u); } catch (e) {} }));
+  } catch (e) { console.error(e); $("sum").textContent = "불러오지 못했어요: " + (e.code || e.message); loading = false; return; }
+  loading = false;
+  draw();
+}
+
+function draw() {
+  if ($("panel").hidden) return;
+  const fl = flagged.size;
+  $("onlyFlag").hidden = !fl;
+  $("onlyFlag").setAttribute("aria-pressed", String(onlyFlag));
+  $("onlyFlag").textContent = onlyFlag ? `전체 보기` : `AI 표시만 보기 (${fl})`;
+  const list = onlyFlag ? rows.filter((r) => flagged.has(r.id)) : rows;
+  const missing = [...flagged].filter((id) => !rows.some((r) => r.id === id)).length;
+  $("sum").textContent = `${list.length}개 댓글` + (fl ? ` · AI 표시 ${fl}개` + (missing ? ` (이미 삭제됨 ${missing})` : "") : "");
+  $("rows").innerHTML = list.length ? list.map((r) => `<tr class="${flagged.has(r.id) ? "flag" : ""}${banned.has(r.uid) ? " banned" : ""}" data-id="${esc(r.id)}">
+    <td class="c"><input type="checkbox" aria-label="선택" ${flagged.has(r.id) ? "checked" : ""}></td>
+    <td class="when">${r.ms ? new Date(r.ms).toLocaleString("ko-KR", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Seoul" }) : "-"}</td>
+    <td class="game"><a href="/game/${encodeURIComponent(r.slug)}/#comments" target="_blank" rel="noopener">${esc(titles.get(r.slug) || r.slug)}</a></td>
+    <td class="who"><b>${esc(r.nickname)}</b><small>${esc(r.uid.slice(0, 10))}…</small></td>
+    <td class="text">${esc(r.text)}</td>
+    <td class="act"><button type="button" data-a="del">삭제</button><button type="button" data-a="ban">${banned.has(r.uid) ? "차단 해제" : "차단"}</button></td>
+  </tr>`).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:28px">이 기간에 댓글이 없어요.</td></tr>`;
+  syncSel();
+}
+function syncSel() {
+  const n = document.querySelectorAll("#rows input:checked").length;
+  $("delSel").disabled = !n; $("delSel").textContent = n ? `선택 삭제 (${n})` : "선택 삭제";
+}
+
+async function del(ids) {
+  if (!ids.length || !confirm(`댓글 ${ids.length}개를 삭제할까요? 되돌릴 수 없어요.`)) return;
+  const { db, F } = await pc.firebase();
+  const b = F.writeBatch(db);
+  ids.forEach((id) => b.delete(F.doc(db, "comments", id)));
+  try { await b.commit(); pc.toast(`${ids.length}개를 삭제했어요`); } catch (e) { console.error(e); alert("삭제하지 못했어요: " + (e.code || e.message)); }
+  rows = rows.filter((r) => !ids.includes(r.id)); draw();
+}
+async function ban(uid, nick) {
+  const on = !banned.has(uid);
+  if (!confirm(on ? `'${nick}' 사용자를 차단할까요? 이후 댓글을 쓸 수 없게 됩니다(이미 쓴 댓글은 그대로).` : `'${nick}' 사용자 차단을 풀까요?`)) return;
+  const { db, F } = await pc.firebase();
+  try { await F.updateDoc(F.doc(db, "users", uid), { banned: on }); on ? banned.add(uid) : banned.delete(uid); pc.toast(on ? "차단했어요" : "차단을 풀었어요"); }
+  catch (e) { console.error(e); alert("처리하지 못했어요: " + (e.code || e.message)); }
+  draw();
+}
+
+$("rows").addEventListener("change", syncSel);
+$("rows").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const tr = b.closest("tr"), r = rows.find((x) => x.id === tr.dataset.id);
+  if (b.dataset.a === "del") del([r.id]);
+  if (b.dataset.a === "ban") ban(r.uid, r.nickname);
+});
+$("delSel").addEventListener("click", () => del([...document.querySelectorAll("#rows input:checked")].map((i) => i.closest("tr").dataset.id)));
+$("onlyFlag").addEventListener("click", () => { onlyFlag = !onlyFlag; draw(); });
+$("range").addEventListener("change", load);
+window.addEventListener("pnp:auth", load);
+load();
+</script>
+</body>
+</html>
