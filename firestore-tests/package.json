@@ -1,0 +1,14 @@
+{
+  "name": "pnp-firestore-rules-tests",
+  "private": true,
+  "type": "module",
+  "description": "PnP 아카이브 Firestore 보안 규칙 테스트. 사이트 빌드(GitHub Actions)와는 별개라 루트 package.json에 넣지 않았습니다.",
+  "scripts": {
+    "test": "firebase emulators:exec --only firestore --project demo-pnp \"node rules.test.mjs\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^3.0.4",
+    "firebase": "^10.14.1",
+    "firebase-tools": "^13.35.1"
+  }
+}

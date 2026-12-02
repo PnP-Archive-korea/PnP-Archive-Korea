@@ -349,6 +349,41 @@ async function loadProfile() {
   const snap = await F.getDoc(F.doc(db, "users", user.uid));
   profile = snap.exists() ? snap.data() : null;
 }
+/* 공개 식별자(publicId): 댓글에는 로그인 식별값(uid) 대신 이 값만 남깁니다.
+   영소문자·숫자 16자, 가입 때 한 번 만들고 바꾸지 않습니다(보안 규칙이 강제). */
+function newPublicId() {
+  const abc = "abcdefghijklmnopqrstuvwxyz0123456789", out = [];
+  const buf = new Uint8Array(32);
+  while (out.length < 16) {
+    crypto.getRandomValues(buf);
+    for (const b of buf) if (b < 252 && out.length < 16) out.push(abc[b % 36]); // 252 = 36×7, 치우침 없이
+  }
+  return out.join("");
+}
+/* 예전에 가입해 publicId가 없는 계정은 한 번 채워 넣습니다.
+   여러 기기에서 동시에 로그인해도 값이 하나로 정해지도록 트랜잭션 안에서 다시 읽고 없을 때만 씁니다.
+   실패해도(예: 규칙 반영 전) 사이트 이용은 계속되고, 댓글 쓰기·탈퇴 직전에 다시 시도합니다. */
+async function ensurePublicId() {
+  if (!user || !profile) return false;
+  if (profile.publicId) return true;
+  const { db, F } = fb;
+  try {
+    const ref = F.doc(db, "users", user.uid);
+    const pid = await F.runTransaction(db, async (tx) => {
+      const snap = await tx.get(ref);
+      if (!snap.exists()) return null;
+      const cur = snap.data().publicId;
+      if (cur) return cur;
+      const next = newPublicId();
+      tx.update(ref, { publicId: next });
+      return next;
+    });
+    if (pid) profile.publicId = pid;
+    return !!pid;
+  } catch (e) { console.warn("publicId", e); return false; }
+}
+// 좋아요 수는 항상 0 이상의 정수로만 화면에 씁니다(저장된 값이 이상해도 HTML이 되지 않게).
+const toCount = (v) => { const n = Math.trunc(Number(v)); return Number.isFinite(n) && n > 0 ? n : 0; };
 async function loadFavs() {
   const { db, F } = fb;
   try {
@@ -369,7 +404,7 @@ async function loadMyLikes() {
 async function fetchGameLikes(slug) {
   await loadFirebase();
   const { db, F } = fb;
-  try { const snap = await F.getDoc(F.doc(db, "games", slug)); gameLikes.set(slug, snap.exists() ? snap.data().likes || 0 : 0); }
+  try { const snap = await F.getDoc(F.doc(db, "games", slug)); gameLikes.set(slug, snap.exists() ? toCount(snap.data().likes) : 0); }
   catch (e) { console.error(e); if (!gameLikes.has(slug)) gameLikes.set(slug, 0); }
 }
 async function checkAdmin() {
@@ -405,7 +440,7 @@ async function signupFlow() {
     try {
       if ((await F.getDoc(F.doc(db, "nicknames", nick.toLowerCase()))).exists()) { err.textContent = t("nickTaken"); return false; }
       const b = F.writeBatch(db);
-      b.set(F.doc(db, "users", user.uid), { nickname: nick, createdAt: F.serverTimestamp(), lastPostAt: null, ageOk: true });
+      b.set(F.doc(db, "users", user.uid), { nickname: nick, publicId: newPublicId(), createdAt: F.serverTimestamp(), lastPostAt: null, ageOk: true });
       b.set(F.doc(db, "nicknames", nick.toLowerCase()), { uid: user.uid });
       await b.commit();
     } catch (e) {
@@ -446,11 +481,16 @@ async function withdrawFlow() {
         try { await b.commit(); }
         catch (e) { try { await F.deleteDoc(F.doc(db, "comments", id, "likes", user.uid)); } catch (e2) { console.warn("like cleanup", id, e2); } }
       }
-      // 1) 내 댓글 전부 삭제
-      const mine = await F.getDocs(F.query(F.collection(db, "comments"), F.where("uid", "==", user.uid)));
-      for (let i = 0; i < mine.docs.length; i += 400) {
+      // 1) 내 댓글 전부 삭제 — publicId로 찾고, uid가 남아 있는 예전 댓글도 함께
+      await ensurePublicId();
+      const found = new Map();
+      const qs = [F.query(F.collection(db, "comments"), F.where("uid", "==", user.uid))];
+      if (profile?.publicId) qs.push(F.query(F.collection(db, "comments"), F.where("publicId", "==", profile.publicId)));
+      for (const q of qs) (await F.getDocs(q)).docs.forEach((d) => found.set(d.id, d.ref));
+      const refs = [...found.values()];
+      for (let i = 0; i < refs.length; i += 400) {
         const b = F.writeBatch(db);
-        mine.docs.slice(i, i + 400).forEach((d) => b.delete(d.ref));
+        refs.slice(i, i + 400).forEach((r) => b.delete(r));
         await b.commit();
       }
       // 2) 계정 정보·닉네임·즐겨찾기 삭제
@@ -525,7 +565,7 @@ function renderLikes() {
     }
     el.hidden = !gameLikes.has(slug);
     const on = !!(user && profile && myLikes.games.includes(slug));
-    const n = gameLikes.get(slug) || 0;
+    const n = toCount(gameLikes.get(slug));
     el.setAttribute("aria-pressed", String(on));
     el.title = on ? t("likeOn") : t("likeOff");
     el.innerHTML = `${ICON.thumb}<span>${esc(t("like"))}</span>${n ? `<span class="pc-cnt-n">${n}</span>` : ""}`;
@@ -659,10 +699,11 @@ function renderComments(root) {
   if (!list) { ul.innerHTML = ""; return; }
   if (!list.length) { ul.innerHTML = `<li class="pc-empty">${esc(t("cmEmpty"))}</li>`; return; }
   ul.innerHTML = list.map((c) => {
-    const mine = user && c.uid === user.uid;
+    // 내 댓글인지: publicId가 양쪽에 다 있을 때만 비교(없는 값끼리 같다고 보지 않음)
+    const mine = !!(user && profile?.publicId && c.publicId && c.publicId === profile.publicId);
     const canDel = mine || isAdmin;
     const liked = !!(user && profile && myLikes.comments.includes(c.id));
-    const n = c.likes || 0;
+    const n = toCount(c.likes);
     const likeBtn = `<button type="button" class="pc-clike" data-clike="${esc(c.id)}" aria-pressed="${liked}" title="${esc(liked ? t("likeOn") : t("likeOff"))}" aria-label="${esc(t("like"))}${n ? " " + n : ""}">${ICON.thumb}${n ? `<b>${n}</b>` : ""}</button>`;
     return `<li class="pc-item${mine ? " mine" : ""}" data-id="${esc(c.id)}"><div class="pc-meta"><b>${esc(c.nickname)}</b>${mine ? `<span class="pc-me">${esc(t("me"))}</span>` : ""}<time datetime="${c.ms ? new Date(c.ms).toISOString() : ""}">${esc(relTime(c.ms))}</time>${likeBtn}${canDel ? `<button type="button" class="pc-del" data-del="${esc(c.id)}">${esc(t("cmDelete"))}</button>` : ""}</div><div class="pc-text">${esc(c.text)}</div></li>`;
   }).join("");
@@ -677,8 +718,9 @@ async function postComment(root, slug, ta, btn, upd) {
   btn.disabled = true; btn.textContent = t("cmPosting");
   const { db, F } = fb;
   try {
+    if (!(await ensurePublicId())) throw Object.assign(new Error("no publicId"), { code: "no-public-id" });
     const b = F.writeBatch(db);
-    b.set(F.doc(F.collection(db, "comments")), { slug, uid: user.uid, nickname: profile.nickname, text, createdAt: F.serverTimestamp() });
+    b.set(F.doc(F.collection(db, "comments")), { slug, publicId: profile.publicId, nickname: profile.nickname, text, createdAt: F.serverTimestamp() });
     b.update(F.doc(db, "users", user.uid), { lastPostAt: F.serverTimestamp() });
     await b.commit();
     profile._lastLocal = Date.now(); profile.lastPostAt = null;
@@ -743,7 +785,7 @@ async function start() {
       try {
         await loadProfile();
         if (!profile && !(await signupFlow())) return; // 가입 취소 → 로그아웃되며 다시 호출됨
-        await Promise.all([loadFavs(), loadMyLikes(), checkAdmin()]);
+        await Promise.all([loadFavs(), loadMyLikes(), checkAdmin(), ensurePublicId()]);
       } catch (e) { console.error(e); }
     }
     authReady = true;

@@ -2,12 +2,21 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-T41iIJJJLeJp5d1nq/kgwNJ7pEoMc3MQTKc+IbfN//o=' 'sha256-hqEJtVxTVZaTeWWcvnLZLhRjTBtJd01OWngkW2Iwn9M=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://pnp-archive-korea.firebaseapp.com https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'self'; object-src 'none'">
+<!-- CSP: 인라인 스크립트 2개는 해시로만 허용합니다. 아래 <script> 내용을 한 글자라도 바꾸면
+     이 페이지가 작동하지 않으니, 고친 뒤에는 해시를 다시 계산해 위 script-src를 바꿔야 합니다.
+     (frame-ancestors는 meta로는 적용되지 않아 아래 스크립트로 iframe을 막습니다.) -->
+<!-- 다른 사이트의 iframe 안에서는 화면을 보여 주지 않음(클릭 유도 방지). 최상위 창일 때만 숨김을 풉니다. -->
+<style id="antiframe">html{display:none!important}</style>
+<script>if (window.top === window.self) document.getElementById("antiframe").remove(); else window.top.location = window.self.location.href;</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>댓글 관리 · PnP 아카이브 KOREA</title>
 <!--
   운영자 전용 댓글 관리 화면. 삭제·차단 권한은 Firestore 보안 규칙이 확인합니다.
-  AI 일일 검토 보고서의 링크(admin.html#ids=댓글ID,댓글ID)로 열면 표시된 댓글이 맨 위에 선택된 채로 나옵니다.
+  AI 일일 검토 보고서의 링크(admin.html#ids=댓글ID,댓글ID)로 열면 표시된 댓글이 맨 위에 강조되어 나옵니다.
+  링크로 넘어온 댓글은 자동으로 선택(체크)하지 않습니다 — 삭제할 댓글은 운영자가 직접 고르세요.
+  차단은 bans/{uid}에 기록합니다(탈퇴해도 남음). 차단일로부터 1년이 지난 기록은 이 화면을 열 때 지웁니다.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,6 +88,8 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const flagged = new Set(decodeURIComponent((location.hash.match(/ids=([^&]*)/) || [])[1] || "").split(",").map((s) => s.trim()).filter(Boolean));
 let rows = [], titles = new Map(), banned = new Set(), onlyFlag = flagged.size > 0, loading = false;
+const BAN_KEEP_MS = 365 * 86400000; // 차단 기록 보관 기간 1년(개인정보 처리방침과 같게)
+const pidOf = (r) => r.publicId || r._pid || "";
 const pc = window.PnPCommunity;
 
 fetch("/games.json").then((r) => r.json()).then((j) => { (j.games || []).forEach((g) => titles.set(g.slug, g.ko)); draw(); }).catch(() => {});
@@ -110,12 +121,29 @@ async function load() {
     }));
     rows = [...map.values()].map((c) => ({ ...c, ms: c.createdAt?.toMillis?.() || 0 }));
     rows.sort((a, b) => (flagged.has(b.id) - flagged.has(a.id)) || b.ms - a.ms);
-    const uids = [...new Set(rows.map((r) => r.uid))];
-    banned = new Set();
-    await Promise.all(uids.map(async (u) => { try { const d = await F.getDoc(F.doc(db, "users", u)); if (d.exists() && d.data().banned) banned.add(u); } catch (e) {} }));
+    // 예전 댓글(uid만 있는 것)은 작성자 문서에서 publicId를 찾아 둠
+    await Promise.all(rows.filter((r) => !r.publicId && r.uid).map(async (r) => {
+      try { const d = await F.getDoc(F.doc(db, "users", r.uid)); if (d.exists()) r._pid = d.data().publicId || ""; } catch (e) {}
+    }));
+    try { await loadBans(db, F); } catch (e) { console.error(e); pc.toast("차단 목록을 불러오지 못했어요"); }
   } catch (e) { console.error(e); $("sum").textContent = "불러오지 못했어요: " + (e.code || e.message); loading = false; return; }
   loading = false;
   draw();
+}
+
+// 차단 목록(publicId 기준). 1년이 지난 기록은 지움
+async function loadBans(db, F) {
+  banned = new Set();
+  const snap = await F.getDocs(F.collection(db, "bans"));
+  const old = [];
+  snap.docs.forEach((d) => {
+    const at = d.data().at?.toMillis?.() || 0;
+    if (at && Date.now() - at > BAN_KEEP_MS) old.push(d.ref); else if (d.data().publicId) banned.add(d.data().publicId);
+  });
+  if (old.length) {
+    const b = F.writeBatch(db); old.forEach((r) => b.delete(r));
+    try { await b.commit(); pc.toast(`보관 기간(1년)이 지난 차단 기록 ${old.length}건을 지웠어요`); } catch (e) { console.error(e); }
+  }
 }
 
 function draw() {
@@ -127,13 +155,13 @@ function draw() {
   const list = onlyFlag ? rows.filter((r) => flagged.has(r.id)) : rows;
   const missing = [...flagged].filter((id) => !rows.some((r) => r.id === id)).length;
   $("sum").textContent = `${list.length}개 댓글` + (fl ? ` · AI 표시 ${fl}개` + (missing ? ` (이미 삭제됨 ${missing})` : "") : "");
-  $("rows").innerHTML = list.length ? list.map((r) => `<tr class="${flagged.has(r.id) ? "flag" : ""}${banned.has(r.uid) ? " banned" : ""}" data-id="${esc(r.id)}">
-    <td class="c"><input type="checkbox" aria-label="선택" ${flagged.has(r.id) ? "checked" : ""}></td>
+  $("rows").innerHTML = list.length ? list.map((r) => `<tr class="${flagged.has(r.id) ? "flag" : ""}${banned.has(pidOf(r)) ? " banned" : ""}" data-id="${esc(r.id)}">
+    <td class="c"><input type="checkbox" aria-label="선택"></td>
     <td class="when">${r.ms ? new Date(r.ms).toLocaleString("ko-KR", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Seoul" }) : "-"}</td>
     <td class="game"><a href="/game/${encodeURIComponent(r.slug)}/#comments" target="_blank" rel="noopener">${esc(titles.get(r.slug) || r.slug)}</a></td>
-    <td class="who"><b>${esc(r.nickname)}</b><small>${esc(r.uid.slice(0, 10))}…</small></td>
+    <td class="who"><b>${esc(r.nickname)}</b><small>${pidOf(r) ? esc(pidOf(r)) : "식별자 없음(예전 댓글)"}</small></td>
     <td class="text">${esc(r.text)}</td>
-    <td class="act"><button type="button" data-a="del">삭제</button><button type="button" data-a="ban">${banned.has(r.uid) ? "차단 해제" : "차단"}</button></td>
+    <td class="act"><button type="button" data-a="del">삭제</button>${pidOf(r) ? `<button type="button" data-a="ban">${banned.has(pidOf(r)) ? "차단 해제" : "차단"}</button>` : ""}</td>
   </tr>`).join("") : `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:28px">이 기간에 댓글이 없어요.</td></tr>`;
   syncSel();
 }
@@ -150,12 +178,23 @@ async function del(ids) {
   try { await b.commit(); pc.toast(`${ids.length}개를 삭제했어요`); } catch (e) { console.error(e); alert("삭제하지 못했어요: " + (e.code || e.message)); }
   rows = rows.filter((r) => !ids.includes(r.id)); draw();
 }
-async function ban(uid, nick) {
-  const on = !banned.has(uid);
-  if (!confirm(on ? `'${nick}' 사용자를 차단할까요? 이후 댓글을 쓸 수 없게 됩니다(이미 쓴 댓글은 그대로).` : `'${nick}' 사용자 차단을 풀까요?`)) return;
+// 차단: 댓글의 publicId로 계정(uid)을 찾아 bans/{uid}에 기록. 해제: 그 기록을 지움
+async function ban(pid, nick) {
+  const on = !banned.has(pid);
+  if (!confirm(on ? `'${nick}' 사용자를 차단할까요? 이후 댓글을 쓸 수 없게 됩니다(이미 쓴 댓글은 그대로). 차단 기록은 1년 동안 보관돼요.` : `'${nick}' 사용자 차단을 풀까요?`)) return;
   const { db, F } = await pc.firebase();
-  try { await F.updateDoc(F.doc(db, "users", uid), { banned: on }); on ? banned.add(uid) : banned.delete(uid); pc.toast(on ? "차단했어요" : "차단을 풀었어요"); }
-  catch (e) { console.error(e); alert("처리하지 못했어요: " + (e.code || e.message)); }
+  try {
+    if (on) {
+      const u = await F.getDocs(F.query(F.collection(db, "users"), F.where("publicId", "==", pid), F.limit(2)));
+      if (u.size !== 1) { alert(u.size ? "같은 식별자의 계정이 여러 개라 차단하지 않았어요. 콘솔에서 확인해 주세요." : "계정을 찾지 못했어요(이미 탈퇴했을 수 있어요)."); return; }
+      await F.setDoc(F.doc(db, "bans", u.docs[0].id), { publicId: pid, at: F.serverTimestamp(), by: pc.state().uid });
+      banned.add(pid); pc.toast("차단했어요");
+    } else {
+      const bs = await F.getDocs(F.query(F.collection(db, "bans"), F.where("publicId", "==", pid)));
+      const b = F.writeBatch(db); bs.docs.forEach((d) => b.delete(d.ref)); await b.commit();
+      banned.delete(pid); pc.toast("차단을 풀었어요");
+    }
+  } catch (e) { console.error(e); alert("처리하지 못했어요: " + (e.code || e.message)); }
   draw();
 }
 
@@ -164,7 +203,7 @@ $("rows").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-a]"); if (!b) return;
   const tr = b.closest("tr"), r = rows.find((x) => x.id === tr.dataset.id);
   if (b.dataset.a === "del") del([r.id]);
-  if (b.dataset.a === "ban") ban(r.uid, r.nickname);
+  if (b.dataset.a === "ban" && pidOf(r)) ban(pidOf(r), r.nickname);
 });
 $("delSel").addEventListener("click", () => del([...document.querySelectorAll("#rows input:checked")].map((i) => i.closest("tr").dataset.id)));
 $("onlyFlag").addEventListener("click", () => { onlyFlag = !onlyFlag; draw(); });

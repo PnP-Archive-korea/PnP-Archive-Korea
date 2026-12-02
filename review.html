@@ -65,26 +65,42 @@
     }
 
     $grid.innerHTML = items.map(function (g) {
-      const notionBtn = g.notionUrl
-        ? '<a class="btn notion" href="' + g.notionUrl + '" target="_blank" rel="noopener noreferrer">Notion에서 열기</a>'
+      // 주소는 http/https만, 따옴표 등은 이스케이프(review-queue.json 값이 이상해도 스크립트가 되지 않게)
+      const notionUrl = safeUrl(g.notionUrl);
+      const pageUrl = safeUrl(g.pageUrl);
+      const thumbUrl = safeUrl(g.thumb);
+      const notionBtn = notionUrl
+        ? '<a class="btn notion" href="' + escapeHtml(notionUrl) + '" target="_blank" rel="noopener noreferrer">Notion에서 열기</a>'
         : "";
       return (
         '<div class="card">' +
-          '<div class="thumb" style="background-image:url(\'' + g.thumb + '\')"></div>' +
+          '<div class="thumb"' + (thumbUrl ? ' data-bg="' + escapeHtml(thumbUrl) + '"' : '') + '></div>' +
           '<div class="body">' +
             '<div class="title">' + escapeHtml(g.title || "") + (g.titleEn ? ' <span style="color:var(--muted);font-weight:400">(' + escapeHtml(g.titleEn) + ')</span>' : '') + '</div>' +
             '<div class="author">' + escapeHtml(g.author || "") + '</div>' +
             '<div class="actions">' +
               notionBtn +
-              '<a class="btn site" href="' + g.pageUrl + '" target="_blank" rel="noopener noreferrer">사이트에서 보기</a>' +
+              (pageUrl ? '<a class="btn site" href="' + escapeHtml(pageUrl) + '" target="_blank" rel="noopener noreferrer">사이트에서 보기</a>' : '') +
             '</div>' +
           '</div>' +
         '</div>'
       );
     }).join("");
+    // 배경 이미지는 HTML 문자열이 아니라 스타일 속성으로 직접 넣음(URL()로 정리된 주소라 큰따옴표·줄바꿈이 없음)
+    $grid.querySelectorAll(".thumb[data-bg]").forEach(function (el) {
+      el.style.backgroundImage = 'url("' + el.getAttribute("data-bg") + '")';
+    });
   } catch (e) {
     $err.hidden = false;
     $err.textContent = "불러오기 실패: " + e.message;
+  }
+
+  function safeUrl(u) {
+    if (!u) return "";
+    try {
+      const x = new URL(String(u), location.href);
+      return x.protocol === "https:" || x.protocol === "http:" ? x.href : "";
+    } catch (e) { return ""; }
   }
 
   function escapeHtml(s) {

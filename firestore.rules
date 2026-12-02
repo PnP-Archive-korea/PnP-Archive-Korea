@@ -1,0 +1,205 @@
+rules_version = '2';
+// PnP 아카이브 KOREA — Firestore 보안 규칙 (2026-12-02, 3차: 공개 식별자 publicId + 차단 분리 + 구글 로그인만)
+// 이 파일이 원본입니다. 바꿀 때는 이 파일을 고치고 → tests/에서 테스트 → Firebase 콘솔 → Firestore → 규칙 탭에
+// 내용을 그대로 붙여 넣고 [게시]하세요. 사이트가 이 파일을 직접 읽지는 않습니다.
+//
+// 컬렉션
+//   users/{uid}        닉네임(가입 때 한 번 정하면 변경 불가), 공개 식별자 publicId(16자, 한 번 정하면 변경 불가),
+//                      가입 시각, 마지막 댓글 시각, 만 14세 이상 확인, (예전 방식) banned
+//   nicknames/{소문자}  닉네임 중복 방지용 { uid }
+//   favorites/{uid}    즐겨찾기 { slugs: [게임 slug...], updatedAt }
+//   comments/{id}      댓글 { slug, publicId, nickname, text, createdAt, likes } — 누구나 읽기 가능(공개)
+//                      로그인 식별값(uid)은 넣지 않습니다. 작성자 확인은 users/{uid}.publicId로 합니다.
+//   comments/{id}/likes/{uid}  댓글 좋아요 기록 { at }
+//   games/{slug}       게임 좋아요 수 { likes } — 누구나 읽기 가능(사이트·빌드가 표시)
+//   games/{slug}/likes/{uid}   게임 좋아요 기록 { at }
+//   myLikes/{uid}      내가 누른 좋아요 목록 { games: [], comments: [], updatedAt } — 본인만
+//   admins/{uid}       운영자 표시(콘솔에서 직접 만듦). 이 문서가 있으면 댓글 삭제·차단 가능
+//   bans/{uid}         차단 기록 { publicId, at, by } — 운영자만 읽고 씀. 탈퇴해도 남고, 차단일로부터 1년 뒤 운영자 화면이 지움
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 구글 로그인만 인정(콘솔에서 다른 로그인 방법을 켜더라도 쓰기는 막힘)
+    function signedIn() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function userPath(uid) { return /databases/$(database)/documents/users/$(uid); }
+    function nickPath(n) { return /databases/$(database)/documents/nicknames/$(n); }
+    function banPath(uid) { return /databases/$(database)/documents/bans/$(uid); }
+    // 공개 식별자: 영소문자·숫자 16자
+    function validPid(p) { return p is string && p.matches('^[a-z0-9]{16}$'); }
+    // 내 publicId (없으면 '')
+    function myPid() { return get(userPath(request.auth.uid)).data.get('publicId', ''); }
+    // 가입(닉네임 설정)을 마친 사용자
+    function registered() { return signedIn() && exists(userPath(request.auth.uid)); }
+
+    // 닉네임: 한글·영문·숫자·밑줄 2~12자, 운영자 사칭 단어 금지
+    function validNick(n) {
+      return n is string
+        && n.matches('^[가-힣a-zA-Z0-9_]{2,12}$')
+        && !n.lower().matches('.*(운영자|관리자|admin|pnp아카이브|pnparchive).*');
+    }
+
+    match /users/{uid} {
+      allow get: if isMe(uid) || isAdmin();
+      // 운영자: 댓글의 publicId로 차단할 계정을 찾을 때만 목록 조회
+      allow list: if isAdmin();
+      allow create: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['nickname', 'publicId', 'createdAt', 'lastPostAt', 'ageOk'])
+        && request.resource.data.keys().hasAll(['nickname', 'createdAt', 'lastPostAt', 'ageOk'])
+        && (!('publicId' in request.resource.data) || validPid(request.resource.data.publicId))
+        && validNick(request.resource.data.nickname)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.lastPostAt == null
+        && request.resource.data.ageOk == true
+        && getAfter(nickPath(request.resource.data.nickname.lower())).data.uid == uid;
+      // 본인: 댓글 쓸 때 lastPostAt 갱신만. 닉네임은 바꿀 수 없음
+      allow update: if isMe(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastPostAt'])
+        && request.resource.data.lastPostAt == request.time;
+      // 본인: publicId가 없는 예전 계정에 한 번만 채워 넣기(이후 변경 불가)
+      allow update: if isMe(uid)
+        && !('publicId' in resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['publicId'])
+        && validPid(request.resource.data.publicId);
+      // 운영자: 예전 방식 차단(banned) 해제용. 새 차단은 bans/{uid}
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['banned'])
+        && request.resource.data.banned is bool;
+      // 회원 탈퇴
+      allow delete: if isMe(uid);
+    }
+
+    match /nicknames/{nick} {
+      allow get: if signedIn();
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid
+        && validNick(getAfter(userPath(request.auth.uid)).data.nickname)
+        && getAfter(userPath(request.auth.uid)).data.nickname.lower() == nick;
+      // 탈퇴할 때(같은 batch에서 users 문서를 지울 때)만 지울 수 있음
+      allow delete: if signedIn()
+        && resource.data.uid == request.auth.uid
+        && !existsAfter(userPath(request.auth.uid));
+    }
+
+    match /favorites/{uid} {
+      allow get, delete: if isMe(uid);
+      allow create, update: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['slugs', 'updatedAt'])
+        && request.resource.data.slugs is list
+        && request.resource.data.slugs.size() <= 1000
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /comments/{id} {
+      // 댓글은 공개 데이터 — 사이트 표시와 AI 일일 검토가 로그인 없이 읽습니다.
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['slug', 'publicId', 'nickname', 'text', 'createdAt'])
+        && request.resource.data.keys().hasAll(['slug', 'publicId', 'nickname', 'text', 'createdAt'])
+        && validPid(request.resource.data.publicId)
+        && request.resource.data.slug is string
+        && request.resource.data.slug.size() > 0 && request.resource.data.slug.size() <= 120
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 1000
+        && request.resource.data.text.matches('(?s).*\\S.*')
+        && request.resource.data.createdAt == request.time
+        // 가입(닉네임 설정)한 사용자만, 차단되지 않은 경우만, 닉네임은 현재 닉네임 그대로
+        && exists(userPath(request.auth.uid))
+        && !exists(banPath(request.auth.uid))
+        && get(userPath(request.auth.uid)).data.get('banned', false) != true
+        && request.resource.data.publicId == myPid()
+        && request.resource.data.nickname == get(userPath(request.auth.uid)).data.nickname
+        // 연속 작성 제한: 같은 batch에서 users.lastPostAt을 지금으로 갱신해야 하고, 직전 댓글과 30초 이상 간격
+        && getAfter(userPath(request.auth.uid)).data.lastPostAt == request.time
+        && (get(userPath(request.auth.uid)).data.lastPostAt == null
+            || request.time > get(userPath(request.auth.uid)).data.lastPostAt + duration.value(30, 's'));
+      // 내용 수정은 불가. 좋아요 수(likes)만, 같은 batch에서 내 좋아요 기록이 새로 생길 때 +1 / 지워질 때 −1
+      allow update: if registered()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+        && ((request.resource.data.likes == resource.data.get('likes', 0) + 1
+              && !exists(cLikePath(id)) && existsAfter(cLikePath(id)))
+            || (request.resource.data.likes == resource.data.get('likes', 0) - 1
+              && exists(cLikePath(id)) && !existsAfter(cLikePath(id))));
+      // 삭제: 운영자, 또는 publicId가 내 것인 댓글. (uid가 남아 있는 예전 댓글은 uid로 확인)
+      allow delete: if signedIn()
+        && (isAdmin()
+            || resource.data.get('uid', '') == request.auth.uid
+            || (validPid(resource.data.get('publicId', '')) && resource.data.publicId == myPid()));
+
+      match /likes/{uid} {
+        allow get: if isMe(uid);
+        allow create: if isMe(uid) && registered()
+          && request.resource.data.keys().hasOnly(['at'])
+          && request.resource.data.at == request.time
+          && getAfter(commentPath(id)).data.likes == get(commentPath(id)).data.get('likes', 0) + 1;
+        // 취소할 때는 수도 −1. 댓글이 이미 지워졌으면 기록만 지울 수 있음(탈퇴 정리용)
+        allow delete: if isMe(uid)
+          && (!exists(commentPath(id))
+              || getAfter(commentPath(id)).data.likes == get(commentPath(id)).data.get('likes', 0) - 1);
+      }
+    }
+
+    function commentPath(id) { return /databases/$(database)/documents/comments/$(id); }
+    function cLikePath(id) { return /databases/$(database)/documents/comments/$(id)/likes/$(request.auth.uid); }
+    function gamePath(slug) { return /databases/$(database)/documents/games/$(slug); }
+    function gLikePath(slug) { return /databases/$(database)/documents/games/$(slug)/likes/$(request.auth.uid); }
+
+    match /games/{slug} {
+      allow read: if true;
+      allow create: if registered()
+        && slug.size() > 0 && slug.size() <= 120
+        && request.resource.data.keys().hasOnly(['likes'])
+        && request.resource.data.likes == 1
+        && !exists(gLikePath(slug)) && existsAfter(gLikePath(slug));
+      allow update: if registered()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+        && ((request.resource.data.likes == resource.data.likes + 1
+              && !exists(gLikePath(slug)) && existsAfter(gLikePath(slug)))
+            || (request.resource.data.likes == resource.data.likes - 1
+              && exists(gLikePath(slug)) && !existsAfter(gLikePath(slug))));
+
+      match /likes/{uid} {
+        allow get: if isMe(uid);
+        allow create: if isMe(uid) && registered()
+          && request.resource.data.keys().hasOnly(['at'])
+          && request.resource.data.at == request.time
+          && getAfter(gamePath(slug)).data.likes
+             == (exists(gamePath(slug)) ? get(gamePath(slug)).data.likes : 0) + 1;
+        allow delete: if isMe(uid)
+          && getAfter(gamePath(slug)).data.likes == get(gamePath(slug)).data.likes - 1;
+      }
+    }
+
+    match /myLikes/{uid} {
+      allow get, delete: if isMe(uid);
+      allow create, update: if isMe(uid)
+        && request.resource.data.keys().hasOnly(['games', 'comments', 'updatedAt'])
+        && request.resource.data.get('games', []) is list && request.resource.data.get('games', []).size() <= 2000
+        && request.resource.data.get('comments', []) is list && request.resource.data.get('comments', []).size() <= 5000
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /admins/{uid} {
+      allow get: if isMe(uid);
+    }
+
+    // 차단 기록 — 사용자는 읽을 수도 지울 수도 없음(탈퇴해도 남음)
+    match /bans/{uid} {
+      allow get, list, delete: if isAdmin();
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['publicId', 'at', 'by'])
+        && request.resource.data.keys().hasAll(['publicId', 'at', 'by'])
+        && request.resource.data.at == request.time
+        && request.resource.data.by == request.auth.uid
+        && validPid(request.resource.data.publicId)
+        && exists(userPath(uid))
+        && get(userPath(uid)).data.get('publicId', '') == request.resource.data.publicId;
+    }
+  }
+}
