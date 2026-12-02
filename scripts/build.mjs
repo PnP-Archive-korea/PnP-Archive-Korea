@@ -430,7 +430,7 @@ const ICON = {
 // 공식 인스타그램 (상단 버튼·모바일 메뉴·푸터). 디스코드는 푸터에만 둔다.
 const INSTAGRAM_URL = "https://www.instagram.com/pnp_archive_korea/";
 // 정적 페이지 푸터의 커뮤니티 링크 (메인 푸터 '커뮤니티' 열과 같은 구성)
-const snsLinksHtml = () => `<p class="foot-sns"><a href="${INSTAGRAM_URL}" target="_blank" rel="noopener" data-insta="footer"${enAttr("Instagram")}>인스타그램</a><span aria-hidden="true">·</span><a href="/discord" target="_blank" rel="noopener"${enAttr("Join our Discord")}>디스코드 참여하기</a></p>`;
+const snsLinksHtml = () => `<p class="foot-sns"><a href="${INSTAGRAM_URL}" target="_blank" rel="noopener" data-insta="footer"${enAttr("Instagram")}>인스타그램</a><span aria-hidden="true">·</span><a href="/discord" target="_blank" rel="noopener"${enAttr("Join our Discord")}>디스코드 참여하기</a><span aria-hidden="true">·</span><a href="/privacy.html"${enAttr("Privacy policy")}>개인정보처리방침</a></p>`;
 
 const NAV_ITEMS = [
   ["home", "홈", "Home"],
@@ -590,6 +590,7 @@ function siteHeaderHtml(g) {
         <input id="q" type="search" placeholder="게임 이름, 작가로 검색" data-en-ph="Search by title or designer">
       </form>
       <a class="btn-insta" href="${INSTAGRAM_URL}" target="_blank" rel="noopener" data-insta="nav">${ICON.instagram}<span${enAttr("Instagram")}>인스타그램</span></a>
+      <span data-acct hidden></span>
       <a class="btn-brand" href="/#/submit"${enAttr("Submit a Game")}>게임 등록하기</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">${ICON.menu}</button>
     </div>
@@ -695,6 +696,10 @@ th{width:32%;color:var(--muted);font-weight:500}
 .btn.sub:hover{border-color:var(--brand-mid)}
 .takedown-note{margin:8px 0;font-size:12.5px;color:var(--muted)}
 .back{display:inline-block;margin-top:28px;color:var(--gold-deep);text-decoration:none;font-weight:700}
+.fav-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.cm-jump{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;color:var(--muted);text-decoration:none}
+.cm-jump:hover{color:var(--ink);background:var(--surface-2)}
+#comments{scroll-margin-top:96px}
 .related{margin-top:48px}
 .related h2{font-size:21px;font-weight:900;letter-spacing:-.03em;margin-bottom:16px}
 .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -721,6 +726,7 @@ ${heroHtml(g)}
       ? `<span class="by-item by-tr"><span${enAttr("Translator")}>번역자</span> · <strong>${escHtml(g.translator)}</strong></span>`
       : ""
   }</div>
+  <div class="fav-row" data-community hidden><button data-like="${escHtml(g.slug)}" hidden></button><button data-fav="${escHtml(g.slug)}" hidden></button><a class="cm-jump" href="#comments">💬 <span${enAttr("Comments")}>댓글</span></a></div>
   ${g.desc ? `<div class="desc">${escHtml(g.desc)}</div>` : ""}
   <table>
     ${spec
@@ -741,6 +747,7 @@ ${heroHtml(g)}
   </div>
   <div class="takedown-note" data-en-html="🔒 Are you the rights holder of this game? For corrections, takedown requests or other inquiries, please contact &lt;strong&gt;contact@pnparchive.com&lt;/strong&gt;.">🔒 이 게임의 저작권자이신가요? 정보 수정, 게시 중단, 기타 문의 사항은 <strong>contact@pnparchive.com</strong>으로 연락부탁드립니다.</div>
   <div><a class="back" href="${escHtml(SITE_URL)}/#/archive"${enAttr("← Browse more games in the archive")}>← 아카이브에서 다른 게임 보기</a></div>
+  <section id="comments" data-comments="${escHtml(g.slug)}" hidden></section>
   ${
     related.length
       ? `<div class="related">
@@ -770,6 +777,7 @@ ${heroHtml(g)}
 <script>
 ${NAV_JS}
 </script>
+<script type="module" src="/assets/community.js"></script>
 <script>
 /* GA4 — 링크 버튼 클릭 집계. 화면에는 아무 변화도 없습니다.
    같은 탭에서 이동해도 유실되지 않도록 beacon 전송을 사용합니다. */
@@ -911,6 +919,7 @@ ${section("해외 번역 PnP", translated)}
 <script>
 ${NAV_JS}
 </script>
+<script type="module" src="/assets/community.js"></script>
 </body>
 </html>
 `;
@@ -1199,6 +1208,58 @@ function assignPublishedAt(games, prevPublished, buildTime) {
 // ─────────────────────────────────────────────
 // 실행
 // ─────────────────────────────────────────────
+// ─────────────────────────────────────────────
+// 좋아요 수 (Firestore games/{slug}.likes)
+// ─────────────────────────────────────────────
+// 사이트의 assets/community.js에 적힌 Firebase 설정(공개값)을 그대로 읽어 씁니다.
+// 설정이 비어 있으면(아직 Firebase 전) 건너뜁니다. 좋아요 수는 보안 규칙상 누구나
+// 읽을 수 있는 공개 데이터라 별도 비밀키가 필요 없습니다. 실패하면 직전 games.json
+// 값을 유지해 숫자가 0으로 깜빡이지 않게 합니다.
+async function attachLikeCounts(games) {
+  let prev = new Map();
+  try {
+    const old = JSON.parse(await readFile(join(ROOT, "games.json"), "utf8"));
+    prev = new Map((old.games || []).map((g) => [g.slug, g.likes || 0]));
+  } catch {}
+  const keep = () => games.forEach((g) => (g.likes = prev.get(g.slug) || 0));
+  let cfg;
+  try {
+    const src = await readFile(join(ROOT, "assets", "community.js"), "utf8");
+    const pick = (k) => (src.match(new RegExp(`\\b${k}:\\s*"([^"]*)"`)) || [])[1] || "";
+    cfg = { apiKey: pick("apiKey"), projectId: pick("projectId") };
+  } catch { cfg = {}; }
+  if (!cfg.apiKey || !cfg.projectId) { keep(); return; }
+  const counts = new Map();
+  try {
+    let pageToken = "";
+    for (let i = 0; i < 50; i++) {
+      // FIRESTORE_EMULATOR_HOST가 있으면(로컬 테스트) 에뮬레이터에서 읽음
+      const base = process.env.FIRESTORE_EMULATOR_HOST ? `http://${process.env.FIRESTORE_EMULATOR_HOST}` : "https://firestore.googleapis.com";
+      const u = new URL(`${base}/v1/projects/${cfg.projectId}/databases/(default)/documents/games`);
+      u.searchParams.set("pageSize", "300");
+      u.searchParams.set("mask.fieldPaths", "likes");
+      u.searchParams.set("key", cfg.apiKey);
+      if (pageToken) u.searchParams.set("pageToken", pageToken);
+      const res = await fetch(u);
+      if (!res.ok) throw new Error(`HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
+      const j = await res.json();
+      for (const d of j.documents || []) {
+        const slug = decodeURIComponent(d.name.split("/").pop());
+        counts.set(slug, Number(d.fields?.likes?.integerValue || 0));
+      }
+      if (!j.nextPageToken) break;
+      pageToken = j.nextPageToken;
+    }
+  } catch (e) {
+    console.warn(`⚠ 좋아요 수를 가져오지 못해 직전 값을 유지합니다: ${e.message}`);
+    keep();
+    return;
+  }
+  games.forEach((g) => (g.likes = Math.max(0, counts.get(g.slug) || 0)));
+  const total = [...counts.values()].reduce((a, b) => a + b, 0);
+  console.log(`✓ 좋아요 수 반영 — 좋아요가 있는 게임 ${[...counts.values()].filter(Boolean).length}개, 합계 ${total}`);
+}
+
 async function main() {
   console.log("→ Notion에서 데이터를 가져오는 중…");
   const pages = await fetchAllPages();
@@ -1256,6 +1317,9 @@ async function main() {
     origin: uniq(games.map((g) => g.origin)),
     components: uniq(games.flatMap((g) => g.components)),
   };
+
+  // 게임 좋아요 수(Firestore) — 카드 표시·'좋아요 많은 순' 정렬용
+  await attachLikeCounts(games);
 
   const out = {
     generatedAt: new Date().toISOString(),
