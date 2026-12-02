@@ -45,7 +45,7 @@ const TXT = {
     fav: "즐겨찾기", faved: "즐겨찾기됨", favAdd: "즐겨찾기에 추가", favRemove: "즐겨찾기에서 빼기",
     favAdded: "즐겨찾기에 담았어요", favRemoved: "즐겨찾기에서 뺐어요",
     like: "좋아요", likeOn: "좋아요 취소", likeOff: "좋아요", likeFail: "좋아요를 반영하지 못했어요. 잠시 후 다시 시도해 주세요.",
-    cmTitle: "댓글", cmPh: "플레이 후기, 인쇄 팁, 궁금한 점을 남겨 주세요.", cmPost: "등록", cmPosting: "등록 중…",
+    cmTitle: "댓글", cmPost: "등록", cmPosting: "등록 중…",
     cmLogin: "로그인하면 댓글을 남길 수 있어요.", cmEmpty: "아직 댓글이 없어요. 첫 댓글을 남겨 보세요!",
     cmDelete: "삭제", cmDeleteQ: "이 댓글을 삭제할까요?", cmDeleted: "댓글을 삭제했어요",
     cmRule: "욕설·비방·광고·개인정보가 담긴 댓글은 운영자가 삭제할 수 있어요.", cmRuleLink: "개인정보처리방침",
@@ -60,11 +60,26 @@ const TXT = {
     nickReserved: "운영자로 오해할 수 있는 닉네임은 쓸 수 없어요.", needAge: "만 14세 이상만 가입할 수 있어요.",
 saveFail: "저장하지 못했어요. 잠시 후 다시 시도해 주세요.",
     welcome: (n) => `${n}님, 환영해요!`,
-    withdrawTitle: "회원 탈퇴", withdrawLead: "닉네임, 즐겨찾기, 좋아요, 내가 쓴 댓글이 모두 지워지고 되돌릴 수 없어요.",
+    withdrawTitle: "회원 탈퇴", withdrawLead: "탈퇴하면 아래 정보가 바로 지워지고 되돌릴 수 없어요.",
+    withdrawGone: "지워지는 것: 닉네임, 즐겨찾기, 누른 좋아요(좋아요 수에서도 빠져요), 내가 쓴 댓글, 로그인 계정",
+    withdrawKept: "남는 것: 운영 원칙을 어겨 차단된 적이 있다면 차단 기록만 차단일로부터 1년 동안 보관돼요.",
+    withdrawWord: "탈퇴", withdrawType: (w) => `계속하려면 아래 칸에 ‘${w}’를 입력해 주세요.`, withdrawTypeLabel: "확인 문구 입력",
+    withdrawMismatch: (w) => `‘${w}’를 정확히 입력해 주세요.`,
     withdrawGo: "탈퇴하기", withdrawDone: "탈퇴했어요. 그동안 이용해 주셔서 고마워요.", withdrawFail: "탈퇴를 마치지 못했어요. 다시 시도해 주세요.",
     popupBlocked: "로그인 창이 차단됐어요. 브라우저에서 팝업을 허용해 주세요.", loginFail: "로그인하지 못했어요. 다시 시도해 주세요.",
     iaTitle: (a) => `${a} 안에서는 구글 로그인이 막혀 있어요`,
     iaLead: "구글이 보안을 위해 앱 속 브라우저에서의 로그인을 허용하지 않아요.",
+    settings: "설정", setTitle: "설정", setLead: "계정 정보와 사이트 표시 방식을 바꿀 수 있어요.",
+    grpProfile: "프로필", grpSite: "사이트",
+    fNick: "닉네임", fNickNote: "닉네임은 가입 후 바꿀 수 없어요.",
+    fEmail: "이메일", fEmailNote: "구글 계정의 이메일이에요. 다른 사람에게는 보이지 않아요.",
+    fLogin: "로그인 방식", fLoginVal: "Google 계정으로 로그인", fLoginNote: "비밀번호는 사이트가 받거나 저장하지 않아요.",
+    fWithdrawNote: "되돌릴 수 없어요.",
+    profileWait: "로그인 상태를 확인하고 있어요…", profileLogin: "로그인하면 프로필을 확인할 수 있어요.",
+    profileOff: "지금은 회원 기능을 쓸 수 없어요.",
+    fTheme: "테마", themeLight: "라이트", themeDark: "다크", themeSystem: "시스템 설정",
+    themeNote: "‘시스템 설정’은 기기의 밝기 설정을 따라요.",
+    fLang: "언어", siteNote: "사이트 설정은 이 브라우저에만 저장돼요.",
     iaApps: { kakao: "카카오톡", insta: "인스타그램", fb: "페이스북", naver: "네이버 앱", line: "라인", daum: "다음 앱", everytime: "에브리타임", band: "밴드", app: "이 앱" },
   },
   en: {
@@ -72,7 +87,7 @@ saveFail: "저장하지 못했어요. 잠시 후 다시 시도해 주세요.",
     fav: "Favorite", faved: "Favorited", favAdd: "Add to favorites", favRemove: "Remove from favorites",
     favAdded: "Added to favorites", favRemoved: "Removed from favorites",
     like: "Like", likeOn: "Unlike", likeOff: "Like", likeFail: "Couldn’t save your like. Please try again.",
-    cmTitle: "Comments", cmPh: "Share a play report, printing tip or question.", cmPost: "Post", cmPosting: "Posting…",
+    cmTitle: "Comments", cmPost: "Post", cmPosting: "Posting…",
     cmLogin: "Log in to leave a comment.", cmEmpty: "No comments yet. Be the first!",
     cmDelete: "Delete", cmDeleteQ: "Delete this comment?", cmDeleted: "Comment deleted",
     cmRule: "Comments with abuse, spam or personal information may be removed.", cmRuleLink: "Privacy policy",
@@ -87,11 +102,26 @@ saveFail: "저장하지 못했어요. 잠시 후 다시 시도해 주세요.",
     nickReserved: "Nicknames that look like staff aren’t allowed.", needAge: "You must be 14 or older.",
 saveFail: "Couldn’t save. Please try again.",
     welcome: (n) => `Welcome, ${n}!`,
-    withdrawTitle: "Delete account", withdrawLead: "Your nickname, favorites, likes and comments will be permanently deleted.",
+    withdrawTitle: "Delete account", withdrawLead: "Deleting your account removes the following right away. This can’t be undone.",
+    withdrawGone: "Deleted: your nickname, favorites, likes (also removed from the counts), your comments and your login account",
+    withdrawKept: "Kept: if you were ever blocked for breaking the rules, only the block record is kept for 1 year from the block date.",
+    withdrawWord: "DELETE", withdrawType: (w) => `To continue, type “${w}” below.`, withdrawTypeLabel: "Confirmation text",
+    withdrawMismatch: (w) => `Please type “${w}” exactly.`,
     withdrawGo: "Delete", withdrawDone: "Your account was deleted. Thanks for being here.", withdrawFail: "Couldn’t finish deleting. Please try again.",
     popupBlocked: "The login window was blocked. Please allow pop-ups.", loginFail: "Couldn’t log in. Please try again.",
     iaTitle: (a) => `Google login is blocked inside ${a}`,
     iaLead: "For security, Google doesn’t allow logging in from in-app browsers.",
+    settings: "Settings", setTitle: "Settings", setLead: "Manage your account and how the site looks.",
+    grpProfile: "Profile", grpSite: "Site",
+    fNick: "Nickname", fNickNote: "Nicknames can’t be changed after sign-up.",
+    fEmail: "Email", fEmailNote: "Your Google account email. Never shown to others.",
+    fLogin: "Sign-in method", fLoginVal: "Signed in with Google", fLoginNote: "This site never receives or stores a password.",
+    fWithdrawNote: "This can’t be undone.",
+    profileWait: "Checking your login…", profileLogin: "Log in to see your profile.",
+    profileOff: "Member features are unavailable right now.",
+    fTheme: "Theme", themeLight: "Light", themeDark: "Dark", themeSystem: "System",
+    themeNote: "“System” follows your device’s appearance setting.",
+    fLang: "Language", siteNote: "Site settings are saved in this browser only.",
     iaApps: { kakao: "KakaoTalk", insta: "Instagram", fb: "Facebook", naver: "the NAVER app", line: "LINE", daum: "the Daum app", everytime: "Everytime", band: "BAND", app: "this app" },
   },
 };
@@ -107,6 +137,7 @@ const ICON = {
   heart: '<svg class="pc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
   google: '<svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9Z"/></svg>',
   thumb: '<svg class="pc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>',
+  gear: '<svg class="pc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
   chat: '<svg class="pc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>',
 };
 
@@ -129,14 +160,14 @@ const CSS = `
 .pc-menu .pc-who b{display:block;color:var(--ink);font-size:15px}
 .pc-menu a,.pc-menu button{display:flex;width:100%;align-items:center;gap:8px;padding:10px 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:14px;text-align:left;text-decoration:none;cursor:pointer}
 .pc-menu a:hover,.pc-menu button:hover{background:var(--surface-2)}
-.pc-menu .pc-danger{color:var(--muted);font-size:13px}
 .pc-fav{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px 0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:border-color .2s,background .2s,color .2s,transform .15s}
 .pc-fav .pc-ic{font-size:17px;transition:transform .25s cubic-bezier(.16,1,.3,1)}
 .pc-fav:hover{border-color:#D9534F}
 .pc-fav:active{transform:scale(.97)}
 .pc-fav[aria-pressed="true"]{border-color:#D9534F;color:#B83A36;background:color-mix(in srgb,#D9534F 9%,var(--surface))}
 .pc-fav[aria-pressed="true"] .pc-ic{fill:currentColor;transform:scale(1.08)}
-@media (prefers-color-scheme:dark){.pc-fav[aria-pressed="true"]{color:#F08B87}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pc-fav[aria-pressed="true"]{color:#F08B87}}
+:root[data-theme="dark"] .pc-fav[aria-pressed="true"]{color:#F08B87}
 .pc-like{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px 0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:border-color .2s,background .2s,color .2s,transform .15s}
 .pc-like .pc-ic{font-size:17px;transition:transform .25s cubic-bezier(.16,1,.3,1)}
 .pc-like .pc-cnt-n{font-family:Outfit,"Noto Sans KR",sans-serif;font-weight:600}
@@ -206,6 +237,35 @@ const CSS = `
 }
 @keyframes pcUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.pc-dlg.pc-sheet[open]{animation:none}}
+/* 설정 화면 */
+.pc-settings{display:grid;gap:28px;max-width:720px;padding-bottom:72px}
+.pc-set-grp{min-width:0}
+.pc-set-h{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px 4px}
+.pc-set-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:4px 20px}
+.pc-set-dl{margin:0}
+.pc-set-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 16px;padding:16px 0;border:0;border-bottom:1px solid var(--line);margin:0;min-width:0}
+.pc-set-row:last-child{border-bottom:0}
+.pc-set-k{font-size:14px;font-weight:700;color:var(--ink);padding:0;float:none}
+/* fieldset의 legend는 그리드 칸에 들어가지 않으므로 float로 왼쪽 칸을 만듦 */
+.pc-set-fs{display:block}
+.pc-set-fs>legend.pc-set-k{float:left;width:150px;padding-top:7px}
+.pc-set-fs>.pc-set-v{margin-left:166px}
+.pc-set-v{margin:0;min-width:0;display:flex;flex-direction:column;gap:6px}
+.pc-set-val{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);overflow-wrap:anywhere}
+.pc-set-v small,.pc-set-danger small{font-size:12.5px;color:var(--muted);line-height:1.5}
+.pc-set-msg{padding:18px 0;color:var(--ink-soft,var(--muted));display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.pc-set-msg p{margin:0}
+.pc-seg{display:flex;flex-wrap:wrap;gap:6px}
+.pc-seg label{position:relative;cursor:pointer}
+.pc-seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.pc-seg span{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong,var(--line));background:var(--surface);color:var(--ink);font-size:14px;font-weight:500}
+.pc-seg input:checked+span{background:var(--brand);border-color:var(--brand);color:var(--on-brand,#fff);font-weight:700}
+.pc-seg input:focus-visible+span{outline:2px solid var(--gold,var(--brand-mid));outline-offset:2px}
+.pc-set-danger{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:6px;padding:18px 0 16px;border-top:1px dashed var(--line-strong,var(--line))}
+.pc-set-wd{border:0;background:none;padding:6px 0;font:inherit;font-size:13.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;border-radius:6px}
+.pc-set-wd:hover,.pc-set-wd:focus-visible{color:#B83A36}
+.pc-wd-list{margin:0 0 14px;padding-left:18px;font-size:13.5px;color:var(--ink-soft,var(--muted));line-height:1.6;display:grid;gap:4px}
+@media (max-width:560px){.pc-set-card{padding:2px 16px}.pc-set-row{grid-template-columns:minmax(0,1fr)}.pc-set-fs>legend.pc-set-k{width:100%;padding:0 0 8px}.pc-set-fs>.pc-set-v{margin-left:0;clear:both}}
 .pc-toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:80;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:14px;font-weight:500;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 12px 30px -10px rgb(0 0 0 / .4);transition:opacity .25s,transform .25s;pointer-events:none}
 .pc-toast.on{opacity:1;transform:translate(-50%,0)}
 `;
@@ -258,7 +318,7 @@ function dialog(html, onSubmit, setup) {
       const btn = form.querySelector("[type=submit]");
       btn.disabled = true;
       try { const r = await onSubmit(form); if (r !== false) resolve(done(r ?? true)); }
-      finally { if (d.isConnected) btn.disabled = false; }
+      finally { if (d.isConnected) btn.disabled = !!(form.word && !withdrawOk(form.word.value)); }
     });
     if (setup) setup(d);
     d.showModal();
@@ -457,13 +517,22 @@ async function signupFlow() {
   return true;
 }
 
+/* 회원 탈퇴 — 설정 → 프로필에서만 들어옵니다(계정 메뉴에서는 뺐음).
+   확인 문구('탈퇴' / 'DELETE')를 직접 입력해야 버튼이 켜집니다. 삭제 순서는 예전과 같습니다:
+   좋아요 취소 → 내 댓글 삭제(publicId + 예전 uid) → 계정·닉네임·즐겨찾기·myLikes → 로그인 계정(필요하면 재인증). */
+const withdrawOk = (v) => v.trim().toLowerCase() === String(t("withdrawWord")).toLowerCase();
 async function withdrawFlow() {
+  const word = t("withdrawWord");
   const go = await dialog(`
     <h3>${esc(t("withdrawTitle"))}</h3>
     <p class="pc-lead">${esc(t("withdrawLead"))}</p>
+    <ul class="pc-wd-list"><li>${esc(t("withdrawGone"))}</li><li>${esc(t("withdrawKept"))}</li></ul>
+    <label class="pc-f" for="pcWdWord">${esc(t("withdrawType", word))}</label>
+    <input type="text" id="pcWdWord" name="word" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${esc(t("withdrawTypeLabel"))}">
     <p class="pc-err" aria-live="polite"></p>
-    <div class="pc-acts"><button class="pc-btn ghost" type="button" data-cancel>${esc(t("cancel"))}</button><button class="pc-btn danger" type="submit">${esc(t("withdrawGo"))}</button></div>`,
+    <div class="pc-acts"><button class="pc-btn ghost" type="button" data-cancel>${esc(t("cancel"))}</button><button class="pc-btn danger" type="submit" disabled>${esc(t("withdrawGo"))}</button></div>`,
   async (form) => {
+    if (!withdrawOk(form.word.value)) { form.querySelector(".pc-err").textContent = t("withdrawMismatch", word); return false; }
     const { db, F, A, auth } = fb;
     try {
       // 0) 내가 누른 좋아요 취소(수도 함께 줄임). 이미 지워진 댓글이면 기록만 지움.
@@ -509,8 +578,71 @@ async function withdrawFlow() {
       }
     } catch (e) { console.error(e); form.querySelector(".pc-err").textContent = t("withdrawFail"); return false; }
     return true;
+  }, (d) => {
+    const inp = d.querySelector("#pcWdWord"), btn = d.querySelector("[type=submit]");
+    inp.addEventListener("input", () => { btn.disabled = !withdrawOk(inp.value); });
+    setTimeout(() => inp.focus(), 0);
   });
   if (go) { commentCache.clear(); toast(t("withdrawDone")); }
+}
+
+/* ---------------- 설정 화면 (#/settings) ----------------
+   index.html이 PnPCommunity.mountSettings(el, { setLang, getLang })로 붙입니다.
+   묶음은 SETTINGS_GROUPS 배열로 두어, 나중에 알림·데이터 내보내기 같은 묶음을 한 줄씩 덧붙일 수 있게 했습니다.
+   테마: localStorage "pnp-theme" = light | dark (없으면 시스템). 각 페이지 <head>의 작은 스크립트가 그려지기 전에 적용합니다. */
+const THEME_KEY = "pnp-theme";
+function getTheme() { try { const v = localStorage.getItem(THEME_KEY); return v === "light" || v === "dark" ? v : "system"; } catch (e) { return "system"; } }
+function setTheme(v) {
+  try { v === "light" || v === "dark" ? localStorage.setItem(THEME_KEY, v) : localStorage.removeItem(THEME_KEY); } catch (e) {}
+  const r = document.documentElement;
+  if (v === "light" || v === "dark") r.dataset.theme = v; else delete r.dataset.theme;
+}
+let settingsHost = null; // { el, setLang, getLang }
+
+function setRow(label, value, note) {
+  return `<div class="pc-set-row"><dt class="pc-set-k">${esc(label)}</dt><dd class="pc-set-v"><span class="pc-set-val">${value}</span>${note ? `<small>${esc(note)}</small>` : ""}</dd></div>`;
+}
+function setChoice(name, label, cur, opts, note) {
+  return `<fieldset class="pc-set-row pc-set-fs"><legend class="pc-set-k">${esc(label)}</legend><div class="pc-set-v"><div class="pc-seg">${opts.map(([v, l]) =>
+    `<label><input type="radio" name="${name}" value="${v}"${v === cur ? " checked" : ""}><span>${esc(l)}</span></label>`).join("")}</div>${note ? `<small>${esc(note)}</small>` : ""}</div></fieldset>`;
+}
+function settingsProfile() {
+  if (!ENABLED) return `<p class="pc-set-msg">${esc(t("profileOff"))}</p>`;
+  if (!authReady) return `<p class="pc-set-msg">${esc(t("profileWait"))}</p>`;
+  if (!(user && profile)) return `<div class="pc-set-msg"><p>${esc(t("profileLogin"))}</p><button type="button" class="pc-btn" data-pc-login>${ICON.google}${esc(t("loginGoogle"))}</button></div>`;
+  return `<dl class="pc-set-dl">${setRow(t("fNick"), esc(profile.nickname), t("fNickNote"))}${setRow(t("fEmail"), esc(user.email || "-"), t("fEmailNote"))}${setRow(t("fLogin"), `${ICON.google}${esc(t("fLoginVal"))}`, t("fLoginNote"))}</dl>
+    <div class="pc-set-danger"><button type="button" class="pc-set-wd" data-set="withdraw">${esc(t("withdraw"))}</button><small>${esc(t("fWithdrawNote"))}</small></div>`;
+}
+function settingsSite() {
+  const lg = settingsHost?.getLang?.() || lang();
+  return setChoice("pcTheme", t("fTheme"), getTheme(), [["light", t("themeLight")], ["dark", t("themeDark")], ["system", t("themeSystem")]], t("themeNote"))
+    + setChoice("pcLang", t("fLang"), lg, [["ko", "한국어"], ["en", "English"]], t("siteNote"));
+}
+const SETTINGS_GROUPS = [
+  { id: "profile", title: "grpProfile", render: settingsProfile },
+  { id: "site", title: "grpSite", render: settingsSite },
+];
+function renderSettings() {
+  const el = settingsHost?.el;
+  if (!el || !el.isConnected) return;
+  const focusName = document.activeElement?.closest?.(".pc-settings") ? (document.activeElement.name || document.activeElement.dataset?.set || "") : "";
+  el.innerHTML = `<header class="phead"><h1>${esc(t("setTitle"))}</h1><p>${esc(t("setLead"))}</p></header>
+    <div class="pc-settings">${SETTINGS_GROUPS.map((g) => `<section class="pc-set-grp" aria-labelledby="pcSet-${g.id}"><h2 class="pc-set-h" id="pcSet-${g.id}">${esc(t(g.title))}</h2><div class="pc-set-card">${g.render()}</div></section>`).join("")}</div>`;
+  if (focusName) el.querySelector(`input[name="${focusName}"]:checked, [data-set="${focusName}"]`)?.focus();
+}
+function mountSettings(el, host = {}) {
+  const first = !settingsHost || settingsHost.el !== el;
+  settingsHost = { el, setLang: host.setLang, getLang: host.getLang };
+  if (first) {
+    el.addEventListener("change", (e) => {
+      const r = e.target.closest("input[type=radio]");
+      if (!r) return;
+      if (r.name === "pcTheme") { setTheme(r.value); renderSettings(); }
+      if (r.name === "pcLang" && settingsHost.setLang) settingsHost.setLang(r.value); // 화면은 lang 변경 감지(renderAll)로 다시 그림
+    });
+    el.addEventListener("click", (e) => { if (e.target.closest("[data-set=withdraw]")) withdrawFlow(); });
+  }
+  renderSettings();
 }
 
 /* ---------------- 상단 메뉴: 로그인 / 내 계정 ---------------- */
@@ -536,15 +668,14 @@ function renderAcct() {
       m.innerHTML = `<div class="pc-who"><b>${esc(profile.nickname)}</b>${esc(user.email || "")}</div>
         <a role="menuitem" href="/#/my">${ICON.heart}${esc(t("myFavs"))}</a>
         ${isAdmin ? `<a role="menuitem" href="/admin.html">🛠 댓글 관리</a>` : ""}
-        <button role="menuitem" type="button" data-a="out">${esc(t("logout"))}</button>
-        <button role="menuitem" type="button" data-a="del" class="pc-danger">${esc(t("withdraw"))}</button>`;
+        <a role="menuitem" href="/#/settings">${ICON.gear}${esc(t("settings"))}</a>
+        <button role="menuitem" type="button" data-a="out">${esc(t("logout"))}</button>`;
       m.addEventListener("click", (e) => {
         const a = e.target.closest("[data-a]")?.dataset.a;
         if (!a && e.target.closest("a")) { closeMenu(); return; }
         if (!a) return;
         closeMenu();
         if (a === "out") signOut();
-        if (a === "del") withdrawFlow();
       });
       btn.parentElement.appendChild(m); openMenu = m; btn.setAttribute("aria-expanded", "true");
       m.querySelector("a,button")?.focus();
@@ -681,7 +812,7 @@ function renderComments(root) {
     box.dataset.mode = mode; box.dataset.lang = lang(); box.dataset.nick = profile?.nickname || "";
     if (mode === "form") {
       box.innerHTML = `<form class="pc-form"><label class="sr" for="pcText-${esc(slug)}" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${esc(t("cmTitle"))}</label>
-        <textarea id="pcText-${esc(slug)}" name="text" maxlength="${COMMENT_MAX + 200}" placeholder="${esc(t("cmPh"))}"></textarea>
+        <textarea id="pcText-${esc(slug)}" name="text" maxlength="${COMMENT_MAX + 200}"></textarea>
         <div class="pc-form-foot"><span class="pc-as"><span class="pc-av" aria-hidden="true">${esc([...profile.nickname][0].toUpperCase())}</span>${esc(profile.nickname)}</span><span class="pc-cnt">0 / ${COMMENT_MAX}</span><button class="pc-btn" type="submit" disabled>${esc(t("cmPost"))}</button></div></form>`;
       const form = box.querySelector("form"), ta = form.text, cnt = form.querySelector(".pc-cnt"), btn = form.querySelector("button");
       const upd = () => { const n = ta.value.length; cnt.textContent = `${n} / ${COMMENT_MAX}`; cnt.classList.toggle("over", n > COMMENT_MAX); btn.disabled = !ta.value.trim() || n > COMMENT_MAX; };
@@ -756,6 +887,7 @@ document.addEventListener("click", (e) => {
 /* ---------------- 그리기 ---------------- */
 function renderAll() {
   renderAcct();
+  renderSettings();
   renderLikes();
   renderFavs();
   document.querySelectorAll("[data-comments]").forEach(renderComments);
@@ -802,6 +934,7 @@ window.PnPCommunity = {
   toggleFav: (slug) => (ENABLED ? toggleFav(slug) : undefined),
   firebase: () => loadFirebase(),
   refresh: () => renderAll(),
+  mountSettings,
   toast,
 };
 // 로컬 테스트 전용: 에뮬레이터에서 가짜 구글 계정으로 로그인

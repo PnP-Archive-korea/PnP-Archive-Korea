@@ -453,13 +453,15 @@ const enAttr = (en) => (en ? ` data-en="${escHtml(en)}"` : "");
 // 정적 페이지 공통 조각 — 게임 페이지와 /archive/ 목록 페이지가 같이 씁니다.
 // BASE_CSS: 브랜드 토큰 + 상단 메뉴 스타일 / NAV_JS: 모바일 메뉴·KO/EN·검색 동작
 // ─────────────────────────────────────────────
-const BASE_CSS = `/* 사이트(index.html)와 같은 브랜드 토큰 — 골드 메인 + 그린 보조, 커팅 매트 모티프 */
-/* 사이트(index.html)와 같은 브랜드 토큰 — 골드 메인 + 그린 보조, 커팅 매트 모티프 */
+const BASE_CSS = `/* 사이트(index.html)와 같은 브랜드 토큰 — 골드 메인 + 그린 보조, 커팅 매트 모티프.
+   다크: 기기 설정을 따르되, 사이트 설정(localStorage pnp-theme → <html data-theme>)이 있으면 그 값이 우선 */
 :root{--bg:#F1F3E8;--surface:#FBFCF5;--surface-2:#E6EBD6;--ink:#1B2410;--muted:#5C6747;--line:#D9DEC8;--brand:#314D03;--brand-mid:#476814;--gold:#F9B365;--gold-hi:#FCC175;--gold-deep:#A85F1A;--on-gold:#26360A;--mat:#2D4708;--mat-line:rgb(243 238 220 / .09);--mat-line-strong:rgb(243 238 220 / .2)}
-@media (prefers-color-scheme:dark){:root{--bg:#10160B;--surface:#182112;--surface-2:#222D19;--ink:#ECEFE0;--muted:#A3AD8C;--line:#2C3823;--brand:#9DC45A;--brand-mid:#B5D57E;--gold-deep:#F2A65A;--mat:#1E3205}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10160B;--surface:#182112;--surface-2:#222D19;--ink:#ECEFE0;--muted:#A3AD8C;--line:#2C3823;--brand:#9DC45A;--brand-mid:#B5D57E;--gold-deep:#F2A65A;--mat:#1E3205}}
+:root[data-theme="dark"]{--bg:#10160B;--surface:#182112;--surface-2:#222D19;--ink:#ECEFE0;--muted:#A3AD8C;--line:#2C3823;--brand:#9DC45A;--brand-mid:#B5D57E;--gold-deep:#F2A65A;--mat:#1E3205}
 /* 상단 메뉴에서만 쓰는 추가 토큰 (index.html 값) — 아래 본문 색에는 영향 없음 */
 :root{--line-strong:#B9C2A0;--ink-soft:#3F4A2B;--brand-hi:#5F8426;--on-brand:#F6F1E2;--nav-bg:rgba(241,243,232,.84)}
-@media (prefers-color-scheme:dark){:root{--line-strong:#43532C;--ink-soft:#C6CEB0;--brand-hi:#B3D47A;--on-brand:#14200A;--nav-bg:rgba(16,22,10,.82)}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line-strong:#43532C;--ink-soft:#C6CEB0;--brand-hi:#B3D47A;--on-brand:#14200A;--nav-bg:rgba(16,22,10,.82)}}
+:root[data-theme="dark"]{--line-strong:#43532C;--ink-soft:#C6CEB0;--brand-hi:#B3D47A;--on-brand:#14200A;--nav-bg:rgba(16,22,10,.82)}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all}
 a{color:inherit}
@@ -642,6 +644,7 @@ function gamePageHtml(g, related) {
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<script>try{var pt=localStorage.getItem("pnp-theme");if(pt==="light"||pt==="dark")document.documentElement.dataset.theme=pt}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escHtml(title)}</title>
 <meta name="description" content="${escHtml(desc)}">
@@ -860,6 +863,7 @@ function archiveHubHtml(games) {
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<script>try{var pt=localStorage.getItem("pnp-theme");if(pt==="light"||pt==="dark")document.documentElement.dataset.theme=pt}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escHtml(title)}</title>
 <meta name="description" content="${escHtml(desc)}">

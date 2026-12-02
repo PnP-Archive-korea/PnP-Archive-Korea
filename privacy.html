@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<script>try{var pt=localStorage.getItem("pnp-theme");if(pt==="light"||pt==="dark")document.documentElement.dataset.theme=pt}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>개인정보 처리방침 · PnP 아카이브 KOREA</title>
 <meta name="description" content="PnP 아카이브 KOREA의 개인정보처리방침 — 구글 로그인, 즐겨찾기, 댓글 기능에서 처리하는 개인정보 안내.">
@@ -11,7 +12,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <style>
 :root{--bg:#F1F3E8;--surface:#FBFCF5;--surface-2:#E6EBD6;--ink:#1B2410;--muted:#5C6747;--line:#D9DEC8;--brand-mid:#476814;--gold-deep:#A85F1A}
-@media (prefers-color-scheme:dark){:root{--bg:#10160B;--surface:#182112;--surface-2:#222D19;--ink:#ECEFE0;--muted:#A3AD8C;--line:#2C3823;--brand-mid:#B5D57E;--gold-deep:#F2A65A}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10160B;--surface:#182112;--surface-2:#222D19;--ink:#ECEFE0;--muted:#A3AD8C;--line:#2C3823;--brand-mid:#B5D57E;--gold-deep:#F2A65A}}
+:root[data-theme="dark"]{--bg:#10160B;--surface:#182112;--surface-2:#222D19;--ink:#ECEFE0;--muted:#A3AD8C;--line:#2C3823;--brand-mid:#B5D57E;--gold-deep:#F2A65A}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:"Noto Sans KR",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased;word-break:keep-all}
 main{max-width:800px;margin:0 auto;padding:40px 24px 80px}
@@ -60,7 +62,7 @@ a{color:var(--brand-mid)}
   <section id="p2">
     <h2>2. 개인정보의 처리 및 보유 기간</h2>
     <ul>
-      <li>회원 정보(로그인 계정·닉네임·즐겨찾기·좋아요 기록·댓글): <b>회원 탈퇴 시까지</b>. 탈퇴는 로그인 후 오른쪽 위 계정 메뉴 → ‘회원 탈퇴’에서 직접 할 수 있습니다.</li>
+      <li>회원 정보(로그인 계정·닉네임·즐겨찾기·좋아요 기록·댓글): <b>회원 탈퇴 시까지</b>. 탈퇴는 로그인 후 오른쪽 위 계정 메뉴 → ‘설정’ → ‘프로필’ → ‘회원 탈퇴’에서 직접 할 수 있습니다.</li>
       <li>댓글: 작성자가 직접 삭제하거나 운영자가 삭제할 때까지(최대 회원 탈퇴 시까지).</li>
       <li>차단 기록(운영 원칙을 어겨 댓글 작성이 차단된 경우): 탈퇴 후 다시 가입해 같은 위반을 되풀이하는 것을 막기 위해 <b>차단일로부터 1년</b> 동안 보관하며, 이 기간에는 회원 탈퇴를 해도 남습니다. 1년이 지나면 파기되고 차단도 풀립니다.</li>
       <li>방문 통계(Google Analytics): Google Analytics의 데이터 보관 기간 설정(현재 14개월)에 따릅니다.</li>
@@ -132,7 +134,7 @@ a{color:var(--brand-mid)}
     <h2>10. 정보주체와 법정대리인의 권리·의무 및 행사 방법</h2>
     <ul>
       <li>이용자는 언제든 자신의 개인정보에 대해 열람, 정정·삭제, 처리정지를 요구할 수 있습니다.</li>
-      <li>즐겨찾기·좋아요 취소, 댓글 삭제, 회원 탈퇴는 사이트에서 직접 할 수 있습니다. 닉네임은 가입 때 정한 것을 계속 쓰며, 바꾸려면 탈퇴 후 다시 가입해야 합니다. 그 밖의 요구는 12항의 연락처로 보내 주시면 지체 없이 조치하고 결과를 알려 드립니다.</li>
+      <li>즐겨찾기·좋아요 취소, 댓글 삭제, 회원 탈퇴(오른쪽 위 계정 메뉴 → 설정 → 프로필 → 회원 탈퇴)는 사이트에서 직접 할 수 있습니다. 닉네임은 가입 때 정한 것을 계속 쓰며, 바꾸려면 탈퇴 후 다시 가입해야 합니다. 그 밖의 요구는 12항의 연락처로 보내 주시면 지체 없이 조치하고 결과를 알려 드립니다.</li>
       <li>법정대리인이나 위임받은 사람 등 대리인을 통해서도 권리를 행사할 수 있으며, 이 경우 위임 사실을 확인할 수 있는 자료를 함께 보내 주세요.</li>
       <li>이용자는 자신의 개인정보와 다른 사람의 개인정보·사생활을 침해하지 않도록 주의해야 합니다.</li>
     </ul>

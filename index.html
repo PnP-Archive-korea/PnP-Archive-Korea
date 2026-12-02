@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<script>try{var pt=localStorage.getItem("pnp-theme");if(pt==="light"||pt==="dark")document.documentElement.dataset.theme=pt}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PnP 아카이브 KOREA (PnP Archive KOREA) — 당신의 보드게임을 탐색하세요</title>
 <meta name="description" content="PnP Archive KOREA — 한국어 PnP(Print and Play) 보드게임 아카이브. 한곳에서 찾고, 인쇄하고, 플레이하세요.">
@@ -896,12 +897,42 @@ footer{margin-top:clamp(72px,10vw,128px);border-top:1px solid var(--line);paddin
 
 <!-- ================= MY (즐겨찾기 — assets/community.js 로그인 필요) ================= -->
 <div id="page-my" data-page hidden>
-  <div class="wrap">
+  <div class="wrap" data-browser="my">
     <header class="phead">
       <h1>내 즐겨찾기</h1>
       <p>게임 상세 페이지에서 하트를 누른 게임이 여기에 모여요.</p>
+      <div class="arch-search" id="mySearch" hidden>
+        <label class="sr" for="mQ">즐겨찾기에서 게임 이름, 작가로 검색</label>
+        <i data-lucide="search" class="ic"></i>
+        <input class="field b-q" id="mQ" type="search" placeholder="즐겨찾기에서 게임 이름, 작가로 검색">
+      </div>
     </header>
     <div id="myBody" data-dyn class="my-body"></div>
+    <div class="arch" id="myArch" hidden>
+      <aside data-dyn class="filters b-filters" id="mFilters" aria-label="필터"></aside>
+      <section aria-label="검색 결과">
+        <div class="toolbar">
+          <p class="count"><b class="b-count">0</b>개의 게임</p>
+          <div class="tb-right">
+            <button class="btn-ghost ffbtn b-ff" aria-expanded="false" aria-controls="mFilters"><i data-lucide="sliders-horizontal" class="ic"></i>필터<span class="ff-n" hidden></span></button>
+            <label class="sr" for="mSort">정렬</label>
+            <select class="select b-sort" id="mSort"><option value="saved">최근에 담은 순</option><option value="new">최신 등록순</option><option value="year">발표연도순</option><option value="likes">좋아요 많은 순</option><option value="name">이름순</option></select>
+          </div>
+        </div>
+        <div class="active-row b-active" data-dyn hidden></div>
+        <div class="ggrid b-grid" data-dyn></div>
+        <div class="b-sentinel" aria-hidden="true"></div>
+        <p class="loadstate b-status" data-dyn aria-live="polite"></p>
+      </section>
+    </div>
+  </div>
+  <div class="sheet-backdrop b-backdrop" hidden></div>
+</div>
+
+<!-- ================= SETTINGS (내용은 assets/community.js가 그림 — 문구도 그쪽 TXT) ================= -->
+<div id="page-settings" data-page hidden>
+  <div class="wrap">
+    <div id="settingsBody" data-dyn><p class="loadstate">…</p></div>
   </div>
 </div>
 
@@ -1110,6 +1141,7 @@ const EN = {
   "게임 이름, 작가로 검색":"Search by title or designer", "번역 게임 이름, 원작자, 번역자로 검색":"Search by title, designer or translator", "번역자":"Translator",
   "개의 게임":" games", "개의 번역 게임":" translated games", "필터":"Filters", "정렬":"Sort", "검색 결과":"Search results",
   "최신 등록순":"Newest first", "발표연도순":"By release year", "이름순":"By name",
+  "최근에 담은 순":"Recently saved", "즐겨찾기에서 게임 이름, 작가로 검색":"Search your favorites by title or designer",
   "해외 창작자의 허가를 받아 한국어로 옮긴 PnP 게임만 모았어요.":"Only PnP games translated into Korean with permission from their original creators.",
   // submit
   "규칙만 완성되면 실물 제작 없이도 발표하고 피드백을 받을 수 있어요.":"Once your rules are ready, you can publish and get feedback without manufacturing a thing.",
@@ -1282,8 +1314,8 @@ const L = {
 };
 const SITE = { ko: "PnP 아카이브 KOREA", en: "PnP Archive KOREA" };
 const PAGE_TITLES = {
-  ko: { home: "PnP 아카이브 KOREA (PnP Archive KOREA) — 당신의 보드게임을 탐색하세요", archive: "게임 아카이브", translated: "해외 번역 PnP", submit: "게임 등록하기", about: "소개 · 문의", my: "내 즐겨찾기" },
-  en: { home: "PnP Archive KOREA — Find your next board game", archive: "Game Archive", translated: "Translated PnP", submit: "Submit a Game", about: "About · Contact", my: "My favorites" }
+  ko: { home: "PnP 아카이브 KOREA (PnP Archive KOREA) — 당신의 보드게임을 탐색하세요", archive: "게임 아카이브", translated: "해외 번역 PnP", submit: "게임 등록하기", about: "소개 · 문의", my: "내 즐겨찾기", settings: "설정" },
+  en: { home: "PnP Archive KOREA — Find your next board game", archive: "Game Archive", translated: "Translated PnP", submit: "Submit a Game", about: "About · Contact", my: "My favorites", settings: "Settings" }
 };
 const SITE_DESC = { ko: "PnP Archive KOREA — 한국어 PnP(Print and Play) 보드게임 아카이브. 한곳에서 찾고, 인쇄하고, 플레이하세요.", en: "Korean print-and-play board games in one place. Find them, print them, play them." };
 function setDocMeta(page){
@@ -1532,10 +1564,10 @@ function buildFacets(){ FACETS = [
   { k:"lg",  label:"언어",       opts:present("lg", ["한국어","영어","기타"]).map(v=>[v,v]), test:(g,v)=>g.lg.includes(v) },
 ].filter(f => f.k !== "cp" || f.opts.length); } // 공용 기물 값이 하나도 없으면 필터 칸 자체를 숨김
 const PAGE = 24;
-function makeBrowser(root, base, pid){
+function makeBrowser(root, base, pid, opt = {}){
   const $ = sel => root.querySelector(sel);
   const page = document.getElementById("page-" + pid);
-  const st = { q:"", sort:"new", shown:0, sel:Object.fromEntries(FACETS.map(f=>[f.k,new Set()])) };
+  const st = { q:"", sort: opt.sort || "new", shown:0, sel:Object.fromEntries(FACETS.map(f=>[f.k,new Set()])) };
   const panel = $(".b-filters"), ff = $(".b-ff"), backdrop = page.querySelector(".b-backdrop");
 
   const openK = new Set(FACETS.filter(f=>f.open).map(f=>f.k));
@@ -1561,7 +1593,7 @@ function makeBrowser(root, base, pid){
     return FACETS.every(f => f.k===skip || !st.sel[f.k].size || [...st.sel[f.k]].some(v=>f.test(g,v)));
   };
   function list(){
-    let l = base.filter(g=>passes(g));
+    let l = base.filter(g=>passes(g)); // sort "saved"(즐겨찾기): base 순서(최근에 담은 순) 그대로
     if (st.sort === "name") l = [...l].sort((a,b)=>TT(a).localeCompare(TT(b), LANG));
     else if (st.sort === "year") l = [...l].sort((a,b)=>(b.year||0)-(a.year||0));
     else if (st.sort === "likes") l = [...l].sort((a,b)=>(b.lk||0)-(a.lk||0));
@@ -1626,6 +1658,7 @@ function makeBrowser(root, base, pid){
     const q = e.target.value.trim().toLowerCase(); e.target.closest(".fsec-b").querySelectorAll(".opt").forEach(o=>o.hidden = q && !o.querySelector(".l").textContent.toLowerCase().includes(q));
   });
   $(".b-q").addEventListener("input", e=>{ st.q=e.target.value; render(); });
+  $(".b-sort").value = st.sort;
   $(".b-sort").addEventListener("change", e=>{ st.sort=e.target.value; render(); });
   $(".b-grid").addEventListener("click", e=>{ if(e.target.closest("[data-reset]")) reset(); });
   $(".b-active").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; const {k,v}=b.dataset; if(k==="q") st.q=""; else st.sel[k].delete(v); render(); });
@@ -1635,7 +1668,7 @@ function makeBrowser(root, base, pid){
   // 무한 스크롤: 끝에 닿기 전(900px 앞)에 미리 다음 24개를 붙인다
   new IntersectionObserver(es=>{ if (es.some(e=>e.isIntersecting) && !page.hidden) appendMore(); }, { rootMargin:"0px 0px 900px 0px" }).observe($(".b-sentinel"));
   render();
-  return { search(q){ st.q=q; render(); }, close: closeSheet, relabel(){ build(); render(); } };
+  return { search(q){ st.q=q; render(); }, close: closeSheet, relabel(){ build(); render(); }, setBase(b){ base = b; render(); } };
 }
 let archiveB = null, trB = null, pendingQ = "", pendingGame = "";
 document.getElementById("navSearch").addEventListener("submit", e=>{ e.preventDefault(); const q = document.getElementById("q").value; if (archiveB) archiveB.search(q); else pendingQ = q; location.hash = "#/archive"; });
@@ -1696,33 +1729,38 @@ const MY = {
   emptyT: () => LANG === "en" ? "No favorites yet" : "아직 즐겨찾기한 게임이 없어요",
   emptyP: () => LANG === "en" ? "Tap the heart on any game page to save it here." : "게임 상세 페이지에서 ♡ 즐겨찾기를 누르면 여기에 모여요.",
   browse: () => LANG === "en" ? "Browse games" : "게임 둘러보기",
-  count: n => LANG === "en" ? `${n} saved game${n === 1 ? "" : "s"} · newest first` : `${n}개의 게임 · 최근에 담은 순`,
 };
+// 즐겨찾기 목록은 아카이브와 같은 검색·필터(makeBrowser)를 쓰되, 대상은 내가 담은 게임만
+let myB = null;
 function renderMy(){
   const box = document.getElementById("myBody");
   if (!box) return;
+  const arch = document.getElementById("myArch"), search = document.getElementById("mySearch");
+  const msg = (html) => { box.hidden = false; arch.hidden = true; search.hidden = true; if (myB) myB.close(); box.innerHTML = html; icons(); };
   const pc = window.PnPCommunity;
   const st = pc && pc.enabled ? pc.state() : null;
-  if (!st){ box.innerHTML = `<div class="my-empty"><b>${MY.off()}</b></div>`; return; }
-  if (!st.authReady){ box.innerHTML = `<p class="loadstate">${MY.wait()}</p>`; return; }
-  if (!st.signedIn){
-    box.innerHTML = `<div class="my-empty"><b>${MY.loginT()}</b><span>${MY.loginP()}</span><button type="button" class="btn-brand" data-pc-login>${ic("log-in")}${MY.login()}</button></div>`;
-    icons(); return;
-  }
-  if (!LOADED || !st.favsReady){ box.innerHTML = `<div class="ggrid">${skeletons(3)}</div>`; return; }
+  if (!st) return msg(`<div class="my-empty"><b>${MY.off()}</b></div>`);
+  if (!st.authReady) return msg(`<p class="loadstate">${MY.wait()}</p>`);
+  if (!st.signedIn) return msg(`<div class="my-empty"><b>${MY.loginT()}</b><span>${MY.loginP()}</span><button type="button" class="btn-brand" data-pc-login>${ic("log-in")}${MY.login()}</button></div>`);
+  if (!LOADED || !st.favsReady) return msg(`<div class="ggrid">${skeletons(3)}</div>`);
   const bySlug = new Map(GAMES.map(g => [g.slug, g]));
-  const list = st.favs.slice().reverse().map(s => bySlug.get(s)).filter(Boolean);
-  if (!list.length){
-    box.innerHTML = `<div class="my-empty"><b>${MY.emptyT()}</b><span>${MY.emptyP()}</span><a class="btn-brand" href="#/archive">${MY.browse()}</a></div>`;
-    return;
-  }
-  box.innerHTML = `<p class="count" style="margin-bottom:16px">${MY.count(list.length)}</p><div class="ggrid">${list.map(gameCard).join("")}</div>`;
-  icons();
+  const list = st.favs.slice().reverse().map(s => bySlug.get(s)).filter(Boolean); // 최근에 담은 순
+  if (!list.length) return msg(`<div class="my-empty"><b>${MY.emptyT()}</b><span>${MY.emptyP()}</span><a class="btn-brand" href="#/archive">${MY.browse()}</a></div>`);
+  box.hidden = true; box.innerHTML = ""; arch.hidden = false; search.hidden = false;
+  if (!myB) myB = makeBrowser(document.querySelector('[data-browser="my"]'), list, "my", { sort: "saved" });
+  else myB.setBase(list);
 }
 ["pnp:auth","pnp:favs","pnp:ready"].forEach(ev => window.addEventListener(ev, () => { if (currentPage === "my") renderMy(); }));
 
+/* ---------- 설정 (#/settings) — 화면·문구는 assets/community.js(mountSettings), 언어 전환은 여기 setLang()을 그대로 씀 ---------- */
+function renderSettingsPage(){
+  const pc = window.PnPCommunity, el = document.getElementById("settingsBody");
+  if (pc && pc.mountSettings) pc.mountSettings(el, { setLang: l => { if (l !== LANG) setLang(l); }, getLang: () => LANG });
+}
+window.addEventListener("pnp:ready", () => { if (currentPage === "settings") renderSettingsPage(); });
+
 /* ---------- Router: #/home #/archive #/translated #/submit #/about (+ 예전 #/game/<id> 링크는 정적 게임 페이지로) ---------- */
-const PAGES = ["home","archive","translated","submit","about","my"];
+const PAGES = ["home","archive","translated","submit","about","my","settings"];
 let currentPage = "home";
 function goGame(id){
   if (!LOADED){ pendingGame = id; return; }
@@ -1740,7 +1778,8 @@ function route(){
   document.getElementById("mobileMenu").hidden = true; document.getElementById("menuBtn").setAttribute("aria-expanded","false");
   if (page === "home") layoutDeal();
   if (page === "my") renderMy();
-  if (archiveB) archiveB.close(); if (trB) trB.close();
+  if (page === "settings") renderSettingsPage();
+  if (archiveB) archiveB.close(); if (trB) trB.close(); if (myB) myB.close();
   setDocMeta(page);
   window.scrollTo(0, 0);
   trackPageview();
@@ -1756,7 +1795,7 @@ function setLang(l){
   const tIn = document.getElementById("pvTD");
   if (["나의 첫 PnP","My First PnP"].includes(tIn.value)) tIn.value = L.pvDefault();
   document.querySelectorAll("[data-pv] [data-k]").forEach(inp => pv[inp.dataset.k] = inp.value);
-  renderHomeGrids(); renderDeal(); renderCounts(); if (archiveB) archiveB.relabel(); if (trB) trB.relabel(); renderPreview();
+  renderHomeGrids(); renderDeal(); renderCounts(); if (archiveB) archiveB.relabel(); if (trB) trB.relabel(); if (myB) myB.relabel(); renderPreview();
   setDocMeta(currentPage);
   if (currentPage === "my") renderMy();
   icons();
