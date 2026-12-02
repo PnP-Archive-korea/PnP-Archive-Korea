@@ -114,8 +114,14 @@ th{width:32%;color:var(--muted);font-weight:500}
 .takedown-note{margin:8px 0;font-size:12.5px;color:var(--muted)}
 .back{display:inline-block;margin-top:28px;color:var(--gold-deep);text-decoration:none;font-weight:700}
 .fav-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
-.cm-jump{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;color:var(--muted);text-decoration:none}
-.cm-jump:hover{color:var(--ink);background:var(--surface-2)}
+.cm-jump{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px 0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;transition:border-color .2s,transform .15s}
+.cm-jump svg{width:17px;height:17px;flex:none}
+.cm-jump:hover{border-color:var(--brand-mid)}
+.cm-jump:active{transform:scale(.97)}
+.cm-jump .cm-n{font-family:Outfit,"Noto Sans KR",sans-serif;font-weight:600}
+.cm-jump .cm-n:empty{display:none}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #comments{scroll-margin-top:96px}
 .related{margin-top:48px}
 .related h2{font-size:21px;font-weight:900;letter-spacing:-.03em;margin-bottom:16px}
@@ -174,7 +180,7 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-si
   <h1 data-en="Age of Exploration">개척의 시대</h1>
   <div class="en" data-en="개척의 시대">Age of Exploration</div>
   <div class="by"><span class="by-item"><span data-en="Designer">작가</span> · <strong>KY81(황기영)</strong></span></div>
-  <div class="fav-row" data-community hidden><button data-like="age-of-exploration-3b2aa7" hidden></button><button data-fav="age-of-exploration-3b2aa7" hidden></button><a class="cm-jump" href="#comments">💬 <span data-en="Comments">댓글</span></a></div>
+  <div class="fav-row" data-community hidden><button data-like="age-of-exploration-3b2aa7" hidden></button><button data-fav="age-of-exploration-3b2aa7" hidden></button><a class="cm-jump" href="#comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span data-en="Comments">댓글</span><span class="cm-n" data-cm-count="age-of-exploration-3b2aa7"></span></a></div>
   <div class="desc">개척의 시대는 전략적인 선택으로 번영하는 국가를 건설하는 게임입니다.
 플레이어는 6가지 색상의 주사위 중 하나를 선택해 영토를 확장하거나, 기술을 개발하고, 건물을 건설하며, 인구를 증가시키거나 명성을 높이는 등 다양한 행동을 통해 국가를 성장시켜 나갑니다.게임은 총 3라운드로 진행되며, 종료 시 가장 많은 승점을 획득한 플레이어가 승리하게 됩니다.</div>
   <table>

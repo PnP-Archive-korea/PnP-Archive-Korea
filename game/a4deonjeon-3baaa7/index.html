@@ -111,8 +111,14 @@ th{width:32%;color:var(--muted);font-weight:500}
 .takedown-note{margin:8px 0;font-size:12.5px;color:var(--muted)}
 .back{display:inline-block;margin-top:28px;color:var(--gold-deep);text-decoration:none;font-weight:700}
 .fav-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
-.cm-jump{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;color:var(--muted);text-decoration:none}
-.cm-jump:hover{color:var(--ink);background:var(--surface-2)}
+.cm-jump{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px 0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;transition:border-color .2s,transform .15s}
+.cm-jump svg{width:17px;height:17px;flex:none}
+.cm-jump:hover{border-color:var(--brand-mid)}
+.cm-jump:active{transform:scale(.97)}
+.cm-jump .cm-n{font-family:Outfit,"Noto Sans KR",sans-serif;font-weight:600}
+.cm-jump .cm-n:empty{display:none}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #comments{scroll-margin-top:96px}
 .related{margin-top:48px}
 .related h2{font-size:21px;font-weight:900;letter-spacing:-.03em;margin-bottom:16px}
@@ -171,7 +177,7 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-si
   <h1 data-en="a4deonjeon">a4던전</h1>
   <div class="en" data-en="a4던전">a4deonjeon</div>
   <div class="by"><span class="by-item"><span data-en="Designer">작가</span> · <strong>envy_fantasy</strong></span></div>
-  <div class="fav-row" data-community hidden><button data-like="a4deonjeon-3baaa7" hidden></button><button data-fav="a4deonjeon-3baaa7" hidden></button><a class="cm-jump" href="#comments">💬 <span data-en="Comments">댓글</span></a></div>
+  <div class="fav-row" data-community hidden><button data-like="a4deonjeon-3baaa7" hidden></button><button data-fav="a4deonjeon-3baaa7" hidden></button><a class="cm-jump" href="#comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span data-en="Comments">댓글</span><span class="cm-n" data-cm-count="a4deonjeon-3baaa7"></span></a></div>
   <div class="desc">2023 PnP 공모전 참가작. 던전 탐험대와 던전 관리자의 대결 구도. 탐험대는 던전 클리어, 던전관리자는 탐험대 전멸이 목표이며 둘 다 살아남은 경우 전투 후 남은 카드 합을 비교해 높은 쪽이 승리. 준비물은 A4(던전맵), 주사위 6개, 인당 생명칩 5개, 트럼프카드 한 벌.</div>
   <table>
     <tr><th data-en="Players">인원수</th><td>1-4명</td></tr>

@@ -111,8 +111,14 @@ th{width:32%;color:var(--muted);font-weight:500}
 .takedown-note{margin:8px 0;font-size:12.5px;color:var(--muted)}
 .back{display:inline-block;margin-top:28px;color:var(--gold-deep);text-decoration:none;font-weight:700}
 .fav-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
-.cm-jump{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;color:var(--muted);text-decoration:none}
-.cm-jump:hover{color:var(--ink);background:var(--surface-2)}
+.cm-jump{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px 0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;transition:border-color .2s,transform .15s}
+.cm-jump svg{width:17px;height:17px;flex:none}
+.cm-jump:hover{border-color:var(--brand-mid)}
+.cm-jump:active{transform:scale(.97)}
+.cm-jump .cm-n{font-family:Outfit,"Noto Sans KR",sans-serif;font-weight:600}
+.cm-jump .cm-n:empty{display:none}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #comments{scroll-margin-top:96px}
 .related{margin-top:48px}
 .related h2{font-size:21px;font-weight:900;letter-spacing:-.03em;margin-bottom:16px}
@@ -171,7 +177,7 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-si
   <h1>하드워크(트럼프카드 버전)</h1>
   
   <div class="by"><span class="by-item"><span data-en="Designer">작가</span> · <strong>물빵</strong></span></div>
-  <div class="fav-row" data-community hidden><button data-like="하드워크-트럼프카드-버전-3baaa7" hidden></button><button data-fav="하드워크-트럼프카드-버전-3baaa7" hidden></button><a class="cm-jump" href="#comments">💬 <span data-en="Comments">댓글</span></a></div>
+  <div class="fav-row" data-community hidden><button data-like="하드워크-트럼프카드-버전-3baaa7" hidden></button><button data-fav="하드워크-트럼프카드-버전-3baaa7" hidden></button><a class="cm-jump" href="#comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span data-en="Comments">댓글</span><span class="cm-n" data-cm-count="하드워크-트럼프카드-버전-3baaa7"></span></a></div>
   <div class="desc">하드워크 개발 초기에 트럼프카드로 진행했던 테스트 규칙을 다듬어 공개한 Demo 규칙서와 DIY 사장명패 파일. 트럼프 카드와 동전(또는 토큰) 20개만 있으면 플레이해볼 수 있으며, 본판 대비 약 75% 수준을 즐길 수 있다고 작가가 설명.</div>
   <table>
     <tr><th data-en="Players">인원수</th><td>3-4명</td></tr>

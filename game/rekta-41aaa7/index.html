@@ -117,8 +117,14 @@ th{width:32%;color:var(--muted);font-weight:500}
 .takedown-note{margin:8px 0;font-size:12.5px;color:var(--muted)}
 .back{display:inline-block;margin-top:28px;color:var(--gold-deep);text-decoration:none;font-weight:700}
 .fav-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
-.cm-jump{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:700;color:var(--muted);text-decoration:none}
-.cm-jump:hover{color:var(--ink);background:var(--surface-2)}
+.cm-jump{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px 0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;font-weight:700;text-decoration:none;transition:border-color .2s,transform .15s}
+.cm-jump svg{width:17px;height:17px;flex:none}
+.cm-jump:hover{border-color:var(--brand-mid)}
+.cm-jump:active{transform:scale(.97)}
+.cm-jump .cm-n{font-family:Outfit,"Noto Sans KR",sans-serif;font-weight:600}
+.cm-jump .cm-n:empty{display:none}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #comments{scroll-margin-top:96px}
 .related{margin-top:48px}
 .related h2{font-size:21px;font-weight:900;letter-spacing:-.03em;margin-bottom:16px}
@@ -180,7 +186,7 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-si
   <h1 data-en="Rekta">렉타</h1>
   <div class="en" data-en="렉타">Rekta</div>
   <div class="by"><span class="by-item"><span data-en="Designer">작가</span> · <strong>Janusz Kuśnierek</strong></span><span class="by-item by-tr"><span data-en="Translator">번역자</span> · <strong>정성훈</strong></span></div>
-  <div class="fav-row" data-community hidden><button data-like="rekta-41aaa7" hidden></button><button data-fav="rekta-41aaa7" hidden></button><a class="cm-jump" href="#comments">💬 <span data-en="Comments">댓글</span></a></div>
+  <div class="fav-row" data-community hidden><button data-like="rekta-41aaa7" hidden></button><button data-fav="rekta-41aaa7" hidden></button><a class="cm-jump" href="#comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span data-en="Comments">댓글</span><span class="cm-n" data-cm-count="rekta-41aaa7"></span></a></div>
   <div class="desc">렉타는 2인용 추상 전술 카드 게임으로, 플레이어들은 치열한 수 싸움이 벌어지는 두뇌 대결을 펼칩니다. 플레이어들은 번갈아 차례를 진행하며, 끊임없이 바뀌는 그리드 상황에 맞춰 판단을 바꿔 가면서 치밀한 전술로 상대보다 한 수 앞서고 우위를 차지해야 합니다.
 
 [온라인 플레이] 다운로드 파일의 rekta_2025_12_16.pcio를 받은 뒤, PlayingCards.io(playingcards.io) 상단의 Import 메뉴로 파일을 불러와 방을 만듭니다. 방 코드를 상대에게 공유하면 함께 플레이할 수 있고, 테이블의 &#39;Clear &amp; Setup&#39; 버튼을 누르면 카드가 섞여 게임 준비가 끝납니다. 설치나 가입 없이 브라우저에서 무료로 즐길 수 있습니다.</div>
