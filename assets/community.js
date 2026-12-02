@@ -653,6 +653,8 @@ function renderComments(root) {
     } else box.innerHTML = "";
   }
 
+  // 상단 '댓글' 버튼의 개수 표시
+  document.querySelectorAll("[data-cm-count]").forEach((el) => { if (el.dataset.cmCount === slug) el.textContent = list && list.length ? String(list.length) : ""; });
   const ul = root.querySelector(".pc-list");
   if (!list) { ul.innerHTML = ""; return; }
   if (!list.length) { ul.innerHTML = `<li class="pc-empty">${esc(t("cmEmpty"))}</li>`; return; }
