@@ -6,9 +6,8 @@
 <meta name="robots" content="noindex, nofollow">
 <title>댓글 관리 · PnP 아카이브 KOREA</title>
 <!--
-  운영자 전용 댓글 관리 화면 (2026-12-02)
-  - 접근 제어는 Firestore 보안 규칙이 합니다. 이 페이지 주소가 알려져도 운영자(admins/{uid} 문서가 있는 계정)가 아니면 삭제·차단이 되지 않습니다.
-  - AI 일일 검토 보고서의 링크(admin.html#ids=댓글ID,댓글ID)로 열면 표시된 댓글이 맨 위에 선택된 채로 나옵니다.
+  운영자 전용 댓글 관리 화면. 삭제·차단 권한은 Firestore 보안 규칙이 확인합니다.
+  AI 일일 검토 보고서의 링크(admin.html#ids=댓글ID,댓글ID)로 열면 표시된 댓글이 맨 위에 선택된 채로 나옵니다.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,16 +85,11 @@ fetch("/games.json").then((r) => r.json()).then((j) => { (j.games || []).forEach
 
 function gate() {
   const st = pc.state();
-  if (!pc.enabled) { $("gate").innerHTML = "Firebase 설정 전이에요. <code>assets/community.js</code>의 FIREBASE_CONFIG를 먼저 채워 주세요."; return false; }
-  if (!st.authReady) { $("gate").textContent = "로그인 상태를 확인하고 있어요…"; return false; }
-  if (!st.signedIn) { $("gate").innerHTML = `운영자 계정으로 로그인해 주세요. <button class="b" data-pc-login type="button" style="margin-left:8px">구글로 로그인</button>`; return false; }
-  if (!st.isAdmin) {
-    $("gate").innerHTML = `이 계정은 운영자로 등록되어 있지 않아요.
-      <ol><li>Firebase 콘솔 → Firestore Database → 데이터에서 <b>admins</b> 컬렉션을 만들고</li>
-      <li>문서 ID에 아래 값을 넣은 뒤(필드는 아무거나, 예: note = 운영자) 저장하세요.</li></ol>
-      <p style="margin-top:10px">내 UID: <code>${esc(st.uid)}</code></p><p style="margin-top:6px">저장 후 이 페이지를 새로고침하면 됩니다.</p>`;
-    return false;
-  }
+  const ONLY = "운영자 전용 페이지예요.";
+  if (!pc.enabled) { $("gate").textContent = ONLY; return false; }
+  if (!st.authReady) { $("gate").textContent = "불러오는 중…"; return false; }
+  if (!st.signedIn) { $("gate").innerHTML = `${ONLY} <button class="b" data-pc-login type="button" style="margin-left:8px">구글로 로그인</button>`; return false; }
+  if (!st.isAdmin) { $("gate").textContent = ONLY; return false; }
   return true;
 }
 
