@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-02T01:31:35.133Z",
-  "count": 265,
+  "generatedAt": "2026-12-02T04:54:11.617Z",
+  "count": 266,
   "facets": {
     "playtime": [
       "120분 이상",
@@ -115,6 +115,51 @@
     ]
   },
   "games": [
+    {
+      "id": "42aaa7a159118044ae4bc0a729cf482f",
+      "slug": "know-b4-u-go-42aaa7",
+      "ko": "여행 궁합 테스트",
+      "en": "Know B4 U Go",
+      "author": "Daniel Cowan",
+      "desc": "서로를 잘 안다고 생각하나요? 딱 맞는 아이스크림의 양부터 상대가 우리 집 식구들을 얼마나 오래 견딜지까지 말이에요. 여행을 예약하기 전에… 확인해 봐요.",
+      "players": "2명",
+      "playersMin": 2,
+      "playersMax": 2,
+      "playtime": "30분 이하",
+      "age": "8세 이상",
+      "mech": [
+        "협력",
+        "주사위 굴림",
+        "기타"
+      ],
+      "theme": [
+        "유머/파티",
+        "현대"
+      ],
+      "price": "무료",
+      "year": 2025,
+      "lang": [
+        "한국어",
+        "영어"
+      ],
+      "url": "https://www.dropbox.com/scl/fo/6t9xz42y1t0x6lba3r6f7/AK2WcYuyCdxHCM6H6AyiEK4?rlkey=mrqtvs2cve0j97by0d7nuab57&st=zjddy6z6&dl=0",
+      "infoUrl": "https://boardgamegeek.com/thread/3520264",
+      "playUrl": "",
+      "origin": "해외 번역",
+      "translator": "정성훈",
+      "components": [
+        "주사위",
+        "큐브·토큰·미플"
+      ],
+      "thumb": "/assets/thumbs/know-b4-u-go-42aaa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/know-b4-u-go-42aaa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/know-b4-u-go-42aaa7-raw.webp",
+      "grad": "linear-gradient(135deg,#8C4A5B,#C4818F)",
+      "icon": "🔖",
+      "createdAt": "2026-12-02T04:43:00.000Z",
+      "updatedAt": "2026-12-02T04:53:00.000Z",
+      "publishedAt": "2026-12-02T04:54:10.129Z"
+    },
     {
       "id": "429aa7a1591180428704c3d42f7d7445",
       "slug": "matching-socks-429aa7",
