@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-T41iIJJJLeJp5d1nq/kgwNJ7pEoMc3MQTKc+IbfN//o=' 'sha256-hqEJtVxTVZaTeWWcvnLZLhRjTBtJd01OWngkW2Iwn9M=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://pnp-archive-korea.firebaseapp.com https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-T41iIJJJLeJp5d1nq/kgwNJ7pEoMc3MQTKc+IbfN//o=' 'sha256-JdAdwUNb/+e93gK9Ytr0WvjUTZDX3CPeVuESoxzxonI=' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com; frame-src https://pnp-archive-korea.firebaseapp.com https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'self'; object-src 'none'">
 <!-- CSP: 인라인 스크립트 2개는 해시로만 허용합니다. 아래 <script> 내용을 한 글자라도 바꾸면
      이 페이지가 작동하지 않으니, 고친 뒤에는 해시를 다시 계산해 위 script-src를 바꿔야 합니다.
      (frame-ancestors는 meta로는 적용되지 않아 아래 스크립트로 iframe을 막습니다.) -->
@@ -17,6 +17,8 @@
   AI 일일 검토 보고서의 링크(admin.html#ids=댓글ID,댓글ID)로 열면 표시된 댓글이 맨 위에 강조되어 나옵니다.
   링크로 넘어온 댓글은 자동으로 선택(체크)하지 않습니다 — 삭제할 댓글은 운영자가 직접 고르세요.
   차단은 bans/{uid}에 기록합니다(탈퇴해도 남음). 차단일로부터 1년이 지난 기록은 이 화면을 열 때 지웁니다.
+  '식별자 점검' 버튼: 가입자 publicId를 publicIds 장부에 올리고(장부에 있는 값은 다른 계정이 못 씀),
+  같은 publicId를 쓰는 계정이 여럿이면 알려 줍니다. 규칙 4차(2026-12-04) 게시 직후 한 번 눌러 주세요.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,6 +76,7 @@ tr.banned td.who b::after{content:" (차단됨)";color:#B83A36;font-weight:500;f
       <label for="range" style="font-size:13px;color:var(--muted)">기간</label>
       <select id="range"><option value="1">최근 24시간</option><option value="7" selected>최근 7일</option><option value="30">최근 30일</option><option value="3650">전체</option></select>
       <button class="b" id="onlyFlag" type="button" hidden aria-pressed="false">AI 표시만 보기</button>
+      <button class="b" id="pidAudit" type="button" title="가입자 공개 식별자를 장부에 올리고 중복을 확인합니다">식별자 점검</button>
       <button class="b danger" id="delSel" type="button" disabled>선택 삭제</button>
     </div>
     <table>
@@ -198,6 +201,41 @@ async function ban(pid, nick) {
   draw();
 }
 
+// 식별자 점검: 모든 가입자의 publicId를 publicIds 장부에 올리고(없는 것만), 같은 값을 가진 계정이 있으면 알림.
+// 장부에 올라간 값은 보안 규칙상 다른 계정이 가져갈 수 없습니다. 읽기는 가입자 수만큼, 쓰기는 새로 올린 수만큼.
+async function auditPids() {
+  if (!confirm("모든 가입자의 공개 식별자를 장부에 올리고, 같은 식별자를 쓰는 계정이 있는지 확인할까요?")) return;
+  const btn = $("pidAudit"); btn.disabled = true; btn.textContent = "점검 중…";
+  const { db, F } = await pc.firebase();
+  try {
+    const us = await F.getDocs(F.collection(db, "users"));
+    const by = new Map(); let noPid = 0;
+    us.docs.forEach((d) => {
+      const p = d.data().publicId;
+      if (!p) { noPid++; return; }
+      if (!by.has(p)) by.set(p, []);
+      by.get(p).push(d.data().nickname || "(닉네임 없음)");
+    });
+    let added = 0, failed = 0;
+    for (const p of by.keys()) {
+      const ref = F.doc(db, "publicIds", p);
+      try {
+        if ((await F.getDoc(ref)).exists()) continue;
+        await F.setDoc(ref, { at: F.serverTimestamp() }); added++;
+      } catch (e) { console.error(p, e); failed++; }
+    }
+    const dup = [...by].filter(([, v]) => v.length > 1);
+    alert([
+      `가입자 ${us.size}명 · 식별자 ${by.size}개 확인`,
+      `장부에 새로 올림 ${added}개` + (failed ? ` · 실패 ${failed}개(규칙 4차가 게시됐는지 확인)` : ""),
+      noPid ? `식별자 없는 예전 계정 ${noPid}명 — 다음 로그인 때 자동으로 만들어져요` : "",
+      dup.length ? `⚠ 같은 식별자를 쓰는 계정이 있어요:\n` + dup.map(([p, v]) => `  ${p} — ${v.join(", ")}`).join("\n") + `\n  콘솔 users에서 확인해 주세요(누군가 남의 식별자를 가져갔을 수 있음).` : "중복 없음",
+    ].filter(Boolean).join("\n"));
+  } catch (e) { console.error(e); alert("점검하지 못했어요: " + (e.code || e.message)); }
+  btn.disabled = false; btn.textContent = "식별자 점검";
+}
+
+$("pidAudit").addEventListener("click", auditPids);
 $("rows").addEventListener("change", syncSel);
 $("rows").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-a]"); if (!b) return;
