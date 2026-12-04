@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T23:59:00.965Z",
+  "generatedAt": "2026-12-04T00:54:42.756Z",
   "count": 266,
   "facets": {
     "playtime": [
@@ -9098,13 +9098,13 @@
       "origin": "국내 창작",
       "translator": "",
       "components": [],
-      "thumb": null,
-      "thumbLarge": null,
-      "thumbRaw": null,
+      "thumb": "/assets/thumbs/space-tree-3b2aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/space-tree-3b2aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/space-tree-3b2aa7-raw.webp",
       "grad": "linear-gradient(135deg,#E0A83C,#F3D08A)",
       "icon": "🛰️",
       "createdAt": "2026-08-04T05:49:00.000Z",
-      "updatedAt": "2026-10-17T23:27:00.000Z",
+      "updatedAt": "2026-12-03T00:00:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0
     },
