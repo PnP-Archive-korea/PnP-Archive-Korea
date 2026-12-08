@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-07T14:48:28.126Z",
-  "count": 266,
+  "generatedAt": "2026-12-08T02:23:54.675Z",
+  "count": 267,
   "facets": {
     "playtime": [
       "120분 이상",
@@ -115,6 +115,51 @@
     ]
   },
   "games": [
+    {
+      "id": "430aa7a1591180e4b8eed8f397e58707",
+      "slug": "honeybee-and-dragonfly-430aa7",
+      "ko": "꿀벌VS잠자리",
+      "en": "Honeybee and Dragonfly",
+      "author": "Margie Lester, Mark Kolb",
+      "desc": "꽃을 수분하려는 꿀벌, 꿀벌을 쫓는 잠자리의 대결을 경험해 보세요.",
+      "players": "1-2명",
+      "playersMin": 1,
+      "playersMax": 2,
+      "playtime": "30분 이하",
+      "age": "8세 이상",
+      "mech": [
+        "롤 앤 무브",
+        "포인트 이동",
+        "솔로/솔로테어 게임",
+        "기타"
+      ],
+      "theme": [
+        "동물"
+      ],
+      "price": "무료",
+      "year": 2025,
+      "lang": [
+        "한국어"
+      ],
+      "url": "https://www.dropbox.com/scl/fo/w9znhle2t4fpjpt99ndr8/AIhb60gZ3fnpn0zbVi1gTD0?rlkey=57jecaecsycimrhmxntoyqys3&st=65wl724b&dl=0",
+      "infoUrl": "https://boardgamegeek.com/thread/3491504",
+      "playUrl": "",
+      "origin": "해외 번역",
+      "translator": "정성훈",
+      "components": [
+        "주사위",
+        "큐브·토큰·미플"
+      ],
+      "thumb": "/assets/thumbs/honeybee-and-dragonfly-430aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/honeybee-and-dragonfly-430aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/honeybee-and-dragonfly-430aa7-raw.webp",
+      "grad": "linear-gradient(135deg,#5B6E8C,#8A9BB8)",
+      "icon": "🦊",
+      "createdAt": "2026-12-08T02:03:00.000Z",
+      "updatedAt": "2026-12-08T02:23:00.000Z",
+      "publishedAt": "2026-12-08T02:23:51.935Z",
+      "likes": 0
+    },
     {
       "id": "42aaa7a159118044ae4bc0a729cf482f",
       "slug": "know-b4-u-go-42aaa7",

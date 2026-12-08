@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://pnparchive.com/</loc><priority>1.0</priority></url>
-  <url><loc>https://pnparchive.com/archive/</loc><lastmod>2026-12-03</lastmod><priority>0.9</priority></url>
+  <url><loc>https://pnparchive.com/archive/</loc><lastmod>2026-12-08</lastmod><priority>0.9</priority></url>
+  <url><loc>https://pnparchive.com/game/honeybee-and-dragonfly-430aa7/</loc><lastmod>2026-12-08</lastmod><priority>0.7</priority></url>
   <url><loc>https://pnparchive.com/game/know-b4-u-go-42aaa7/</loc><lastmod>2026-12-02</lastmod><priority>0.7</priority></url>
   <url><loc>https://pnparchive.com/game/matching-socks-429aa7/</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://pnparchive.com/game/monster-inside-me-427aa7/</loc><lastmod>2026-11-29</lastmod><priority>0.7</priority></url>
