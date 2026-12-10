@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T16:02:15.531Z",
-  "count": 267,
+  "generatedAt": "2026-12-10T01:43:07.312Z",
+  "count": 268,
   "facets": {
     "playtime": [
       "120분 이상",
@@ -115,6 +115,48 @@
     ]
   },
   "games": [
+    {
+      "id": "432aa7a159118103a7bff422c46ed055",
+      "slug": "booster-duel-432aa7",
+      "ko": "BOOSTER! DUEL",
+      "en": "BOOSTER! DUEL",
+      "author": "보드박스",
+      "desc": "BOOSTER! DUEL은 TCG 부스터팩 개봉을 테마로 한 가벼운 전략 카드게임입니다.",
+      "players": "2-5명",
+      "playersMin": 2,
+      "playersMax": 5,
+      "playtime": "30분 이하",
+      "age": "10세 이상",
+      "mech": [
+        "드래프트",
+        "세트 수집",
+        "포커족보"
+      ],
+      "theme": [
+        "카드게임",
+        "판타지"
+      ],
+      "price": "무료",
+      "year": 2026,
+      "lang": [
+        "한국어"
+      ],
+      "url": "",
+      "infoUrl": "https://boardlife.co.kr/bbs_detail.php?tb=board_design&bbs_num=2073",
+      "playUrl": "https://booster-duel-play.symag.chatgpt.site/",
+      "origin": "국내 창작",
+      "translator": "",
+      "components": [],
+      "thumb": "/assets/thumbs/booster-duel-432aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/booster-duel-432aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/booster-duel-432aa7-raw.webp",
+      "grad": "linear-gradient(135deg,#2E3A4E,#5B6E8C)",
+      "icon": "🎲",
+      "createdAt": "2026-12-10T01:22:00.000Z",
+      "updatedAt": "2026-12-10T01:38:00.000Z",
+      "publishedAt": "2026-12-10T01:43:03.814Z",
+      "likes": 0
+    },
     {
       "id": "430aa7a1591180e4b8eed8f397e58707",
       "slug": "honeybee-and-dragonfly-430aa7",
