@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T23:47:52.770Z",
-  "count": 268,
+  "generatedAt": "2026-12-11T04:11:46.567Z",
+  "count": 269,
   "facets": {
     "playtime": [
       "120분 이상",
@@ -116,6 +116,51 @@
   },
   "games": [
     {
+      "id": "433aa7a15911808381f4f605bdc79113",
+      "slug": "nap-roll-433aa7",
+      "ko": "냅앤롤",
+      "en": "NAP & ROLL",
+      "author": "Angel Hidalgo",
+      "desc": "낮잠 시간이 왔습니다. 펫 주사위들이 휴식을 찾아 떠나는 여정을 이끄는 것은 바로 여러분의 몫입니다. 가장 영리한 사람만이 잠든 동물들을 거대한 꿈의 침대에 포근히 눕히는 데 성공할 것입니다.\n\n주사위를 굴려 균형을 찾거나 상대를 방해하세요. 자신의 동물 세 마리를 가장 먼저 꿈의 신성한 숫자 6에 도달하게 하는 사람이 승리합니다.",
+      "players": "2명",
+      "playersMin": 2,
+      "playersMax": 2,
+      "playtime": "30분 이하",
+      "age": "10세 이상",
+      "mech": [
+        "그리드 이동",
+        "주사위 관리"
+      ],
+      "theme": [
+        "고양이",
+        "동물",
+        "추상"
+      ],
+      "price": "무료",
+      "year": 2025,
+      "lang": [
+        "한국어",
+        "영어"
+      ],
+      "url": "https://www.dropbox.com/scl/fo/j0sqap5lf5zt7p3n8ox32/AIFTdlKyyD0DY5f9XbbTnLk?rlkey=025u1zn4lucxr9onfm81debuz&st=vsqu56ee&dl=0",
+      "infoUrl": "https://boardgamegeek.com/thread/3440820",
+      "playUrl": "https://nap-and-roll-game.netlify.app/",
+      "origin": "해외 번역",
+      "translator": "정성훈",
+      "components": [
+        "주사위"
+      ],
+      "thumb": "/assets/thumbs/nap-roll-433aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/nap-roll-433aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/nap-roll-433aa7-raw.webp",
+      "grad": "linear-gradient(135deg,#4C7A3F,#8FB77F)",
+      "icon": "📦",
+      "createdAt": "2026-12-11T04:00:00.000Z",
+      "updatedAt": "2026-12-11T04:11:00.000Z",
+      "publishedAt": "2026-12-11T04:11:40.538Z",
+      "likes": 0
+    },
+    {
       "id": "432aa7a159118103a7bff422c46ed055",
       "slug": "booster-duel-432aa7",
       "ko": "BOOSTER! DUEL",
@@ -181,7 +226,8 @@
       "price": "무료",
       "year": 2025,
       "lang": [
-        "한국어"
+        "한국어",
+        "영어"
       ],
       "url": "https://www.dropbox.com/scl/fo/w9znhle2t4fpjpt99ndr8/AIhb60gZ3fnpn0zbVi1gTD0?rlkey=57jecaecsycimrhmxntoyqys3&st=65wl724b&dl=0",
       "infoUrl": "https://boardgamegeek.com/thread/3491504",
@@ -198,7 +244,7 @@
       "grad": "linear-gradient(135deg,#5B6E8C,#8A9BB8)",
       "icon": "🦊",
       "createdAt": "2026-12-08T02:03:00.000Z",
-      "updatedAt": "2026-12-08T02:23:00.000Z",
+      "updatedAt": "2026-12-11T04:11:00.000Z",
       "publishedAt": "2026-12-08T02:23:51.935Z",
       "likes": 0
     },
@@ -273,7 +319,8 @@
       "price": "무료",
       "year": 2025,
       "lang": [
-        "한국어"
+        "한국어",
+        "영어"
       ],
       "url": "https://www.dropbox.com/scl/fo/p0ycdmfk2f3it8eu1e4jt/AK8Xw4NRoGSDcnHvB0bO9TA?rlkey=5dzg2gzdvqjdxn1zo3cv5548s&st=d5w4odf8&dl=0",
       "infoUrl": "https://boardgamegeek.com/thread/3494402",
@@ -287,7 +334,7 @@
       "grad": "linear-gradient(135deg,#2E3A4E,#5B6E8C)",
       "icon": "🎲",
       "createdAt": "2026-12-01T02:34:00.000Z",
-      "updatedAt": "2026-12-01T02:55:00.000Z",
+      "updatedAt": "2026-12-11T04:10:00.000Z",
       "publishedAt": "2026-12-01T03:01:32.167Z",
       "likes": 1
     },
@@ -316,7 +363,8 @@
       "price": "무료",
       "year": 2026,
       "lang": [
-        "한국어"
+        "한국어",
+        "영어"
       ],
       "url": "https://boardlife.co.kr/bbs_detail.php?tb=info_files&bbs_num=13780&view=new",
       "infoUrl": "https://boardgamegeek.com/thread/3723673",
@@ -332,7 +380,7 @@
       "grad": "linear-gradient(135deg,#8C4A5B,#C4818F)",
       "icon": "🏙️",
       "createdAt": "2026-11-29T02:46:00.000Z",
-      "updatedAt": "2026-11-29T02:53:00.000Z",
+      "updatedAt": "2026-12-11T04:10:00.000Z",
       "publishedAt": "2026-11-29T02:53:43.952Z",
       "likes": 1
     },
@@ -581,7 +629,8 @@
       "price": "무료",
       "year": 2025,
       "lang": [
-        "한국어"
+        "한국어",
+        "영어"
       ],
       "url": "https://www.dropbox.com/scl/fo/l4qfge3e879c6q1nzzhde/ALRSHIq0gx2bpB1zLJSwv2s?rlkey=zlsp2mhi6q6hqu5v99ryhlp2p&st=u9pgl6np&dl=0",
       "infoUrl": "https://boardgamegeek.com/thread/3541265/wip-rekta-2p-abstract-tactical-puzzle-card-game",
@@ -595,7 +644,7 @@
       "grad": "linear-gradient(135deg,#5B6E8C,#8A9BB8)",
       "icon": "🔷",
       "createdAt": "2026-11-16T06:45:00.000Z",
-      "updatedAt": "2026-11-16T07:18:00.000Z",
+      "updatedAt": "2026-12-11T04:10:00.000Z",
       "publishedAt": "2026-11-16T07:19:24.032Z",
       "likes": 0
     },
