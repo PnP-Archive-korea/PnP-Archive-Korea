@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T23:45:45.260Z",
+  "generatedAt": "2026-12-13T12:09:10.856Z",
   "count": 269,
   "facets": {
     "playtime": [
@@ -11361,13 +11361,13 @@
       "origin": "국내 창작",
       "translator": "",
       "components": [],
-      "thumb": null,
-      "thumbLarge": null,
-      "thumbRaw": null,
+      "thumb": "/assets/thumbs/dice-mok-3b2aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/dice-mok-3b2aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/dice-mok-3b2aa7-raw.webp",
       "grad": "linear-gradient(135deg,#C4593A,#E0A83C)",
       "icon": "🔷",
       "createdAt": "2026-08-04T05:41:00.000Z",
-      "updatedAt": "2026-10-12T04:16:00.000Z",
+      "updatedAt": "2026-12-13T02:12:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 1
     },
