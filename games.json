@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-13T12:09:10.856Z",
-  "count": 269,
+  "generatedAt": "2026-12-14T01:49:02.111Z",
+  "count": 272,
   "facets": {
     "playtime": [
       "120분 이상",
@@ -115,6 +115,129 @@
     ]
   },
   "games": [
+    {
+      "id": "436aa7a159118143bdaddf6cc9326cb8",
+      "slug": "rainbow-in-my-head-436aa7",
+      "ko": "내 머릿속의 무지개",
+      "en": "Rainbow In My Head",
+      "author": "쥬",
+      "desc": "조현병·조울병·우울증·불안장애 등 정신장애를 소재로 한 카드게임입니다. 플레이어들은 돌아가며 손(무의식)의 카드를 테이블 중앙(사회)에 내려놓고, 사회에 쌓인 상태카드를 알맞은 때 자신의 앞(내면)으로 가져옵니다. 증상을 상징하는 여러 색깔의 요괴는 라운드가 끝날 때 점수가 되지만, 한 색깔이 너무 많아지면 어려움을 겪으니 내면을 잘 관리해 최고 점수를 노리세요.",
+      "players": "2-5명",
+      "playersMin": 2,
+      "playersMax": 5,
+      "playtime": "30분 이하",
+      "age": "",
+      "mech": [
+        "핸드 관리",
+        "푸시 유어 럭",
+        "세트 수집"
+      ],
+      "theme": [
+        "카드게임",
+        "기타"
+      ],
+      "price": "무료",
+      "year": 2020,
+      "lang": [
+        "한국어"
+      ],
+      "url": "",
+      "infoUrl": "https://boardlife.co.kr/bbs_detail.php?tb=info_movie&bbs_num=10634",
+      "playUrl": "https://jw-board-games.netlify.app/",
+      "origin": "국내 창작",
+      "translator": "",
+      "components": [],
+      "thumb": "/assets/thumbs/rainbow-in-my-head-436aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/rainbow-in-my-head-436aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/rainbow-in-my-head-436aa7-raw.webp",
+      "grad": "linear-gradient(135deg,#2E3A4E,#5B6E8C)",
+      "icon": "🎲",
+      "createdAt": "2026-12-14T00:47:00.000Z",
+      "updatedAt": "2026-12-14T01:47:00.000Z",
+      "publishedAt": "2026-12-14T01:48:57.078Z",
+      "likes": 0
+    },
+    {
+      "id": "436aa7a1591181e99021e2d352a5d065",
+      "slug": "오적-436aa7",
+      "ko": "오적",
+      "en": "",
+      "author": "쥬",
+      "desc": "1970년대 남한의 근대적 산업화와 그 주역들의 활약상을 그린 게임입니다. 카르카손처럼 주거·상업·공업 지구와 선호·기피시설 타일을 놓고 일꾼을 놓거나 회수하며 진행합니다. 일꾼을 어디에 어떻게 놓느냐에 따라 지주(임대료)·재벌(배당)·고급공무원('성의')·국회의원(후원금)·조직폭력배('보호비') 중 하나가 되어 점수를 얻습니다.",
+      "players": "2-5명",
+      "playersMin": 2,
+      "playersMax": 5,
+      "playtime": "",
+      "age": "",
+      "mech": [
+        "타일 놓기",
+        "일꾼 놓기"
+      ],
+      "theme": [
+        "역사",
+        "건설"
+      ],
+      "price": "무료",
+      "year": 2013,
+      "lang": [
+        "한국어"
+      ],
+      "url": "",
+      "infoUrl": "https://boardlife.co.kr/bbs_detail.php?tb=board_design&bbs_num=1811",
+      "playUrl": "https://jw-board-games.netlify.app/",
+      "origin": "국내 창작",
+      "translator": "",
+      "components": [],
+      "thumb": "/assets/thumbs/오적-436aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/오적-436aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/오적-436aa7-raw.webp",
+      "grad": "linear-gradient(135deg,#8C4A5B,#C4818F)",
+      "icon": "🏯",
+      "createdAt": "2026-12-14T00:47:00.000Z",
+      "updatedAt": "2026-12-14T01:47:00.000Z",
+      "publishedAt": "2026-12-14T01:48:57.078Z",
+      "likes": 0
+    },
+    {
+      "id": "436aa7a1591181f78b1dc7294195aa34",
+      "slug": "eco-city-builder-436aa7",
+      "ko": "에코시티 빌더",
+      "en": "Eco-City Builder",
+      "author": "쥬",
+      "desc": "친환경 도시 만들기 테마의 카드 드래프트 게임으로, 7 원더스나 초밥왕처럼 3라운드 동안 카드를 골라 내려놓고 모든 카드는 라운드가 지나도 누적됩니다. 매 라운드가 끝날 때 의료·교육·주거 중 낮은 두 값을 더해 승점을 얻고, 에너지는 남든 모자라든 그 절댓값만큼 잃으며, 생물다양성이 가장 높은 사람과 탄소감축이 가장 낮은 사람은 라운드에 따라 1·3·5점을 얻거나 잃습니다. 시작 도시 카드가 비대칭 요소를, 매 라운드 공개되는 이벤트 카드가 변수를 더합니다.",
+      "players": "2-5명",
+      "playersMin": 2,
+      "playersMax": 5,
+      "playtime": "",
+      "age": "",
+      "mech": [
+        "드래프트"
+      ],
+      "theme": [
+        "건설",
+        "현대"
+      ],
+      "price": "무료",
+      "year": 2025,
+      "lang": [
+        "한국어"
+      ],
+      "url": "",
+      "infoUrl": "https://boardlife.co.kr/bbs_detail.php?tb=board_design&bbs_num=1861",
+      "playUrl": "https://jw-board-games.netlify.app/",
+      "origin": "국내 창작",
+      "translator": "",
+      "components": [],
+      "thumb": "/assets/thumbs/eco-city-builder-436aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/eco-city-builder-436aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/eco-city-builder-436aa7-raw.webp",
+      "grad": "linear-gradient(135deg,#2E3A4E,#5B6E8C)",
+      "icon": "🎲",
+      "createdAt": "2026-12-14T00:47:00.000Z",
+      "updatedAt": "2026-12-14T01:47:00.000Z",
+      "publishedAt": "2026-12-14T01:48:57.078Z",
+      "likes": 0
+    },
     {
       "id": "433aa7a15911808381f4f605bdc79113",
       "slug": "nap-roll-433aa7",
