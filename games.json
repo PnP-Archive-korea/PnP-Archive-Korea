@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T16:27:19.371Z",
-  "count": 272,
+  "generatedAt": "2026-12-16T04:21:40.344Z",
+  "count": 273,
   "facets": {
     "playtime": [
       "120분 이상",
@@ -115,6 +115,52 @@
     ]
   },
   "games": [
+    {
+      "id": "438aa7a15911807d9430e4d3493effb2",
+      "slug": "archipelago-rebels-438aa7",
+      "ko": "군도의 반란군",
+      "en": "Archipelago Rebels",
+      "author": "Rafael Arias",
+      "desc": "바다 위의 전투와 강탈, 추격, 그리고 수많은 블러핑이 펼쳐지는 2인용 카드 1장짜리 비대칭 게임입니다.",
+      "players": "2명",
+      "playersMin": 2,
+      "playersMax": 2,
+      "playtime": "30분 이하",
+      "age": "10세 이상",
+      "mech": [
+        "주사위 굴림",
+        "블러핑",
+        "비대칭",
+        "그리드 이동"
+      ],
+      "theme": [
+        "동물",
+        "전쟁/전투"
+      ],
+      "price": "무료",
+      "year": 2025,
+      "lang": [
+        "한국어"
+      ],
+      "url": "https://www.dropbox.com/scl/fo/c9c26mk34n26zkgmu0903/AG0QoqmQilrWcNEh7Y-xHRE?rlkey=9tbk3fvv3xc8sb0fdxflvogz6&st=wlg9tdoe&dl=0",
+      "infoUrl": "https://boardgamegeek.com/thread/3505950",
+      "playUrl": "",
+      "origin": "해외 번역",
+      "translator": "정성훈",
+      "components": [
+        "주사위",
+        "큐브·토큰·미플"
+      ],
+      "thumb": "/assets/thumbs/archipelago-rebels-438aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/archipelago-rebels-438aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/archipelago-rebels-438aa7-raw.webp",
+      "grad": "linear-gradient(135deg,#5B6E8C,#8A9BB8)",
+      "icon": "🦊",
+      "createdAt": "2026-12-16T03:47:00.000Z",
+      "updatedAt": "2026-12-16T04:18:00.000Z",
+      "publishedAt": "2026-12-16T04:21:37.938Z",
+      "likes": 0
+    },
     {
       "id": "436aa7a159118143bdaddf6cc9326cb8",
       "slug": "rainbow-in-my-head-436aa7",
