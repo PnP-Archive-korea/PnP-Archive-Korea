@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-17T06:55:42.079Z",
-  "count": 273,
+  "generatedAt": "2026-12-17T11:36:31.063Z",
+  "count": 274,
   "facets": {
     "playtime": [
       "120분 이상",
@@ -115,6 +115,48 @@
     ]
   },
   "games": [
+    {
+      "id": "439aa7a159118161a333c1455fd3d096",
+      "slug": "rebellion-439aa7",
+      "ko": "리벨리온",
+      "en": "REBELLION",
+      "author": "1324의 남자",
+      "desc": "리벨리온은 왕·여왕·귀족·평민·노예, 다섯 계급 카드의 상성과 조합으로 승부하는 심리전 카드게임입니다. 공개된 정보와 숨겨진 카드를 바탕으로 상대의 패를 추리하고, 내 카드를 지키거나 바꿔 유리한 조합을 만드세요. 때로는 특수 조합으로 계급 질서를 뒤집어 강자를 무너뜨릴 수도 있습니다. 블러핑과 전략적 판단으로 매 라운드 승점을 모으고, 6라운드가 끝났을 때 점수가 가장 높은 플레이어가 승리합니다.",
+      "players": "3-4명",
+      "playersMin": 3,
+      "playersMax": 4,
+      "playtime": "30분 이하",
+      "age": "10세 이상",
+      "mech": [
+        "동시 액션 선택",
+        "블러핑",
+        "핸드 관리"
+      ],
+      "theme": [
+        "카드게임",
+        "기타"
+      ],
+      "price": "무료",
+      "year": 2026,
+      "lang": [
+        "한국어"
+      ],
+      "url": "",
+      "infoUrl": "https://verdant-rugelach-3320f8.netlify.app/",
+      "playUrl": "https://rebellion-crown-6r-h72k.tranquilhen4.chatgpt.site/",
+      "origin": "국내 창작",
+      "translator": "",
+      "components": [],
+      "thumb": "/assets/thumbs/rebellion-439aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/rebellion-439aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/rebellion-439aa7-raw.webp",
+      "grad": "linear-gradient(135deg,#8C4A5B,#C4818F)",
+      "icon": "🔖",
+      "createdAt": "2026-12-17T07:55:00.000Z",
+      "updatedAt": "2026-12-17T11:35:00.000Z",
+      "publishedAt": "2026-12-17T11:36:27.684Z",
+      "likes": 0
+    },
     {
       "id": "438aa7a15911807d9430e4d3493effb2",
       "slug": "archipelago-rebels-438aa7",
