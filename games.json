@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T10:57:57.092Z",
+  "generatedAt": "2026-12-18T11:30:19.172Z",
   "count": 274,
   "facets": {
     "playtime": [
@@ -156,7 +156,10 @@
       "updatedAt": "2026-12-17T11:35:00.000Z",
       "publishedAt": "2026-12-17T11:36:27.684Z",
       "likes": 0,
-      "views": 4
+      "views": 4,
+      "clicks": {
+        "play": 2
+      }
     },
     {
       "id": "438aa7a15911807d9430e4d3493effb2",
@@ -203,7 +206,11 @@
       "updatedAt": "2026-12-16T04:18:00.000Z",
       "publishedAt": "2026-12-16T04:21:37.938Z",
       "likes": 0,
-      "views": 1
+      "views": 1,
+      "clicks": {
+        "download": 3,
+        "info": 1
+      }
     },
     {
       "id": "436aa7a159118143bdaddf6cc9326cb8",
@@ -246,7 +253,10 @@
       "updatedAt": "2026-12-14T01:47:00.000Z",
       "publishedAt": "2026-12-14T01:48:57.078Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "play": 1
+      }
     },
     {
       "id": "436aa7a1591181e99021e2d352a5d065",
@@ -288,7 +298,10 @@
       "updatedAt": "2026-12-14T01:47:00.000Z",
       "publishedAt": "2026-12-14T01:48:57.078Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "play": 1
+      }
     },
     {
       "id": "436aa7a1591181f78b1dc7294195aa34",
@@ -329,7 +342,10 @@
       "updatedAt": "2026-12-14T01:47:00.000Z",
       "publishedAt": "2026-12-14T01:48:57.078Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "play": 1
+      }
     },
     {
       "id": "433aa7a15911808381f4f605bdc79113",
@@ -418,7 +434,11 @@
       "updatedAt": "2026-12-10T01:38:00.000Z",
       "publishedAt": "2026-12-10T01:43:03.814Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "play": 1,
+        "info": 1
+      }
     },
     {
       "id": "430aa7a1591180e4b8eed8f397e58707",
@@ -465,7 +485,11 @@
       "updatedAt": "2026-12-11T04:11:00.000Z",
       "publishedAt": "2026-12-08T02:23:51.935Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2,
+        "info": 1
+      }
     },
     {
       "id": "42aaa7a159118044ae4bc0a729cf482f",
@@ -512,7 +536,7 @@
       "updatedAt": "2026-12-02T04:53:00.000Z",
       "publishedAt": "2026-12-02T04:54:10.129Z",
       "likes": 0,
-      "views": 1
+      "views": 2
     },
     {
       "id": "429aa7a1591180428704c3d42f7d7445",
@@ -557,7 +581,12 @@
       "updatedAt": "2026-12-11T04:10:00.000Z",
       "publishedAt": "2026-12-01T03:01:32.167Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 7,
+        "play": 7,
+        "info": 3
+      }
     },
     {
       "id": "427aa7a1591180a2bc5df3e87b5a9d79",
@@ -604,7 +633,11 @@
       "updatedAt": "2026-12-11T04:10:00.000Z",
       "publishedAt": "2026-11-29T02:53:43.952Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 6,
+        "play": 6
+      }
     },
     {
       "id": "425aa7a1591181aa9818da75e76b3de6",
@@ -648,7 +681,10 @@
       "updatedAt": "2026-11-27T01:07:00.000Z",
       "publishedAt": "2026-11-27T00:43:48.277Z",
       "likes": 1,
-      "views": 1
+      "views": 1,
+      "clicks": {
+        "play": 5
+      }
     },
     {
       "id": "421aa7a15911813d93a1d6de4b40fac9",
@@ -738,7 +774,10 @@
       "updatedAt": "2026-11-23T02:11:00.000Z",
       "publishedAt": "2026-11-23T02:11:52.565Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "play": 1
+      }
     },
     {
       "id": "421aa7a1591181739308d580e47dd861",
@@ -785,7 +824,10 @@
       "updatedAt": "2026-11-23T01:34:00.000Z",
       "publishedAt": "2026-11-23T01:24:40.184Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "41eaa7a1591181f6b689fe133e413717",
@@ -829,7 +871,10 @@
       "updatedAt": "2026-11-20T23:51:00.000Z",
       "publishedAt": "2026-11-20T23:43:12.538Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4
+      }
     },
     {
       "id": "41aaa7a1591180c4962dc720032b9f72",
@@ -874,7 +919,11 @@
       "updatedAt": "2026-12-11T04:10:00.000Z",
       "publishedAt": "2026-11-16T07:19:24.032Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3,
+        "play": 2
+      }
     },
     {
       "id": "414aa7a15911817fb873e6d6738aef20",
@@ -917,7 +966,10 @@
       "updatedAt": "2026-11-11T00:31:00.000Z",
       "publishedAt": "2026-11-11T00:31:47.942Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "play": 3
+      }
     },
     {
       "id": "413aa7a1591180aebe67d1689e3b4aaa",
@@ -960,7 +1012,11 @@
       "updatedAt": "2026-11-09T06:29:00.000Z",
       "publishedAt": "2026-11-09T06:15:09.739Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 5,
+        "info": 1
+      }
     },
     {
       "id": "410aa7a1591181c088edc23ec5afe234",
@@ -1003,7 +1059,12 @@
       "updatedAt": "2026-11-06T08:47:00.000Z",
       "publishedAt": "2026-11-06T08:41:36.125Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3,
+        "play": 1,
+        "info": 2
+      }
     },
     {
       "id": "40faa7a1591180559d62ed465c879265",
@@ -1047,7 +1108,12 @@
       "updatedAt": "2026-11-05T00:58:00.000Z",
       "publishedAt": "2026-11-05T00:44:03.839Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 6,
+        "play": 7,
+        "info": 2
+      }
     },
     {
       "id": "40caa7a1591180f3902bfe3ca0e6af23",
@@ -1093,7 +1159,12 @@
       "updatedAt": "2026-11-02T00:55:00.000Z",
       "publishedAt": "2026-11-02T00:56:24.593Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 5,
+        "play": 4,
+        "info": 3
+      }
     },
     {
       "id": "407aa7a15911811aaeb3d82e1ffff85f",
@@ -1141,7 +1212,10 @@
       "updatedAt": "2026-10-31T00:36:00.000Z",
       "publishedAt": "2026-10-31T00:38:05.861Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "info": 5
+      }
     },
     {
       "id": "407aa7a1591181588c73c07f1742a68d",
@@ -1183,7 +1257,10 @@
       "updatedAt": "2026-10-31T00:36:00.000Z",
       "publishedAt": "2026-10-31T00:38:05.861Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "info": 5
+      }
     },
     {
       "id": "407aa7a15911817d8811e4dbfe0400f9",
@@ -1227,7 +1304,10 @@
       "updatedAt": "2026-10-31T00:36:00.000Z",
       "publishedAt": "2026-10-31T00:38:05.861Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "info": 1
+      }
     },
     {
       "id": "407aa7a15911818d8a5adbaf9e9babf0",
@@ -1273,7 +1353,10 @@
       "updatedAt": "2026-10-31T00:36:00.000Z",
       "publishedAt": "2026-10-31T00:38:05.861Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "info": 3
+      }
     },
     {
       "id": "407aa7a1591181928a24f8f0151a8002",
@@ -1321,7 +1404,10 @@
       "updatedAt": "2026-10-31T00:36:00.000Z",
       "publishedAt": "2026-10-31T00:38:05.861Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "info": 12
+      }
     },
     {
       "id": "407aa7a1591181a78597cc031915a87e",
@@ -1368,7 +1454,10 @@
       "updatedAt": "2026-10-31T00:36:00.000Z",
       "publishedAt": "2026-10-31T00:38:05.861Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "info": 3
+      }
     },
     {
       "id": "407aa7a1591181b9904eed9d21031e58",
@@ -1417,7 +1506,10 @@
       "updatedAt": "2026-10-31T00:36:00.000Z",
       "publishedAt": "2026-10-31T00:38:05.861Z",
       "likes": 0,
-      "views": 1
+      "views": 1,
+      "clicks": {
+        "info": 11
+      }
     },
     {
       "id": "407aa7a159118107a4bcece4504ec528",
@@ -1461,7 +1553,10 @@
       "updatedAt": "2026-10-29T01:32:00.000Z",
       "publishedAt": "2026-10-29T01:33:27.903Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "info": 3
+      }
     },
     {
       "id": "407aa7a1591181778d5ed49075cbd10a",
@@ -1504,7 +1599,10 @@
       "updatedAt": "2026-10-29T01:31:00.000Z",
       "publishedAt": "2026-10-29T01:33:27.903Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "info": 18
+      }
     },
     {
       "id": "407aa7a15911817b868ce5a94966946e",
@@ -1545,7 +1643,10 @@
       "updatedAt": "2026-10-29T01:40:00.000Z",
       "publishedAt": "2026-10-29T01:33:27.903Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "info": 2
+      }
     },
     {
       "id": "407aa7a159118181a0a1c24103a3207c",
@@ -1626,7 +1727,10 @@
       "updatedAt": "2026-10-29T01:40:00.000Z",
       "publishedAt": "2026-10-29T01:33:27.903Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "info": 1
+      }
     },
     {
       "id": "407aa7a15911818893e8e1f9762f8229",
@@ -1667,7 +1771,10 @@
       "updatedAt": "2026-10-29T01:40:00.000Z",
       "publishedAt": "2026-10-29T01:33:27.903Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "info": 5
+      }
     },
     {
       "id": "405aa7a1591180348648fe9e68fb4f4b",
@@ -1713,7 +1820,11 @@
       "updatedAt": "2026-11-05T00:30:00.000Z",
       "publishedAt": "2026-10-26T02:42:20.965Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 6,
+        "info": 1
+      }
     },
     {
       "id": "401aa7a159118050aae1eab94850188e",
@@ -1760,7 +1871,11 @@
       "updatedAt": "2026-11-05T00:30:00.000Z",
       "publishedAt": "2026-10-22T01:19:28.245Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 41,
+        "info": 2
+      }
     },
     {
       "id": "3feaa7a1591181c8b13af62ea1737334",
@@ -1806,7 +1921,11 @@
       "updatedAt": "2026-10-19T03:06:00.000Z",
       "publishedAt": "2026-10-19T03:03:30.574Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 29,
+        "info": 6
+      }
     },
     {
       "id": "3f9aa7a1591180159a40d0c07f285c51",
@@ -1855,7 +1974,11 @@
       "updatedAt": "2026-11-05T00:31:00.000Z",
       "publishedAt": "2026-10-14T23:58:18.045Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 8,
+        "info": 1
+      }
     },
     {
       "id": "3f9aa7a1591180fb901ece36146bb55a",
@@ -1903,7 +2026,11 @@
       "updatedAt": "2026-11-05T00:31:00.000Z",
       "publishedAt": "2026-10-14T23:38:32.204Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 14,
+        "info": 3
+      }
     },
     {
       "id": "3f7aa7a1591181908f88f6cb17d1c4b9",
@@ -1947,7 +2074,11 @@
       "updatedAt": "2026-10-12T05:59:00.000Z",
       "publishedAt": "2026-10-12T06:01:17.399Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "play": 7,
+        "info": 6
+      }
     },
     {
       "id": "3f7aa7a159118072b278f4a1f02102b4",
@@ -1993,7 +2124,11 @@
       "updatedAt": "2026-11-05T00:31:00.000Z",
       "publishedAt": "2026-10-12T03:54:19.971Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 7,
+        "info": 1
+      }
     },
     {
       "id": "3f7aa7a1591180b9bf96cc672af9d046",
@@ -2042,7 +2177,10 @@
       "updatedAt": "2026-11-05T00:31:00.000Z",
       "publishedAt": "2026-10-12T03:12:35.559Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 9
+      }
     },
     {
       "id": "3f7aa7a159118092b9a4e21749bea809",
@@ -2090,7 +2228,11 @@
       "updatedAt": "2026-11-05T00:31:00.000Z",
       "publishedAt": "2026-10-12T03:12:35.559Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 17,
+        "info": 3
+      }
     },
     {
       "id": "3f7aa7a1591180be961bc67d865e6989",
@@ -2138,7 +2280,11 @@
       "updatedAt": "2026-11-05T00:31:00.000Z",
       "publishedAt": "2026-10-12T03:12:35.559Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 9,
+        "info": 1
+      }
     },
     {
       "id": "3f5aa7a15911803296cbfe41e4519273",
@@ -2183,7 +2329,11 @@
       "updatedAt": "2026-10-10T15:00:00.000Z",
       "publishedAt": "2026-10-10T01:25:33.692Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 18,
+        "info": 4
+      }
     },
     {
       "id": "3f3aa7a159118120afe2db532c3444cd",
@@ -2227,7 +2377,11 @@
       "updatedAt": "2026-10-08T01:46:00.000Z",
       "publishedAt": "2026-10-08T01:47:14.057Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 14,
+        "info": 3
+      }
     },
     {
       "id": "3f3aa7a15911815a9bcafbae86d76370",
@@ -2273,7 +2427,10 @@
       "updatedAt": "2026-10-08T01:46:00.000Z",
       "publishedAt": "2026-10-08T01:47:14.057Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4
+      }
     },
     {
       "id": "3f3aa7a1591181ae9c7ce44c9e113c18",
@@ -2320,7 +2477,11 @@
       "updatedAt": "2026-10-08T01:46:00.000Z",
       "publishedAt": "2026-10-08T01:47:14.057Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 7,
+        "info": 1
+      }
     },
     {
       "id": "3f3aa7a1591181389cf3d03711f1aa37",
@@ -2364,7 +2525,10 @@
       "updatedAt": "2026-10-08T01:46:00.000Z",
       "publishedAt": "2026-10-08T01:47:14.057Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 13
+      }
     },
     {
       "id": "3f3aa7a1591181d08267e308cb2ee194",
@@ -2410,7 +2574,11 @@
       "updatedAt": "2026-10-08T01:46:00.000Z",
       "publishedAt": "2026-10-08T01:47:14.057Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 14,
+        "info": 7
+      }
     },
     {
       "id": "3f3aa7a1591181de93c0e2cd144cc55e",
@@ -2454,7 +2622,11 @@
       "updatedAt": "2026-10-08T01:46:00.000Z",
       "publishedAt": "2026-10-08T01:47:14.057Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 11,
+        "info": 2
+      }
     },
     {
       "id": "3f3aa7a159118117a371e01ff31108a4",
@@ -2500,7 +2672,11 @@
       "updatedAt": "2026-10-08T01:46:00.000Z",
       "publishedAt": "2026-10-08T01:47:14.057Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 8,
+        "info": 1
+      }
     },
     {
       "id": "3f3aa7a1591181cfbc14e4dbf1db6a91",
@@ -2544,7 +2720,11 @@
       "updatedAt": "2026-10-08T01:46:00.000Z",
       "publishedAt": "2026-10-08T01:47:14.057Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 7,
+        "info": 2
+      }
     },
     {
       "id": "3f3aa7a1591181d98b09d737a10962f4",
@@ -2592,7 +2772,11 @@
       "updatedAt": "2026-10-08T01:46:00.000Z",
       "publishedAt": "2026-10-08T01:47:14.057Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 5,
+        "info": 1
+      }
     },
     {
       "id": "3f2aa7a1591180e182a0dc572161b39b",
@@ -2640,7 +2824,11 @@
       "updatedAt": "2026-10-08T02:18:00.000Z",
       "publishedAt": "2026-10-07T10:55:58.682Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4,
+        "info": 1
+      }
     },
     {
       "id": "3f0aa7a1591180dfbf84ecf823ef174c",
@@ -2686,7 +2874,11 @@
       "updatedAt": "2026-10-08T00:44:00.000Z",
       "publishedAt": "2026-10-05T00:49:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 19,
+        "info": 6
+      }
     },
     {
       "id": "3eeaa7a1591181739257d2e9920204bb",
@@ -2728,7 +2920,11 @@
       "updatedAt": "2026-10-06T01:52:00.000Z",
       "publishedAt": "2026-10-03T01:30:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "play": 7,
+        "info": 5
+      }
     },
     {
       "id": "3eeaa7a1591181bbbdbdc847a7f3b159",
@@ -2770,7 +2966,10 @@
       "updatedAt": "2026-10-06T01:52:00.000Z",
       "publishedAt": "2026-10-03T01:30:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "play": 3
+      }
     },
     {
       "id": "3e4aa7a159118004bf37efea275dcc10",
@@ -2816,7 +3015,11 @@
       "updatedAt": "2026-10-08T00:44:00.000Z",
       "publishedAt": "2026-09-23T03:48:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 17,
+        "info": 1
+      }
     },
     {
       "id": "3e4aa7a15911808797c3c77025be17de",
@@ -2862,7 +3065,11 @@
       "updatedAt": "2026-10-08T00:44:00.000Z",
       "publishedAt": "2026-09-23T03:34:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 8,
+        "info": 3
+      }
     },
     {
       "id": "3e3aa7a15911816e9b19e9a854f44a87",
@@ -2904,7 +3111,11 @@
       "updatedAt": "2026-10-06T01:55:00.000Z",
       "publishedAt": "2026-09-22T14:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "play": 1,
+        "info": 3
+      }
     },
     {
       "id": "3e3aa7a1591181f8bbbed622658564c1",
@@ -2944,7 +3155,10 @@
       "updatedAt": "2026-10-06T01:52:00.000Z",
       "publishedAt": "2026-09-22T14:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "play": 4
+      }
     },
     {
       "id": "3e3aa7a1591180e0b64ae15b075cd46b",
@@ -2989,7 +3203,11 @@
       "updatedAt": "2026-10-08T00:43:00.000Z",
       "publishedAt": "2026-09-22T04:33:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 14,
+        "info": 2
+      }
     },
     {
       "id": "3e2aa7a1591180e191d3f201ea4dae7b",
@@ -3034,7 +3252,11 @@
       "updatedAt": "2026-10-08T00:43:00.000Z",
       "publishedAt": "2026-09-21T23:56:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 11,
+        "info": 2
+      }
     },
     {
       "id": "3e2aa7a159118016bfbdc1b1c8311874",
@@ -3080,7 +3302,11 @@
       "updatedAt": "2026-10-08T00:43:00.000Z",
       "publishedAt": "2026-09-21T01:41:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 16,
+        "info": 3
+      }
     },
     {
       "id": "3dcaa7a15911805b9b8ef3f76741f0e5",
@@ -3126,7 +3352,11 @@
       "updatedAt": "2026-10-08T00:43:00.000Z",
       "publishedAt": "2026-09-15T04:44:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 29,
+        "info": 9
+      }
     },
     {
       "id": "3dbaa7a159118073a503e2c84d4b0a6e",
@@ -3172,7 +3402,12 @@
       "updatedAt": "2026-10-08T00:43:00.000Z",
       "publishedAt": "2026-09-14T02:34:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 26,
+        "play": 18,
+        "info": 8
+      }
     },
     {
       "id": "3d6aa7a1591180078e18f1971de037f2",
@@ -3217,7 +3452,11 @@
       "updatedAt": "2026-10-08T00:43:00.000Z",
       "publishedAt": "2026-09-09T07:17:00.000Z",
       "likes": 0,
-      "views": 1
+      "views": 1,
+      "clicks": {
+        "download": 30,
+        "info": 5
+      }
     },
     {
       "id": "3d5aa7a159118028bfdae4fe612879ec",
@@ -3261,7 +3500,11 @@
       "updatedAt": "2026-10-08T00:48:00.000Z",
       "publishedAt": "2026-09-08T04:30:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 8,
+        "info": 3
+      }
     },
     {
       "id": "3d4aa7a15911800e9e2ed329b6b65c46",
@@ -3305,7 +3548,11 @@
       "updatedAt": "2026-10-08T00:48:00.000Z",
       "publishedAt": "2026-09-07T01:48:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 13,
+        "info": 3
+      }
     },
     {
       "id": "3d4aa7a159118058a2acc637aab5ca85",
@@ -3350,7 +3597,11 @@
       "updatedAt": "2026-10-08T00:48:00.000Z",
       "publishedAt": "2026-09-07T01:36:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 13,
+        "info": 2
+      }
     },
     {
       "id": "3d2aa7a15911802586bce456720e58a3",
@@ -3399,7 +3650,11 @@
       "updatedAt": "2026-10-08T00:48:00.000Z",
       "publishedAt": "2026-09-05T14:40:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 13,
+        "info": 3
+      }
     },
     {
       "id": "3d2aa7a1591180928608c4febd84537b",
@@ -3443,7 +3698,11 @@
       "updatedAt": "2026-10-08T00:48:00.000Z",
       "publishedAt": "2026-09-05T14:24:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 20,
+        "info": 6
+      }
     },
     {
       "id": "3d1aa7a1591180198b01f87083986a42",
@@ -3489,7 +3748,11 @@
       "updatedAt": "2026-10-08T00:43:00.000Z",
       "publishedAt": "2026-09-04T02:28:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 29,
+        "info": 3
+      }
     },
     {
       "id": "3d0aa7a15911810f9708dee14d54069b",
@@ -3533,7 +3796,10 @@
       "updatedAt": "2026-10-19T03:24:00.000Z",
       "publishedAt": "2026-09-03T02:55:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3d0aa7a15911813f8b99d7a014e8f729",
@@ -3577,7 +3843,11 @@
       "updatedAt": "2026-10-19T03:24:00.000Z",
       "publishedAt": "2026-09-03T02:55:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1,
+        "info": 1
+      }
     },
     {
       "id": "3d0aa7a159118166b011edf5a8c6b82e",
@@ -3622,7 +3892,11 @@
       "updatedAt": "2026-10-19T03:24:00.000Z",
       "publishedAt": "2026-09-03T02:55:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3,
+        "info": 1
+      }
     },
     {
       "id": "3cfaa7a1591180b7bf07ff8f1e811623",
@@ -3666,7 +3940,11 @@
       "updatedAt": "2026-10-23T01:38:00.000Z",
       "publishedAt": "2026-09-02T01:15:00.000Z",
       "likes": 1,
-      "views": 1
+      "views": 1,
+      "clicks": {
+        "download": 22,
+        "info": 6
+      }
     },
     {
       "id": "3cdaa7a1591180cd9bb9d1c7d79e2837",
@@ -3708,7 +3986,10 @@
       "updatedAt": "2026-10-08T00:43:00.000Z",
       "publishedAt": "2026-08-31T11:50:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 14
+      }
     },
     {
       "id": "3c9aa7a159118081a4c5dc3f36073d24",
@@ -3753,7 +4034,11 @@
       "updatedAt": "2026-10-08T00:43:00.000Z",
       "publishedAt": "2026-08-27T02:16:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 34,
+        "info": 1
+      }
     },
     {
       "id": "3c9aa7a15911804ba739d4ad7a358453",
@@ -3797,7 +4082,10 @@
       "updatedAt": "2026-10-08T00:43:00.000Z",
       "publishedAt": "2026-08-27T02:16:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3c9aa7a159118089b8aec29995c23b10",
@@ -3843,7 +4131,10 @@
       "updatedAt": "2026-10-08T00:43:00.000Z",
       "publishedAt": "2026-08-27T02:10:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 7
+      }
     },
     {
       "id": "3c1aa7a1591181048720f450b9e6439b",
@@ -3886,7 +4177,11 @@
       "updatedAt": "2026-11-28T01:39:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 6,
+        "play": 3
+      }
     },
     {
       "id": "3c1aa7a1591181088a15e795e76ed2e5",
@@ -3929,7 +4224,10 @@
       "updatedAt": "2026-10-12T04:20:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 5
+      }
     },
     {
       "id": "3c1aa7a1591181119871db1241c5eac7",
@@ -3970,7 +4268,10 @@
       "updatedAt": "2026-10-12T04:20:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3c1aa7a159118118804af6c29e747e3b",
@@ -4011,7 +4312,10 @@
       "updatedAt": "2026-10-12T04:20:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3c1aa7a15911811fa518de5d5cb392c3",
@@ -4052,7 +4356,10 @@
       "updatedAt": "2026-10-12T04:20:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4
+      }
     },
     {
       "id": "3c1aa7a15911811fae2ec193981b7e1d",
@@ -4091,7 +4398,11 @@
       "updatedAt": "2026-10-12T04:20:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2,
+        "play": 3
+      }
     },
     {
       "id": "3c1aa7a1591181329eb4efde69491965",
@@ -4132,7 +4443,10 @@
       "updatedAt": "2026-10-12T04:20:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3c1aa7a159118138b48bdba117aae79e",
@@ -4173,7 +4487,10 @@
       "updatedAt": "2026-12-02T09:56:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3c1aa7a15911814e9544cffbfc79c42a",
@@ -4256,7 +4573,10 @@
       "updatedAt": "2026-10-12T04:21:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4
+      }
     },
     {
       "id": "3c1aa7a15911815ba424c74caee1433a",
@@ -4346,7 +4666,10 @@
       "updatedAt": "2026-10-12T04:21:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3c1aa7a159118160ab1ee835c6215c4a",
@@ -4388,7 +4711,11 @@
       "updatedAt": "2026-10-12T04:21:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4,
+        "play": 4
+      }
     },
     {
       "id": "3c1aa7a1591181699243d1f7e1e47540",
@@ -4428,7 +4755,11 @@
       "updatedAt": "2026-10-12T04:21:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3,
+        "play": 1
+      }
     },
     {
       "id": "3c1aa7a15911817085b4e455b3b80a0f",
@@ -4468,7 +4799,10 @@
       "updatedAt": "2026-10-12T04:21:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3c1aa7a159118170be14d5817a074a6a",
@@ -4510,7 +4844,11 @@
       "updatedAt": "2026-10-12T04:21:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1,
+        "play": 2
+      }
     },
     {
       "id": "3c1aa7a1591181738fccdc8faf5cb9cd",
@@ -4554,7 +4892,10 @@
       "updatedAt": "2026-10-12T04:21:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 14
+      }
     },
     {
       "id": "3c1aa7a15911817d86aae6d88b4d4b0a",
@@ -4635,7 +4976,10 @@
       "updatedAt": "2026-10-12T04:21:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3c1aa7a159118188846adbcfd58e9f8f",
@@ -4679,7 +5023,10 @@
       "updatedAt": "2026-10-19T03:15:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4
+      }
     },
     {
       "id": "3c1aa7a15911818c9917cf3bf3ee0f53",
@@ -4724,7 +5071,10 @@
       "updatedAt": "2026-10-12T04:21:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3c1aa7a15911818d955fe5f3cb98a427",
@@ -4808,7 +5158,10 @@
       "updatedAt": "2026-10-12T04:21:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3c1aa7a15911818f912bf173641299d6",
@@ -4849,7 +5202,10 @@
       "updatedAt": "2026-10-12T04:21:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3c1aa7a1591181ca9fcad20bdd70a09d",
@@ -4890,7 +5246,10 @@
       "updatedAt": "2026-10-12T04:21:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3c1aa7a1591181d48314d61ef0fdc3c3",
@@ -5021,7 +5380,10 @@
       "updatedAt": "2026-10-12T04:21:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "play": 1
+      }
     },
     {
       "id": "3c1aa7a1591181e78684faf59f7ee18f",
@@ -5062,7 +5424,11 @@
       "updatedAt": "2026-10-12T04:21:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3,
+        "play": 3
+      }
     },
     {
       "id": "3c0aa7a159118103a6a7e92e9a5bb9c7",
@@ -5105,7 +5471,11 @@
       "updatedAt": "2026-10-12T04:20:00.000Z",
       "publishedAt": "2026-08-18T01:42:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 7,
+        "info": 1
+      }
     },
     {
       "id": "3c0aa7a159118108957ef9aa2bc9b626",
@@ -5148,7 +5518,10 @@
       "updatedAt": "2026-10-12T04:20:00.000Z",
       "publishedAt": "2026-08-18T01:42:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3c0aa7a159118127b9a4ff872d9aca5e",
@@ -5195,7 +5568,10 @@
       "updatedAt": "2026-10-24T00:03:00.000Z",
       "publishedAt": "2026-08-18T01:42:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3c0aa7a15911814e9916f9403af7f064",
@@ -5278,7 +5654,11 @@
       "updatedAt": "2026-10-12T04:20:00.000Z",
       "publishedAt": "2026-08-18T01:42:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3,
+        "play": 1
+      }
     },
     {
       "id": "3c0aa7a159118196938bc67eb0e33fde",
@@ -5319,7 +5699,10 @@
       "updatedAt": "2026-10-12T04:20:00.000Z",
       "publishedAt": "2026-08-18T01:42:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4
+      }
     },
     {
       "id": "3c0aa7a1591181c9b7c7dab3ea4c6f00",
@@ -5363,7 +5746,10 @@
       "updatedAt": "2026-10-12T04:20:00.000Z",
       "publishedAt": "2026-08-18T01:42:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4
+      }
     },
     {
       "id": "3c0aa7a1591181ce93e2d79d9b908723",
@@ -5410,7 +5796,11 @@
       "updatedAt": "2026-10-12T04:20:00.000Z",
       "publishedAt": "2026-08-18T01:42:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1,
+        "play": 1
+      }
     },
     {
       "id": "3baaa7a15911811984eafee0b9e4eaf4",
@@ -5456,7 +5846,10 @@
       "updatedAt": "2026-10-19T03:14:00.000Z",
       "publishedAt": "2026-08-12T02:25:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4
+      }
     },
     {
       "id": "3baaa7a15911811a8aecf3463e0fe844",
@@ -5502,7 +5895,10 @@
       "updatedAt": "2026-10-19T03:14:00.000Z",
       "publishedAt": "2026-08-12T02:25:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a159118135bc05ef2a391de25a",
@@ -5545,7 +5941,10 @@
       "updatedAt": "2026-10-19T03:14:00.000Z",
       "publishedAt": "2026-08-12T02:25:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 5
+      }
     },
     {
       "id": "3baaa7a15911817fa4e2c5fe9875bd76",
@@ -5592,7 +5991,10 @@
       "updatedAt": "2026-10-12T04:18:00.000Z",
       "publishedAt": "2026-08-12T02:25:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 10
+      }
     },
     {
       "id": "3baaa7a159118193b860f74a41928d49",
@@ -5640,7 +6042,10 @@
       "updatedAt": "2026-10-19T03:20:00.000Z",
       "publishedAt": "2026-08-12T02:25:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4
+      }
     },
     {
       "id": "3baaa7a1591181be8639f49447f6cfa3",
@@ -5684,7 +6089,10 @@
       "updatedAt": "2026-10-19T03:14:00.000Z",
       "publishedAt": "2026-08-12T02:25:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3baaa7a1591181dbb8cbcc0eb93014af",
@@ -5820,7 +6228,10 @@
       "updatedAt": "2026-10-12T04:20:00.000Z",
       "publishedAt": "2026-08-12T02:25:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3baaa7a1591181008278c3513e401971",
@@ -5865,7 +6276,10 @@
       "updatedAt": "2026-10-19T02:29:00.000Z",
       "publishedAt": "2026-08-12T02:23:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4
+      }
     },
     {
       "id": "3baaa7a1591181468143c46e8ecd43e8",
@@ -5909,7 +6323,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T02:23:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 9
+      }
     },
     {
       "id": "3baaa7a159118191a5eadc64af9373ac",
@@ -5957,7 +6374,10 @@
       "updatedAt": "2026-10-19T02:29:00.000Z",
       "publishedAt": "2026-08-12T02:23:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a1591181a08d3ff2ec4e21b8cd",
@@ -6003,7 +6423,10 @@
       "updatedAt": "2026-10-19T02:29:00.000Z",
       "publishedAt": "2026-08-12T02:23:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4
+      }
     },
     {
       "id": "3baaa7a1591181a5bb90d064fe0a57d6",
@@ -6044,7 +6467,11 @@
       "updatedAt": "2026-10-12T04:19:00.000Z",
       "publishedAt": "2026-08-12T02:23:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3,
+        "play": 2
+      }
     },
     {
       "id": "3baaa7a1591181a99abde2b0cd16dfc6",
@@ -6084,7 +6511,11 @@
       "updatedAt": "2026-10-12T04:19:00.000Z",
       "publishedAt": "2026-08-12T02:23:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3,
+        "play": 5
+      }
     },
     {
       "id": "3baaa7a1591181b497f7f966c12e7603",
@@ -6126,7 +6557,7 @@
       "updatedAt": "2026-10-12T04:19:00.000Z",
       "publishedAt": "2026-08-12T02:23:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 1
     },
     {
       "id": "3baaa7a1591181b8b8e6e50f7ada86ef",
@@ -6174,7 +6605,10 @@
       "updatedAt": "2026-10-16T23:39:00.000Z",
       "publishedAt": "2026-08-12T02:23:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4
+      }
     },
     {
       "id": "3baaa7a1591181ecab7cfa46a1e27053",
@@ -6218,7 +6652,10 @@
       "updatedAt": "2026-10-12T04:20:00.000Z",
       "publishedAt": "2026-08-12T02:23:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3baaa7a1591181fc8e91df6bc5333b90",
@@ -6266,7 +6703,10 @@
       "updatedAt": "2026-10-12T04:20:00.000Z",
       "publishedAt": "2026-08-12T02:23:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 5
+      }
     },
     {
       "id": "3baaa7a1591181fe98d0c87c271b85e0",
@@ -6312,7 +6752,10 @@
       "updatedAt": "2026-10-13T23:22:00.000Z",
       "publishedAt": "2026-08-12T02:23:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3baaa7a15911810ebc9dec0c69585a8d",
@@ -6356,7 +6799,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4
+      }
     },
     {
       "id": "3baaa7a1591181108c7fe325c0853acf",
@@ -6397,7 +6843,10 @@
       "updatedAt": "2026-11-28T01:46:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 1,
+      "clicks": {
+        "download": 4
+      }
     },
     {
       "id": "3baaa7a1591181188ae3c2d5f43e22dd",
@@ -6438,7 +6887,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3baaa7a159118119a0c1f1d5d9490e62",
@@ -6521,7 +6973,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a15911814d912ac3c4b5f3a67e",
@@ -6605,7 +7060,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3baaa7a159118156a845cdde6f0ff3d2",
@@ -6651,7 +7109,10 @@
       "updatedAt": "2026-11-27T00:15:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 7
+      }
     },
     {
       "id": "3baaa7a15911815eaa6acef351bf8b50",
@@ -6733,7 +7194,10 @@
       "updatedAt": "2026-10-12T04:18:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a1591181769d69f3dc195d0ff3",
@@ -6817,7 +7281,10 @@
       "updatedAt": "2026-10-12T04:18:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a15911817ebb45e3c9711311af",
@@ -6864,7 +7331,10 @@
       "updatedAt": "2026-10-14T23:27:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a1591181878be6eb6aa2d7916e",
@@ -6905,7 +7375,10 @@
       "updatedAt": "2026-10-12T04:18:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a159118187ba85f7befc6c3d7b",
@@ -6948,7 +7421,10 @@
       "updatedAt": "2026-10-19T02:28:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3baaa7a15911819f9997e853e01702c0",
@@ -6991,7 +7467,10 @@
       "updatedAt": "2026-10-12T04:19:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a1591181b68ac2fa45b280d4ab",
@@ -7036,7 +7515,10 @@
       "updatedAt": "2026-10-19T02:28:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a1591181b6b6c3e0fc0047874c",
@@ -7084,7 +7566,10 @@
       "updatedAt": "2026-10-19T02:29:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 5
+      }
     },
     {
       "id": "3baaa7a1591181b98aeee1c842ebe32e",
@@ -7171,7 +7656,10 @@
       "updatedAt": "2026-10-12T04:19:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3baaa7a1591181c3b797e8d74d608642",
@@ -7216,7 +7704,10 @@
       "updatedAt": "2026-10-12T04:19:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 7
+      }
     },
     {
       "id": "3baaa7a1591181d2b78bff194bb2bcb1",
@@ -7259,7 +7750,10 @@
       "updatedAt": "2026-10-12T04:19:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3baaa7a1591181d6bc1cc99b7c6b7738",
@@ -7301,7 +7795,10 @@
       "updatedAt": "2026-10-12T04:20:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3baaa7a1591181f0987dc326f706da8c",
@@ -7347,7 +7844,10 @@
       "updatedAt": "2026-10-19T02:29:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a1591181fb952ac6ec4a43479d",
@@ -7388,7 +7888,10 @@
       "updatedAt": "2026-10-12T04:20:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4
+      }
     },
     {
       "id": "3baaa7a1591181038595ce49e8a87f75",
@@ -7432,7 +7935,10 @@
       "updatedAt": "2026-10-17T23:54:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a15911810ea9f2ef35d4d67610",
@@ -7475,7 +7981,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 5
+      }
     },
     {
       "id": "3baaa7a159118114a5cde61187ed7e92",
@@ -7516,7 +8025,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a1591181188fe9dd64c126f634",
@@ -7558,7 +8070,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3baaa7a159118129a8dbd167016c2620",
@@ -7605,7 +8120,10 @@
       "updatedAt": "2026-10-17T23:54:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3baaa7a159118141b34adc0274e99933",
@@ -7647,7 +8165,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a1591181448d76c45aa73f33b0",
@@ -7689,7 +8210,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3baaa7a159118156bba7e7f6f24f7811",
@@ -7734,7 +8258,10 @@
       "updatedAt": "2026-10-18T00:37:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a159118173b248d7f08399fa3d",
@@ -7776,7 +8303,10 @@
       "updatedAt": "2026-10-12T04:18:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a15911817e858cc55b58864adb",
@@ -7865,7 +8395,10 @@
       "updatedAt": "2026-10-12T04:18:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a1591181839806cfe48a7995e2",
@@ -7909,7 +8442,10 @@
       "updatedAt": "2026-11-27T00:10:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a159118189abe9c8f8672385ba",
@@ -8001,7 +8537,10 @@
       "updatedAt": "2026-10-14T23:24:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a15911819ca821fba84529c374",
@@ -8045,7 +8584,10 @@
       "updatedAt": "2026-10-18T00:37:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a1591181a9bd7cf263b328c99c",
@@ -8134,7 +8676,10 @@
       "updatedAt": "2026-10-12T04:19:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a1591181aeb2e0dcd8d80bf5f1",
@@ -8179,7 +8724,10 @@
       "updatedAt": "2026-10-18T00:37:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a1591181b28641ea32abeb8105",
@@ -8223,7 +8771,10 @@
       "updatedAt": "2026-10-12T04:19:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3baaa7a1591181b5a691d6322afb8f5b",
@@ -8265,7 +8816,10 @@
       "updatedAt": "2026-10-18T00:37:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3baaa7a1591181c98da2d95f4a24e5c1",
@@ -8394,7 +8948,10 @@
       "updatedAt": "2026-10-13T23:20:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a1591181e19916f72bfcdd5824",
@@ -8517,7 +9074,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T01:53:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3baaa7a15911811b99f3d807e76c46b5",
@@ -8557,7 +9117,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T01:53:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3baaa7a15911811bac22e44b1d147f18",
@@ -8597,7 +9160,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T01:53:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4
+      }
     },
     {
       "id": "3baaa7a15911811daf10da45be59b144",
@@ -8637,7 +9203,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T01:53:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3baaa7a159118125b4c4f76c668ffa2b",
@@ -8677,7 +9246,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T01:53:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3baaa7a159118139b080edb7a6026ba3",
@@ -8718,7 +9290,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T01:53:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3baaa7a159118168aafad25b9e41a706",
@@ -8764,7 +9339,10 @@
       "updatedAt": "2026-10-17T23:54:00.000Z",
       "publishedAt": "2026-08-12T01:53:00.000Z",
       "likes": 0,
-      "views": 1
+      "views": 1,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3baaa7a15911816aa345dccf57e92b94",
@@ -8807,7 +9385,11 @@
       "updatedAt": "2026-10-12T04:18:00.000Z",
       "publishedAt": "2026-08-12T01:53:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4,
+        "play": 2
+      }
     },
     {
       "id": "3baaa7a15911816f87a3d14d4dc977d5",
@@ -8847,7 +9429,10 @@
       "updatedAt": "2026-10-12T04:18:00.000Z",
       "publishedAt": "2026-08-12T01:53:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "play": 1
+      }
     },
     {
       "id": "3baaa7a159118181a91ee92db75ea954",
@@ -8977,7 +9562,10 @@
       "updatedAt": "2026-10-17T23:54:00.000Z",
       "publishedAt": "2026-08-12T01:53:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3b2aa7a159118103b9b4d3aa7d993be2",
@@ -9021,7 +9609,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3b2aa7a1591181188e6eed0230f37cc9",
@@ -9065,7 +9656,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 10
+      }
     },
     {
       "id": "3b2aa7a15911811abab3d90669220975",
@@ -9106,7 +9700,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3b2aa7a159118131955cd5a4c947d22f",
@@ -9236,7 +9833,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3b2aa7a15911816e84d6cbd37806ae6a",
@@ -9283,7 +9883,10 @@
       "updatedAt": "2026-11-28T01:57:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3b2aa7a159118175beadc3c4ac04464d",
@@ -9326,7 +9929,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3b2aa7a159118179b5eee7dced103969",
@@ -9371,7 +9977,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 10
+      }
     },
     {
       "id": "3b2aa7a159118180847af45411f8536b",
@@ -9416,7 +10025,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 5
+      }
     },
     {
       "id": "3b2aa7a159118180a673fcc7903a2105",
@@ -9459,7 +10071,10 @@
       "updatedAt": "2026-10-12T04:16:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3b2aa7a159118186afaffda134bb7234",
@@ -9499,7 +10114,10 @@
       "updatedAt": "2026-10-12T04:16:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3b2aa7a15911818bb030fbfa9aafcc58",
@@ -9541,7 +10159,10 @@
       "updatedAt": "2026-10-16T23:39:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3b2aa7a15911819797c4f7e7e7d9d47d",
@@ -9584,7 +10205,10 @@
       "updatedAt": "2026-10-12T04:16:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3b2aa7a1591181a5a11cd209a9e259fa",
@@ -9629,7 +10253,11 @@
       "updatedAt": "2026-10-17T23:27:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1,
+        "play": 3
+      }
     },
     {
       "id": "3b2aa7a1591181a783abf1d7374d6083",
@@ -9715,7 +10343,10 @@
       "updatedAt": "2026-10-17T23:54:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3b2aa7a1591181b080dcdf629353e672",
@@ -9757,7 +10388,10 @@
       "updatedAt": "2026-10-12T04:16:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3b2aa7a1591181b385f0da6b53a7c4ea",
@@ -9799,7 +10433,10 @@
       "updatedAt": "2026-10-17T23:54:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3b2aa7a1591181bb8e1df1529eb91666",
@@ -9844,7 +10481,11 @@
       "updatedAt": "2026-10-17T23:54:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4,
+        "play": 1
+      }
     },
     {
       "id": "3b2aa7a1591181c2b021ed41ecdd6370",
@@ -9935,7 +10576,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3b2aa7a1591181f19c20f3b4a2403da4",
@@ -9976,7 +10620,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3b2aa7a1591181fe91eeff0a50935997",
@@ -10023,7 +10670,10 @@
       "updatedAt": "2026-10-17T23:54:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3b2aa7a159118112a0acc3527150390b",
@@ -10067,7 +10717,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:47:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3b2aa7a15911811c83dff2b2cfb0b4a1",
@@ -10153,7 +10806,10 @@
       "updatedAt": "2026-10-17T03:24:00.000Z",
       "publishedAt": "2026-08-04T05:47:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3b2aa7a1591181269b30e837ef7005b3",
@@ -10197,7 +10853,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:47:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3b2aa7a159118133a9f5f479e87ae104",
@@ -10243,7 +10902,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:47:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3b2aa7a15911813686d5cc488af5c350",
@@ -10286,7 +10948,11 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:47:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 8,
+        "play": 2
+      }
     },
     {
       "id": "3b2aa7a1591181379badf53bfe16e057",
@@ -10326,7 +10992,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:47:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3b2aa7a15911813d8a77d96078dbdfd8",
@@ -10368,7 +11037,10 @@
       "updatedAt": "2026-11-06T00:42:00.000Z",
       "publishedAt": "2026-08-04T05:47:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3b2aa7a159118141914afda15f36db63",
@@ -10410,7 +11082,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:47:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3b2aa7a159118156a007e3c6ed6904cd",
@@ -10453,7 +11128,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:47:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3b2aa7a15911815eb4bcc4600d5f2370",
@@ -10491,7 +11169,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:47:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3b2aa7a159118167a513e474fe8cdb83",
@@ -10534,7 +11215,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:47:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3b2aa7a1591181729d1bde5ed9a261a8",
@@ -10664,7 +11348,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:47:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3b2aa7a159118181a780de6f5b5c818b",
@@ -10793,7 +11480,10 @@
       "updatedAt": "2026-10-12T04:16:00.000Z",
       "publishedAt": "2026-08-04T05:47:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3b2aa7a1591181bca61ee535f58f40ef",
@@ -10840,7 +11530,10 @@
       "updatedAt": "2026-10-17T23:19:00.000Z",
       "publishedAt": "2026-08-04T05:47:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3b2aa7a1591181ceb5eecbb63c01fb38",
@@ -10887,7 +11580,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-04T05:47:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3b2aa7a1591181cf965dc3551de38995",
@@ -10930,7 +11626,10 @@
       "updatedAt": "2026-10-17T23:19:00.000Z",
       "publishedAt": "2026-08-04T05:47:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3b2aa7a1591181d1b937f6a7c8fdeda9",
@@ -10974,7 +11673,11 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-04T05:47:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 8,
+        "play": 4
+      }
     },
     {
       "id": "3b2aa7a1591181e693faf185eb6c702d",
@@ -11109,7 +11812,10 @@
       "updatedAt": "2026-10-12T04:14:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3b2aa7a15911810bac89d20d6299db81",
@@ -11156,7 +11862,10 @@
       "updatedAt": "2026-10-22T00:56:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3b2aa7a159118111b88bf87bfed07e31",
@@ -11201,7 +11910,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3b2aa7a159118113a902d4e7564eb0dd",
@@ -11288,7 +12000,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3b2aa7a15911812589abc970cb3bc9bb",
@@ -11332,7 +12047,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3b2aa7a15911812fa317dd516dab8d2a",
@@ -11378,7 +12096,10 @@
       "updatedAt": "2026-10-17T03:24:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3b2aa7a159118134942df4477b7a34cc",
@@ -11424,7 +12145,10 @@
       "updatedAt": "2026-10-17T03:24:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3b2aa7a15911813d8d4af252b8361b9f",
@@ -11465,7 +12189,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3b2aa7a159118145bedee2756965583d",
@@ -11505,7 +12232,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3b2aa7a159118150aa9adc8b7f51d8cd",
@@ -11546,7 +12276,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3b2aa7a159118151a548ec9811387ad7",
@@ -11588,7 +12321,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3b2aa7a159118153b035d1f9d2941ed3",
@@ -11674,7 +12410,10 @@
       "updatedAt": "2026-10-17T03:24:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3b2aa7a1591181748192d0ced7cbe481",
@@ -11716,7 +12455,10 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 4
+      }
     },
     {
       "id": "3b2aa7a15911817585bbccb5fa14c44c",
@@ -11759,7 +12501,10 @@
       "updatedAt": "2026-11-28T01:46:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3b2aa7a15911817682f9f58a274ad03f",
@@ -11806,7 +12551,10 @@
       "updatedAt": "2026-11-22T23:56:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 2
+      }
     },
     {
       "id": "3b2aa7a1591181888e4bf6f094fcbf29",
@@ -11848,7 +12596,10 @@
       "updatedAt": "2026-12-14T01:55:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 6
+      }
     },
     {
       "id": "3b2aa7a1591181afbc9bccce80fa34ae",
@@ -11892,7 +12643,10 @@
       "updatedAt": "2026-10-12T04:16:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3b2aa7a1591181deae0cf089ec8e4136",
@@ -11935,7 +12689,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 6
+      }
     },
     {
       "id": "3b2aa7a1591181e2a3b7ede76c4134dc",
@@ -11978,7 +12735,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 3
+      }
     },
     {
       "id": "3b2aa7a1591181e2a429eb50d711e135",
@@ -12021,7 +12781,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 1
+      }
     },
     {
       "id": "3b2aa7a1591181f5a981f1f0e39e5e72",
@@ -12068,7 +12831,10 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 8
+      }
     },
     {
       "id": "3b2aa7a1591181fdaac8cd7ce0cfddb5",
@@ -12110,7 +12876,10 @@
       "updatedAt": "2026-11-27T00:10:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 0,
+      "clicks": {
+        "download": 10
+      }
     }
   ]
 }
