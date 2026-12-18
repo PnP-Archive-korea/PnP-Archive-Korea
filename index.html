@@ -248,6 +248,9 @@ html[lang="en"] .ab-mission h1{font-size:clamp(2rem,3.5vw,3.1rem)}
 .tag{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:500;background:var(--surface-2);color:var(--ink-soft);white-space:nowrap}
 .tag.tr{background:var(--tint-gold);color:var(--gold-deep);font-weight:700}
 .tag.lk{color:var(--brand-mid);font-weight:700;font-family:Outfit,"Noto Sans KR",sans-serif}
+.gc-body{flex:1 1 auto}
+.gc-stats{display:flex;gap:14px;margin-top:auto;padding-top:14px;font-size:13px;color:var(--muted);white-space:nowrap}
+.gc-stats b{font-family:Outfit,"Noto Sans KR",sans-serif;font-weight:600;color:var(--ink-soft)}
 
 /* How (재단선 단계) */
 .how{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -746,6 +749,7 @@ footer{margin-top:clamp(72px,10vw,128px);border-top:1px solid var(--line);paddin
   .price{order:-1}
   .tags{margin-top:8px;gap:4px}
   .tag{height:24px;padding:0 8px;font-size:12px}
+  .gc-stats{gap:10px;padding-top:10px;font-size:12px}
   .steps{grid-template-columns:1fr;gap:24px}
   .steps::before{top:28px;bottom:28px;left:27px;right:auto;border-top:0;border-left:2px dashed var(--line-strong)}
   .steps li{flex-direction:row;align-items:flex-start;gap:16px}
@@ -882,7 +886,7 @@ footer{margin-top:clamp(72px,10vw,128px);border-top:1px solid var(--line);paddin
           <div class="tb-right">
             <button class="btn-ghost ffbtn b-ff" aria-expanded="false" aria-controls="aFilters"><i data-lucide="sliders-horizontal" class="ic"></i>필터<span class="ff-n" hidden></span></button>
             <label class="sr" for="aSort">정렬</label>
-            <select class="select b-sort" id="aSort"><option value="new">최신 등록순</option><option value="year">발표연도순</option><option value="likes">좋아요 많은 순</option><option value="name">이름순</option></select>
+            <select class="select b-sort" id="aSort"><option value="new">최신 등록순</option><option value="year">발표연도순</option><option value="likes">좋아요 많은 순</option><option value="views">조회 많은 순</option><option value="name">이름순</option></select>
           </div>
         </div>
         <div class="active-row b-active" data-dyn hidden></div>
@@ -916,7 +920,7 @@ footer{margin-top:clamp(72px,10vw,128px);border-top:1px solid var(--line);paddin
           <div class="tb-right">
             <button class="btn-ghost ffbtn b-ff" aria-expanded="false" aria-controls="mFilters"><i data-lucide="sliders-horizontal" class="ic"></i>필터<span class="ff-n" hidden></span></button>
             <label class="sr" for="mSort">정렬</label>
-            <select class="select b-sort" id="mSort"><option value="saved">최근에 담은 순</option><option value="new">최신 등록순</option><option value="year">발표연도순</option><option value="likes">좋아요 많은 순</option><option value="name">이름순</option></select>
+            <select class="select b-sort" id="mSort"><option value="saved">최근에 담은 순</option><option value="new">최신 등록순</option><option value="year">발표연도순</option><option value="likes">좋아요 많은 순</option><option value="views">조회 많은 순</option><option value="name">이름순</option></select>
           </div>
         </div>
         <div class="active-row b-active" data-dyn hidden></div>
@@ -956,7 +960,7 @@ footer{margin-top:clamp(72px,10vw,128px);border-top:1px solid var(--line);paddin
           <div class="tb-right">
             <button class="btn-ghost ffbtn b-ff" aria-expanded="false" aria-controls="tFilters"><i data-lucide="sliders-horizontal" class="ic"></i>필터<span class="ff-n" hidden></span></button>
             <label class="sr" for="tSort">정렬</label>
-            <select class="select b-sort" id="tSort"><option value="new">최신 등록순</option><option value="year">발표연도순</option><option value="likes">좋아요 많은 순</option><option value="name">이름순</option></select>
+            <select class="select b-sort" id="tSort"><option value="new">최신 등록순</option><option value="year">발표연도순</option><option value="likes">좋아요 많은 순</option><option value="views">조회 많은 순</option><option value="name">이름순</option></select>
           </div>
         </div>
         <div class="active-row b-active" data-dyn hidden></div>
@@ -1119,7 +1123,7 @@ const EN = {
   // nav / shared
   "PnP 아카이브":"PnP Archive", "PnP 아카이브 KOREA":"PnP Archive KOREA",
   "홈":"Home", "전체 게임 목록":"All Games (List)", "게임 아카이브":"Game Archive", "해외 번역 PnP":"Translated PnP", "게임 등록하기":"Submit a Game", "소개 · 문의":"About · Contact",
-  "좋아요 많은 순":"Most liked", "좋아요":"Likes", "내 즐겨찾기":"My favorites", "게임 상세 페이지에서 하트를 누른 게임이 여기에 모여요.":"Games you heart on their detail pages show up here.", "개인정보처리방침":"Privacy policy",
+  "좋아요 많은 순":"Most liked", "조회 많은 순":"Most viewed", "좋아요":"Likes", "조회":"Views", "내 즐겨찾기":"My favorites", "게임 상세 페이지에서 하트를 누른 게임이 여기에 모여요.":"Games you heart on their detail pages show up here.", "개인정보처리방침":"Privacy policy",
   "게임 검색":"Search games", "디스코드":"Discord", "디스코드 참여하기":"Join our Discord", "인스타그램":"Instagram",
   "주요 메뉴":"Main menu", "메뉴 열기":"Open menu",
   // home
@@ -1422,7 +1426,7 @@ function adapt(r){
     id: r.id, slug: r.slug || "", t: r.ko || "", en: r.en || "", a: r.author || "", tl: r.translator || "", p: r.price || "무료",
     tr: r.origin === TRANSLATED_ORIGIN, pl: r.players || "", plMin: r.playersMin, plMax: r.playersMax ?? r.playersMin,
     tm: r.playtime || "", age: r.age ? [r.age] : [], th: r.theme || [], me: r.mech || [], lg: r.lang || [], cp: r.components || [],
-    e: r.icon || "🎲", thumb: r.thumb || "", createdAt: r.createdAt || "", publishedAt: r.publishedAt || "", year: r.year || 0, lk: Number(r.likes) || 0
+    e: r.icon || "🎲", thumb: r.thumb || "", createdAt: r.createdAt || "", publishedAt: r.publishedAt || "", year: r.year || 0, lk: Number(r.likes) || 0, vw: Number(r.views) || 0
   };
 }
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1453,11 +1457,17 @@ function gameCard(g){
   const img = safeUrl(g.thumb);
   const cover = img ? "" : `<span class="emo" aria-hidden="true">${esc(g.e)}</span>`;
   const coverStyle = img ? `;background:center/cover no-repeat url(&quot;${esc(img)}&quot;)` : "";
-  const tags = [g.lk ? `<span class="tag lk" title="${esc(T("좋아요"))} ${g.lk}">${ic("thumbs-up")}${g.lk}</span>` : "", g.tr ? `<span class="tag tr">${ic("globe")}${T("해외 번역")}</span>` : "", g.pl ? `<span class="tag">${esc(TG(g.pl))}</span>` : "", g.tm ? `<span class="tag">${esc(TG(g.tm))}</span>` : ""].join("");
+  const tags = [g.tr ? `<span class="tag tr">${ic("globe")}${T("해외 번역")}</span>` : "", g.pl ? `<span class="tag">${esc(TG(g.pl))}</span>` : "", g.tm ? `<span class="tag">${esc(TG(g.tm))}</span>` : ""].join("");
   return `<a class="gc game-card" href="${esc(href(g))}">
     <div class="cover${img?" has-img":""}" style="--c1:${c1};--c2:${c2};--ci:${ci}${coverStyle}">${cover}</div>
     <div class="gc-body"><div class="gc-top"><h3>${esc(TT(g))}</h3><span class="price">${esc(TG(g.p))}</span></div>
-    ${byLine(g)}${tags ? `<div class="tags">${tags}</div>` : ""}</div></a>`;
+    ${byLine(g)}${tags ? `<div class="tags">${tags}</div>` : ""}${statsLine(g)}</div></a>`;
+}
+// 카드 아래 "조회 N · 좋아요 N" (games.json 값 — 최대 1시간 늦을 수 있음). 등록 미리보기처럼 slug가 없는 카드는 숨김
+const NUM = n => new Intl.NumberFormat(LANG === "en" ? "en-US" : "ko-KR").format(n || 0);
+function statsLine(g){
+  if (!g.slug) return "";
+  return `<p class="gc-stats"><span>${T("조회")} <b>${NUM(g.vw)}</b></span><span>${T("좋아요")} <b>${NUM(g.lk)}</b></span></p>`;
 }
 const skeletons = n => Array.from({length:n}, () => `<div class="gc sk" aria-hidden="true"><div class="cover"></div><div class="gc-body"><i></i><i></i></div></div>`).join("");
 
@@ -1597,6 +1607,7 @@ function makeBrowser(root, base, pid, opt = {}){
     if (st.sort === "name") l = [...l].sort((a,b)=>TT(a).localeCompare(TT(b), LANG));
     else if (st.sort === "year") l = [...l].sort((a,b)=>(b.year||0)-(a.year||0));
     else if (st.sort === "likes") l = [...l].sort((a,b)=>(b.lk||0)-(a.lk||0));
+    else if (st.sort === "views") l = [...l].sort((a,b)=>(b.vw||0)-(a.vw||0));
     return l;
   }
   let current = [];

@@ -1,5 +1,5 @@
 rules_version = '2';
-// PnP 아카이브 KOREA — Firestore 보안 규칙 (2026-12-02, 3차: 공개 식별자 publicId + 차단 분리 + 구글 로그인만)
+// PnP 아카이브 KOREA — Firestore 보안 규칙 (2026-12-18, 4차: 조회수 views 추가 / 3차 12-02: 공개 식별자 publicId + 차단 분리 + 구글 로그인만)
 // 이 파일이 원본입니다. 바꿀 때는 이 파일을 고치고 → tests/에서 테스트 → Firebase 콘솔 → Firestore → 규칙 탭에
 // 내용을 그대로 붙여 넣고 [게시]하세요. 사이트가 이 파일을 직접 읽지는 않습니다.
 //
@@ -13,6 +13,7 @@ rules_version = '2';
 //   comments/{id}/likes/{uid}  댓글 좋아요 기록 { at }
 //   games/{slug}       게임 좋아요 수 { likes } — 누구나 읽기 가능(사이트·빌드가 표시)
 //   games/{slug}/likes/{uid}   게임 좋아요 기록 { at }
+//   views/{slug}       게임 조회수 { n } — 누구나 읽기 가능, 누구나 +1만 가능(로그인 불필요)
 //   myLikes/{uid}      내가 누른 좋아요 목록 { games: [], comments: [], updatedAt } — 본인만
 //   admins/{uid}       운영자 표시(콘솔에서 직접 만듦). 이 문서가 있으면 댓글 삭제·차단 가능
 //   bans/{uid}         차단 기록 { publicId, at, by } — 운영자만 읽고 씀. 탈퇴해도 남고, 차단일로부터 1년 뒤 운영자 화면이 지움
@@ -174,6 +175,17 @@ service cloud.firestore {
         allow delete: if isMe(uid)
           && getAfter(gamePath(slug)).data.likes == get(gamePath(slug)).data.likes - 1;
       }
+    }
+
+    // 조회수 — 로그인 없이 누구나 1씩만 올릴 수 있음(내리거나 임의 값으로 바꾸기 불가). 운영자는 문서 삭제(초기화)만.
+    match /views/{slug} {
+      allow read: if true;
+      allow create: if slug.size() > 0 && slug.size() <= 120
+        && request.resource.data.keys().hasOnly(['n'])
+        && request.resource.data.n == 1;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n'])
+        && request.resource.data.n == resource.data.n + 1;
+      allow delete: if isAdmin();
     }
 
     match /myLikes/{uid} {
