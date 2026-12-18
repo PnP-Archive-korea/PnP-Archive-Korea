@@ -735,7 +735,7 @@ ${heroHtml(g)}
       ? `<span class="by-item by-tr"><span${enAttr("Translator")}>번역자</span> · <strong>${escHtml(g.translator)}</strong></span>`
       : ""
   }</div>
-  <div class="fav-row" data-community hidden><button data-like="${escHtml(g.slug)}" hidden></button><button data-fav="${escHtml(g.slug)}" hidden></button><a class="cm-jump" href="#comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span${enAttr("Comments")}>댓글</span><span class="cm-n" data-cm-count="${escHtml(g.slug)}"></span></a></div>
+  <div class="fav-row" data-community hidden><button data-like="${escHtml(g.slug)}" hidden></button><button data-fav="${escHtml(g.slug)}" hidden></button><a class="cm-jump" href="#comments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span${enAttr("Comments")}>댓글</span><span class="cm-n" data-cm-count="${escHtml(g.slug)}"></span></a><span data-views="${escHtml(g.slug)}" hidden></span></div>
   ${g.desc ? `<div class="desc">${escHtml(g.desc)}</div>` : ""}
   <table>
     ${spec
@@ -1219,19 +1219,19 @@ function assignPublishedAt(games, prevPublished, buildTime) {
 // 실행
 // ─────────────────────────────────────────────
 // ─────────────────────────────────────────────
-// 좋아요 수 (Firestore games/{slug}.likes)
+// 좋아요 수 (Firestore games/{slug}.likes) · 조회수 (Firestore views/{slug}.n)
 // ─────────────────────────────────────────────
 // 사이트의 assets/community.js에 적힌 Firebase 설정(공개값)을 그대로 읽어 씁니다.
-// 설정이 비어 있으면(아직 Firebase 전) 건너뜁니다. 좋아요 수는 보안 규칙상 누구나
+// 설정이 비어 있으면(아직 Firebase 전) 건너뜁니다. 두 숫자 모두 보안 규칙상 누구나
 // 읽을 수 있는 공개 데이터라 별도 비밀키가 필요 없습니다. 실패하면 직전 games.json
 // 값을 유지해 숫자가 0으로 깜빡이지 않게 합니다.
-async function attachLikeCounts(games) {
+async function attachFsCounts(games, { collection, field, key, label }) {
   let prev = new Map();
   try {
     const old = JSON.parse(await readFile(join(ROOT, "games.json"), "utf8"));
-    prev = new Map((old.games || []).map((g) => [g.slug, g.likes || 0]));
+    prev = new Map((old.games || []).map((g) => [g.slug, g[key] || 0]));
   } catch {}
-  const keep = () => games.forEach((g) => (g.likes = prev.get(g.slug) || 0));
+  const keep = () => games.forEach((g) => (g[key] = prev.get(g.slug) || 0));
   let cfg;
   try {
     const src = await readFile(join(ROOT, "assets", "community.js"), "utf8");
@@ -1245,9 +1245,9 @@ async function attachLikeCounts(games) {
     for (let i = 0; i < 50; i++) {
       // FIRESTORE_EMULATOR_HOST가 있으면(로컬 테스트) 에뮬레이터에서 읽음
       const base = process.env.FIRESTORE_EMULATOR_HOST ? `http://${process.env.FIRESTORE_EMULATOR_HOST}` : "https://firestore.googleapis.com";
-      const u = new URL(`${base}/v1/projects/${cfg.projectId}/databases/(default)/documents/games`);
+      const u = new URL(`${base}/v1/projects/${cfg.projectId}/databases/(default)/documents/${collection}`);
       u.searchParams.set("pageSize", "300");
-      u.searchParams.set("mask.fieldPaths", "likes");
+      u.searchParams.set("mask.fieldPaths", field);
       u.searchParams.set("key", cfg.apiKey);
       if (pageToken) u.searchParams.set("pageToken", pageToken);
       const res = await fetch(u);
@@ -1255,20 +1255,23 @@ async function attachLikeCounts(games) {
       const j = await res.json();
       for (const d of j.documents || []) {
         const slug = decodeURIComponent(d.name.split("/").pop());
-        counts.set(slug, Number(d.fields?.likes?.integerValue || 0));
+        counts.set(slug, Number(d.fields?.[field]?.integerValue || 0));
       }
       if (!j.nextPageToken) break;
       pageToken = j.nextPageToken;
     }
   } catch (e) {
-    console.warn(`⚠ 좋아요 수를 가져오지 못해 직전 값을 유지합니다: ${e.message}`);
+    console.warn(`⚠ ${label}를 가져오지 못해 직전 값을 유지합니다: ${e.message}`);
     keep();
     return;
   }
-  games.forEach((g) => (g.likes = Math.max(0, counts.get(g.slug) || 0)));
-  const total = [...counts.values()].reduce((a, b) => a + b, 0);
-  console.log(`✓ 좋아요 수 반영 — 좋아요가 있는 게임 ${[...counts.values()].filter(Boolean).length}개, 합계 ${total}`);
+  games.forEach((g) => (g[key] = Math.max(0, counts.get(g.slug) || 0)));
+  const known = new Set(games.map((g) => g.slug));
+  const vals = [...counts.entries()].filter(([s]) => known.has(s)).map(([, v]) => v);
+  console.log(`✓ ${label} 반영 — 값이 있는 게임 ${vals.filter(Boolean).length}개, 합계 ${vals.reduce((a, b) => a + b, 0)}`);
 }
+const attachLikeCounts = (games) => attachFsCounts(games, { collection: "games", field: "likes", key: "likes", label: "좋아요 수" });
+const attachViewCounts = (games) => attachFsCounts(games, { collection: "views", field: "n", key: "views", label: "조회수" });
 
 async function main() {
   console.log("→ Notion에서 데이터를 가져오는 중…");
@@ -1330,6 +1333,7 @@ async function main() {
 
   // 게임 좋아요 수(Firestore) — 카드 표시·'좋아요 많은 순' 정렬용
   await attachLikeCounts(games);
+  await attachViewCounts(games);
 
   const out = {
     generatedAt: new Date().toISOString(),
