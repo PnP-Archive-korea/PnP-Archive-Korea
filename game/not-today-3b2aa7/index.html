@@ -323,7 +323,7 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-si
       var n = Number(counts[el.getAttribute("data-click-n")] || 0);
       el.hidden = !(n > 0);
       if (!(n > 0)) return;
-      el.textContent = nf.format(n);
+      el.textContent = en ? nf.format(n) + (n === 1 ? " time" : " times") : nf.format(n) + "회";
       var tip = en ? "Clicked " + nf.format(n) + " times" : "지금까지 " + nf.format(n) + "번 눌렸어요";
       el.title = tip;
       el.setAttribute("aria-label", tip);
