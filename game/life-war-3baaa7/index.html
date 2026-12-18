@@ -114,6 +114,8 @@ th{width:32%;color:var(--muted);font-weight:500}
 .btn.off{background:var(--surface);color:var(--muted);border:1px solid var(--line);box-shadow:none}
 .btn.sub{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
 .btn.sub:hover{border-color:var(--brand-mid)}
+.btn-n{margin-left:10px;padding-left:10px;border-left:1px solid currentColor;font-family:Outfit,"Noto Sans KR",sans-serif;font-size:13px;font-weight:600;opacity:.72}
+.btn-n[hidden]{display:none}
 .takedown-note{margin:8px 0;font-size:12.5px;color:var(--muted)}
 .back{display:inline-block;margin-top:28px;color:var(--gold-deep);text-decoration:none;font-weight:700}
 .fav-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
@@ -199,7 +201,7 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-si
     <tr><th data-en="Source">출처</th><td>국내 창작</td></tr>
   </table>
   <div>
-    <a class="btn" href="https://boardlife.co.kr/bbs_detail.php?tb=board_design&amp;bbs_num=977" rel="noopener noreferrer" data-link-type="download" data-game-slug="life-war-3baaa7" data-game-title="인생 전쟁" data-en="⬇ Download files">⬇ 파일 다운로드</a>
+    <a class="btn" href="https://boardlife.co.kr/bbs_detail.php?tb=board_design&amp;bbs_num=977" rel="noopener noreferrer" data-link-type="download" data-game-slug="life-war-3baaa7" data-game-title="인생 전쟁"><span data-en="⬇ Download files">⬇ 파일 다운로드</span><span class="btn-n" data-click-n="download" hidden></span></a>
   </div>
   <div class="takedown-note" data-en-html="🔒 Are you the rights holder of this game? For corrections, takedown requests or other inquiries, please contact &lt;strong&gt;contact@pnparchive.com&lt;/strong&gt;.">🔒 이 게임의 저작권자이신가요? 정보 수정, 게시 중단, 기타 문의 사항은 <strong>contact@pnparchive.com</strong>으로 연락부탁드립니다.</div>
   <div><a class="back" href="https://pnparchive.com/#/archive" data-en="← Browse more games in the archive">← 아카이브에서 다른 게임 보기</a></div>
@@ -284,6 +286,37 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-si
 })();
 </script>
 <script type="module" src="/assets/community.js"></script>
+<script>
+/* 버튼별 누른 횟수 — GA4 download_click 집계를 빌드가 clicks.json에 적어 둔 값(최대 1시간 늦음).
+   숫자를 HTML에 직접 넣지 않는 이유: 매시간 수백 개 게임 페이지가 바뀌어 IndexNow에
+   불필요하게 다시 알리게 되기 때문입니다. 0이거나 불러오지 못하면 아무것도 표시하지 않습니다. */
+(function(){
+  var els = document.querySelectorAll("[data-click-n]");
+  if (!els.length || !window.fetch) return;
+  var a0 = els[0].closest("a");
+  var slug = a0 ? a0.getAttribute("data-game-slug") : "";
+  var counts = null;
+  function draw(){
+    if (!counts) return;
+    var en = document.documentElement.lang === "en";
+    var nf = new Intl.NumberFormat(en ? "en-US" : "ko-KR");
+    els.forEach(function(el){
+      var n = Number(counts[el.getAttribute("data-click-n")] || 0);
+      el.hidden = !(n > 0);
+      if (!(n > 0)) return;
+      el.textContent = nf.format(n);
+      var tip = en ? "Clicked " + nf.format(n) + " times" : "지금까지 " + nf.format(n) + "번 눌렸어요";
+      el.title = tip;
+      el.setAttribute("aria-label", tip);
+    });
+  }
+  fetch("/clicks.json", { cache: "no-cache" })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){ counts = (j && j.games && j.games[slug]) || null; draw(); })
+    .catch(function(){});
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
+</script>
 <script>
 /* GA4 — 링크 버튼 클릭 집계. 화면에는 아무 변화도 없습니다.
    같은 탭에서 이동해도 유실되지 않도록 beacon 전송을 사용합니다. */
