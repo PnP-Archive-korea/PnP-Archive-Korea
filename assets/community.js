@@ -10,6 +10,7 @@
  * ▣ 페이지에 붙이는 표시(HTML 속성)
  *   [data-acct]              상단 메뉴의 로그인/내 계정 버튼 자리
  *   [data-fav="<slug>"]      즐겨찾기(하트) 버튼
+ *   [data-views="<slug>"]    조회수(이 요소가 있는 페이지에 들어오면 하루 한 번 +1, 숫자 표시)
  *   [data-comments="<slug>"] 댓글 영역
  *   [data-pc-login]          누르면 구글 로그인
  *   [data-community]         기능이 켜졌을 때만 보이는 요소(처음엔 hidden)
@@ -68,7 +69,16 @@ saveFail: "저장하지 못했어요. 잠시 후 다시 시도해 주세요.",
     withdrawGo: "탈퇴하기", withdrawDone: "탈퇴했어요. 그동안 이용해 주셔서 고마워요.", withdrawFail: "탈퇴를 마치지 못했어요. 다시 시도해 주세요.",
     popupBlocked: "로그인 창이 차단됐어요. 브라우저에서 팝업을 허용해 주세요.", loginFail: "로그인하지 못했어요. 다시 시도해 주세요.",
     iaTitle: (a) => `${a} 안에서는 구글 로그인이 막혀 있어요`,
-    iaLead: "구글이 보안을 위해 앱 속 브라우저에서의 로그인을 허용하지 않아요.",
+    iaLead: "구글이 보안을 위해 앱 속 브라우저에서의 로그인을 허용하지 않아요. 브라우저로 옮겨서 로그인해 주세요.",
+    iaOpen: "브라우저에서 열기", iaOpenNote: "지금 보던 페이지가 브라우저에서 그대로 열려요. 거기서 ‘구글로 로그인’을 한 번만 더 눌러 주세요.",
+    iaManual: (a) => `${a}에서는 자동으로 옮길 수 없어요. 아래 순서대로 열어 주세요.`,
+    iaStepInsta: "오른쪽 위 ⋯(더보기)를 눌러요.", iaStepMenu: "화면의 ⋯(더보기) 또는 공유 메뉴를 눌러요.",
+    iaStepPick: "‘외부 브라우저에서 열기’ 또는 ‘Safari로 열기’를 골라요.",
+    iaStepLogin: "열린 브라우저에서 ‘구글로 로그인’을 눌러요.",
+    iaAlt: "안 열리면 ⋯(더보기) 메뉴의 ‘다른 브라우저로 열기’를 쓰거나, 링크를 복사해 Safari·Chrome 주소창에 붙여 넣어 주세요.",
+    iaCopy: "링크 복사", iaCopied: "링크를 복사했어요. Safari나 Chrome 주소창에 붙여 넣어 주세요.", iaCopyFail: "복사하지 못했어요. 주소창의 링크를 길게 눌러 복사해 주세요.",
+    arrTitle: "이어서 로그인할까요?", arrLead: "앱에서 브라우저로 옮겨 왔어요. 아래 버튼을 누르면 구글 로그인 창이 열려요.", later: "나중에",
+    views: "조회",
     settings: "설정", setTitle: "설정", setLead: "계정 정보와 사이트 표시 방식을 바꿀 수 있어요.",
     grpProfile: "프로필", grpSite: "사이트",
     fNick: "닉네임", fNickNote: "닉네임은 가입 후 바꿀 수 없어요.",
@@ -110,7 +120,16 @@ saveFail: "Couldn’t save. Please try again.",
     withdrawGo: "Delete", withdrawDone: "Your account was deleted. Thanks for being here.", withdrawFail: "Couldn’t finish deleting. Please try again.",
     popupBlocked: "The login window was blocked. Please allow pop-ups.", loginFail: "Couldn’t log in. Please try again.",
     iaTitle: (a) => `Google login is blocked inside ${a}`,
-    iaLead: "For security, Google doesn’t allow logging in from in-app browsers.",
+    iaLead: "For security, Google doesn’t allow logging in from in-app browsers. Please continue in your browser.",
+    iaOpen: "Open in browser", iaOpenNote: "This page opens in your browser as is. Just tap “Continue with Google” once more there.",
+    iaManual: (a) => `${a} can’t hand you over automatically. Please follow these steps.`,
+    iaStepInsta: "Tap ⋯ (More) at the top right.", iaStepMenu: "Tap the ⋯ (More) or share menu.",
+    iaStepPick: "Choose “Open in external browser” or “Open in Safari”.",
+    iaStepLogin: "In the browser, tap “Continue with Google”.",
+    iaAlt: "If nothing opens, use “Open in another browser” from the ⋯ menu, or copy the link and paste it into Safari or Chrome.",
+    iaCopy: "Copy link", iaCopied: "Link copied. Paste it into Safari or Chrome.", iaCopyFail: "Couldn’t copy. Long-press the link in the address bar to copy it.",
+    arrTitle: "Continue logging in?", arrLead: "You’ve moved from the app to your browser. Tap below to open the Google login window.", later: "Later",
+    views: "Views",
     settings: "Settings", setTitle: "Settings", setLead: "Manage your account and how the site looks.",
     grpProfile: "Profile", grpSite: "Site",
     fNick: "Nickname", fNickNote: "Nicknames can’t be changed after sign-up.",
@@ -138,6 +157,7 @@ const ICON = {
   google: '<svg class="pc-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8Z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1Z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9Z"/></svg>',
   thumb: '<svg class="pc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>',
   gear: '<svg class="pc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
+  eye: '<svg class="pc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>',
   chat: '<svg class="pc-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>',
 };
 
@@ -230,6 +250,16 @@ const CSS = `
 .pc-dlg .pc-note a{color:inherit}
 .pc-ia-ic{width:48px;height:48px;border-radius:14px;background:var(--gold,#F9B365);color:var(--brand-deep,#1B2410);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
 .pc-ia-ic svg{width:24px;height:24px}
+.pc-ia-note{font-size:13.5px;color:var(--ink-soft,var(--ink));background:var(--surface-2,var(--bg));border-radius:12px;padding:10px 12px;margin:-6px 0 14px;line-height:1.55}
+.pc-ia-steps{margin:-4px 0 14px;padding:0;list-style:none;counter-reset:ia;display:grid;gap:8px}
+.pc-ia-steps li{counter-increment:ia;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5}
+.pc-ia-steps li::before{content:counter(ia);flex:none;width:22px;height:22px;border-radius:50%;background:var(--brand);color:var(--on-brand,#fff);font:700 12px/22px Outfit,sans-serif;text-align:center;margin-top:1px}
+.pc-ia-alt{font-size:12.5px;color:var(--muted);line-height:1.55;margin:0}
+.pc-dlg .pc-ia-acts{flex-wrap:wrap}
+.pc-dlg .pc-ia-acts .pc-btn.main{flex:1 1 100%;height:46px;font-size:15px}
+.pc-views{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 4px;font-size:14px;font-weight:600;color:var(--muted)}
+.pc-views .pc-ic{font-size:17px}
+.pc-views .pc-cnt-n{font-family:Outfit,"Noto Sans KR",sans-serif;font-weight:600;color:var(--ink-soft,var(--ink))}
 @media (max-width:640px){
   .pc-dlg.pc-sheet{margin:auto 0 0;width:100%;max-width:100%;border-radius:22px 22px 0 0;max-height:92vh}
   .pc-dlg.pc-sheet form{padding:24px 20px calc(18px + env(safe-area-inset-bottom))}
@@ -280,6 +310,7 @@ let favsReady = false;
 let isAdmin = false;
 const commentCache = new Map(); // slug → 댓글 배열
 const gameLikes = new Map();    // slug → 좋아요 수
+const viewCounts = new Map();   // slug → 조회수(views/{slug}.n)
 let myLikes = { games: [], comments: [] }; // 내가 누른 좋아요(myLikes/{uid}, 본인만 읽음)
 let myLikesReady = false;
 
@@ -374,15 +405,96 @@ function inAppKind(ua = navigator.userAgent) {
   if (/; wv\)/.test(ua)) return "app"; // 그 밖의 안드로이드 웹뷰
   return null;
 }
+/* 바깥 브라우저로 옮기는 주소. 열린 브라우저에서 ?pnp-login=1을 보고 로그인 창을 이어서 띄웁니다.
+   · 카카오톡: kakaotalk://web/openExternal (iOS·안드로이드 모두)
+   · 라인: ?openExternalBrowser=1
+   · 그 밖의 안드로이드 앱(인스타그램·페이스북·네이버 등): intent:// 로 Chrome 열기
+   · iOS 인스타그램·페이스북 등: 앱이 자동 전환을 막아서 수동 안내만 가능 → null */
+const UA = navigator.userAgent;
+const IS_ANDROID = /Android/i.test(UA);
+const LOGIN_PARAM = "pnp-login";
+function loginReturnUrl() {
+  const u = new URL(location.href);
+  u.searchParams.delete("openExternalBrowser");
+  u.searchParams.set(LOGIN_PARAM, "1");
+  return u.href;
+}
+function externalUrl(kind) {
+  const url = loginReturnUrl();
+  if (kind === "kakao") return "kakaotalk://web/openExternal?url=" + encodeURIComponent(url);
+  if (kind === "line") { const u = new URL(url); u.searchParams.set("openExternalBrowser", "1"); return u.href; }
+  if (IS_ANDROID) {
+    const u = new URL(url);
+    return `intent://${u.host}${u.pathname}${u.search}${u.hash}#Intent;scheme=https;package=com.android.chrome;end`;
+  }
+  return null;
+}
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy"); ta.remove(); return ok;
+  } catch (e) { return false; }
+}
 function inAppSheet(kind) {
   const app = t("iaApps")[kind] || t("iaApps").app;
-  gtagEv("login_inapp_blocked", { app: kind });
+  const ext = externalUrl(kind);
+  gtagEv("login_inapp_blocked", { app: kind, can_escape: ext ? "yes" : "no" });
+  const body = ext
+    ? `<p class="pc-ia-note">${esc(t("iaOpenNote"))}</p>`
+    : `<p class="pc-lead" style="margin-top:-8px">${esc(t("iaManual", app))}</p>
+       <ol class="pc-ia-steps"><li>${esc(t(kind === "insta" ? "iaStepInsta" : "iaStepMenu"))}</li><li>${esc(t("iaStepPick"))}</li><li>${esc(t("iaStepLogin"))}</li></ol>`;
   return dialog(`
     <div class="pc-ia-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
     <h3>${esc(t("iaTitle", app))}</h3>
     <p class="pc-lead">${esc(t("iaLead"))}</p>
-    <div class="pc-acts"><button class="pc-btn ghost" type="submit" autofocus>${esc(t("close"))}</button></div>`,
-  async () => true, (d) => d.classList.add("pc-sheet"));
+    ${body}
+    ${ext ? `<p class="pc-ia-alt">${esc(t("iaAlt"))}</p>` : ""}
+    <div class="pc-acts pc-ia-acts">
+      ${ext ? `<button class="pc-btn main" type="submit" autofocus>${esc(t("iaOpen"))}</button>` : ""}
+      <button class="pc-btn ghost" type="button" data-copy>${esc(t("iaCopy"))}</button>
+      <button class="pc-btn ghost" type="${ext ? "button" : "submit"}" ${ext ? "data-cancel" : "autofocus"}>${esc(t("close"))}</button>
+    </div>`,
+  async () => {
+    if (ext) { gtagEv("login_inapp_escape", { app: kind }); location.href = ext; }
+    return true;
+  },
+  (d) => {
+    d.classList.add("pc-sheet");
+    d.querySelector("[data-copy]").addEventListener("click", async (e) => {
+      e.preventDefault();
+      const ok = await copyText(loginReturnUrl());
+      gtagEv("login_inapp_copy", { app: kind, ok: ok ? "yes" : "no" });
+      toast(t(ok ? "iaCopied" : "iaCopyFail"));
+    });
+  });
+}
+
+/* 앱에서 바깥 브라우저로 옮겨 온 경우(?pnp-login=1): 주소에서 표시를 지우고, 로그인 전이면 이어서 로그인할지 묻습니다.
+   팝업은 사용자가 누른 직후에만 열 수 있어서 버튼을 한 번 더 누르게 합니다. */
+const ARRIVED_FOR_LOGIN = (() => {
+  try {
+    const u = new URL(location.href);
+    const has = u.searchParams.has(LOGIN_PARAM);
+    if (has || u.searchParams.has("openExternalBrowser")) {
+      u.searchParams.delete(LOGIN_PARAM); u.searchParams.delete("openExternalBrowser");
+      history.replaceState(history.state, "", u.pathname + u.search + u.hash);
+    }
+    return has;
+  } catch (e) { return false; }
+})();
+let arrivalAsked = false;
+function maybeContinueLogin() {
+  if (!ARRIVED_FOR_LOGIN || arrivalAsked || inAppKind() || user) return;
+  arrivalAsked = true;
+  gtagEv("login_inapp_arrived", {});
+  dialog(`
+    <h3>${esc(t("arrTitle"))}</h3>
+    <p class="pc-lead">${esc(t("arrLead"))}</p>
+    <div class="pc-acts"><button class="pc-btn ghost" type="button" data-cancel>${esc(t("later"))}</button><button class="pc-btn" type="submit" autofocus>${ICON.google}${esc(t("loginGoogle"))}</button></div>`,
+  async () => { signIn(); return true; });
 }
 
 async function signIn() {
@@ -884,11 +996,55 @@ document.addEventListener("click", (e) => {
   if (del) { const root = del.closest("[data-comments]"); if (root) deleteComment(del.dataset.del, root); }
 });
 
+/* ---------------- 조회수 (views/{slug}.n — 로그인 없이 누구나 +1, 수는 공개) ----------------
+   게임 상세 페이지에 들어오면 이 브라우저에서 그 게임을 하루(한국 시간)에 한 번만 셉니다.
+   새로고침·뒤로 가기로 부풀지 않게 하고, 무료 쓰기 한도도 아끼기 위해서입니다.
+   검색엔진 로봇·자동화 브라우저와 로컬 테스트(에뮬레이터 제외)는 세지 않습니다. */
+const VIEW_KEY = "pnp-viewed";
+const BOT_RE = /bot|crawl|spider|slurp|facebookexternalhit|kakaotalk-scrap|headless|lighthouse|preview/i;
+const kstDay = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+function claimView(slug) {
+  if (navigator.webdriver || BOT_RE.test(UA)) return false;
+  if (IS_LOCAL && !USE_EMU) return false;
+  try {
+    const day = kstDay();
+    const m = JSON.parse(localStorage.getItem(VIEW_KEY) || "{}") || {};
+    if (m[slug] === day) return false;
+    for (const k of Object.keys(m)) if (m[k] !== day) delete m[k];
+    m[slug] = day;
+    localStorage.setItem(VIEW_KEY, JSON.stringify(m));
+    return true;
+  } catch (e) { return true; }
+}
+async function countAndFetchViews(slug) {
+  await loadFirebase();
+  const { db, F } = fb;
+  if (claimView(slug)) {
+    try { await F.setDoc(F.doc(db, "views", slug), { n: F.increment(1) }, { merge: true }); }
+    catch (e) { console.warn("조회수 기록 실패", e); }
+  }
+  try { const snap = await F.getDoc(F.doc(db, "views", slug)); viewCounts.set(slug, snap.exists() ? toCount(snap.data().n) : 0); }
+  catch (e) { console.warn("조회수 읽기 실패", e); }
+}
+function renderViews() {
+  const nf = new Intl.NumberFormat(lang() === "en" ? "en-US" : "ko-KR");
+  document.querySelectorAll("[data-views]").forEach((el) => {
+    const slug = el.dataset.views;
+    el.classList.add("pc-views");
+    el.hidden = !viewCounts.has(slug);
+    if (el.hidden) return;
+    const n = toCount(viewCounts.get(slug));
+    el.title = `${t("views")} ${nf.format(n)}`;
+    el.innerHTML = `${ICON.eye}<span>${esc(t("views"))}</span><span class="pc-cnt-n">${nf.format(n)}</span>`;
+  });
+}
+
 /* ---------------- 그리기 ---------------- */
 function renderAll() {
   renderAcct();
   renderSettings();
   renderLikes();
+  renderViews();
   renderFavs();
   document.querySelectorAll("[data-comments]").forEach(renderComments);
   document.querySelectorAll("[data-community]").forEach((el) => (el.hidden = false));
@@ -906,6 +1062,7 @@ async function start() {
   const { auth, A } = await loadFirebase();
   // 좋아요 수와 댓글은 로그인과 무관하게 바로 불러옴
   document.querySelectorAll("[data-like]").forEach((el) => fetchGameLikes(el.dataset.like).then(renderLikes));
+  document.querySelectorAll("[data-views]").forEach((el) => countAndFetchViews(el.dataset.views).then(renderViews));
   document.querySelectorAll("[data-comments]").forEach((root) =>
     fetchComments(root.dataset.comments).then(() => renderComments(root)).catch((e) => {
       console.error(e); root.querySelector(".pc-list").innerHTML = `<li class="pc-empty">${esc(t("cmLoadFail"))}</li>`;
@@ -924,6 +1081,7 @@ async function start() {
     setWasIn(!!(user && profile));
     renderAll();
     emit("pnp:auth"); emit("pnp:favs");
+    maybeContinueLogin();
   });
 }
 
