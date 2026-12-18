@@ -10,6 +10,7 @@
  *   assets/thumbs/<slug>-*.webp 게임별 썸네일 (grid 600×450 / detail 1200×900)
  *   review-queue.json           운영자 검토 큐 (PDF 자동 추출 썸네일 목록) — review.html이 읽음
  *   indexnow-state.json         IndexNow 변경 감지용 페이지 해시 (커밋됨)
+ *   clicks.json                 게임 상세 페이지 버튼별 누른 횟수(GA4 download_click 누적, 커밋됨)
  *   .indexnow-urls.json         이번에 바뀐 페이지 주소 (커밋 안 함 — scripts/indexnow.mjs가 전송)
  *
  * 의존성: sharp(이미지 리사이즈), pdf-to-img(PDF 1페이지 렌더링) — package.json 참고.
@@ -19,7 +20,7 @@
  */
 
 import { writeFile, mkdir, rm, readFile, readdir } from "node:fs/promises";
-import { createHash } from "node:crypto";
+import { createHash, createSign } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildThumbnails, isFresh, setReviewFlag } from "./thumbnails.mjs";
@@ -697,6 +698,8 @@ th{width:32%;color:var(--muted);font-weight:500}
 .btn.off{background:var(--surface);color:var(--muted);border:1px solid var(--line);box-shadow:none}
 .btn.sub{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
 .btn.sub:hover{border-color:var(--brand-mid)}
+.btn-n{margin-left:10px;padding-left:10px;border-left:1px solid currentColor;font-family:Outfit,"Noto Sans KR",sans-serif;font-size:13px;font-weight:600;opacity:.72}
+.btn-n[hidden]{display:none}
 .takedown-note{margin:8px 0;font-size:12.5px;color:var(--muted)}
 .back{display:inline-block;margin-top:28px;color:var(--gold-deep);text-decoration:none;font-weight:700}
 .fav-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
@@ -748,7 +751,7 @@ ${heroHtml(g)}
         ? links
             .map(
               (l, i) =>
-                `<a class="btn${i ? " sub" : ""}" href="${escHtml(l.url)}" rel="noopener noreferrer" data-link-type="${escHtml(l.kind)}" data-game-slug="${escHtml(g.slug)}" data-game-title="${escHtml(g.ko)}"${enAttr(l.en)}>${escHtml(l.label)}</a>`
+                `<a class="btn${i ? " sub" : ""}" href="${escHtml(l.url)}" rel="noopener noreferrer" data-link-type="${escHtml(l.kind)}" data-game-slug="${escHtml(g.slug)}" data-game-title="${escHtml(g.ko)}"><span${enAttr(l.en)}>${escHtml(l.label)}</span><span class="btn-n" data-click-n="${escHtml(l.kind)}" hidden></span></a>`
             )
             .join("\n    ")
         : `<span class="btn off"${enAttr("Download link coming soon")}>다운로드 링크 준비 중</span>`
@@ -787,6 +790,37 @@ ${heroHtml(g)}
 ${NAV_JS}
 </script>
 <script type="module" src="/assets/community.js"></script>
+<script>
+/* 버튼별 누른 횟수 — GA4 download_click 집계를 빌드가 clicks.json에 적어 둔 값(최대 1시간 늦음).
+   숫자를 HTML에 직접 넣지 않는 이유: 매시간 수백 개 게임 페이지가 바뀌어 IndexNow에
+   불필요하게 다시 알리게 되기 때문입니다. 0이거나 불러오지 못하면 아무것도 표시하지 않습니다. */
+(function(){
+  var els = document.querySelectorAll("[data-click-n]");
+  if (!els.length || !window.fetch) return;
+  var a0 = els[0].closest("a");
+  var slug = a0 ? a0.getAttribute("data-game-slug") : "";
+  var counts = null;
+  function draw(){
+    if (!counts) return;
+    var en = document.documentElement.lang === "en";
+    var nf = new Intl.NumberFormat(en ? "en-US" : "ko-KR");
+    els.forEach(function(el){
+      var n = Number(counts[el.getAttribute("data-click-n")] || 0);
+      el.hidden = !(n > 0);
+      if (!(n > 0)) return;
+      el.textContent = nf.format(n);
+      var tip = en ? "Clicked " + nf.format(n) + " times" : "지금까지 " + nf.format(n) + "번 눌렸어요";
+      el.title = tip;
+      el.setAttribute("aria-label", tip);
+    });
+  }
+  fetch("/clicks.json", { cache: "no-cache" })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(j){ counts = (j && j.games && j.games[slug]) || null; draw(); })
+    .catch(function(){});
+  new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
+</script>
 <script>
 /* GA4 — 링크 버튼 클릭 집계. 화면에는 아무 변화도 없습니다.
    같은 탭에서 이동해도 유실되지 않도록 beacon 전송을 사용합니다. */
@@ -1273,6 +1307,117 @@ async function attachFsCounts(games, { collection, field, key, label }) {
 const attachLikeCounts = (games) => attachFsCounts(games, { collection: "games", field: "likes", key: "likes", label: "좋아요 수" });
 const attachViewCounts = (games) => attachFsCounts(games, { collection: "views", field: "n", key: "views", label: "조회수" });
 
+// ─────────────────────────────────────────────
+// 버튼별 누른 횟수 (GA4 download_click → games.json clicks + clicks.json)
+// ─────────────────────────────────────────────
+// 게임 상세 페이지의 세 버튼(다운로드·온라인 플레이·원문 정보)을 누르면 GA4에
+// download_click 이벤트가 game_slug·link_type 매개변수와 함께 기록됩니다(2026-09-10~,
+// 두 매개변수는 같은 날 맞춤 측정기준으로 등록됨). 여기서는 GA4 Data API로 그 누적
+// 횟수를 읽어 옵니다.
+//   GA4_SA_KEY       서비스 계정 JSON 키 전체(GitHub Secret). 없으면 직전 값 유지.
+//   GA4_PROPERTY_ID  GA4 속성 ID(기본 549570725).
+// 실제 파일을 받았는지는 셀 수 없고(대부분 외부 사이트) '버튼을 누른 횟수'입니다.
+// 광고 차단기를 쓰는 방문자는 GA에 잡히지 않아 실제보다 조금 적게 나옵니다.
+const CLICKS_PATH = join(ROOT, "clicks.json");
+const CLICK_KINDS = ["download", "play", "info"];
+const GA4_SINCE = "2026-09-01";
+
+async function gaAccessToken(sa) {
+  const now = Math.floor(Date.now() / 1000);
+  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const aud = sa.token_uri || "https://oauth2.googleapis.com/token";
+  const body = `${b64({ alg: "RS256", typ: "JWT" })}.${b64({
+    iss: sa.client_email,
+    scope: "https://www.googleapis.com/auth/analytics.readonly",
+    aud,
+    iat: now,
+    exp: now + 3600,
+  })}`;
+  const sig = createSign("RSA-SHA256").update(body).sign(sa.private_key).toString("base64url");
+  const res = await fetch(aud, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: `${body}.${sig}` }),
+  });
+  if (!res.ok) throw new Error(`토큰 발급 실패 HTTP ${res.status} ${(await res.text()).slice(0, 200)}`);
+  return (await res.json()).access_token;
+}
+
+async function fetchGaClickCounts() {
+  const raw = process.env.GA4_SA_KEY || "";
+  if (!raw.trim()) return null; // 비밀값 미등록 — 호출하지 않음
+  const sa = JSON.parse(raw);
+  const property = (process.env.GA4_PROPERTY_ID || "549570725").replace(/^properties\//, "");
+  const token = await gaAccessToken(sa);
+  const counts = new Map(); // slug → { download, play, info }
+  const limit = 10000;
+  for (let offset = 0; offset < 200000; offset += limit) {
+    const res = await fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${property}:runReport`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        dateRanges: [{ startDate: GA4_SINCE, endDate: "today" }],
+        dimensions: [{ name: "customEvent:game_slug" }, { name: "customEvent:link_type" }],
+        metrics: [{ name: "eventCount" }],
+        dimensionFilter: { filter: { fieldName: "eventName", stringFilter: { matchType: "EXACT", value: "download_click" } } },
+        limit,
+        offset,
+      }),
+    });
+    if (!res.ok) throw new Error(`runReport HTTP ${res.status} ${(await res.text()).slice(0, 300)}`);
+    const j = await res.json();
+    for (const r of j.rows || []) {
+      const slug = (r.dimensionValues?.[0]?.value || "").trim();
+      const kind = r.dimensionValues?.[1]?.value || "";
+      const n = Number(r.metricValues?.[0]?.value || 0);
+      if (!slug || slug === "(not set)" || !CLICK_KINDS.includes(kind) || !(n > 0)) continue;
+      const c = counts.get(slug) || {};
+      c[kind] = (c[kind] || 0) + n;
+      counts.set(slug, c);
+    }
+    if (offset + limit >= (j.rowCount || 0)) break;
+  }
+  return counts;
+}
+
+async function attachClickCounts(games) {
+  let prev = new Map();
+  try {
+    const old = JSON.parse(await readFile(join(ROOT, "games.json"), "utf8"));
+    prev = new Map((old.games || []).filter((g) => g.clicks).map((g) => [g.slug, g.clicks]));
+  } catch {}
+  let counts = null;
+  try {
+    counts = await fetchGaClickCounts();
+    if (!counts) console.log("  버튼 누른 횟수: GA4_SA_KEY가 없어 건너뜀(직전 값 유지)");
+  } catch (e) {
+    console.warn(`⚠ 버튼 누른 횟수를 GA4에서 가져오지 못해 직전 값을 유지합니다: ${e.message}`);
+  }
+  const src = counts || prev;
+  const clean = (c) => {
+    const o = {};
+    for (const k of CLICK_KINDS) if (c && Number(c[k]) > 0) o[k] = Math.floor(Number(c[k]));
+    return Object.keys(o).length ? o : null;
+  };
+  const map = {};
+  for (const g of games) {
+    const c = clean(src.get(g.slug));
+    if (c) { g.clicks = c; map[g.slug] = c; } else delete g.clicks;
+  }
+  // 게임 페이지가 읽는 작은 파일. 바뀐 게 없으면 내용도 같도록(커밋이 생기지 않게) 시각은 넣지 않습니다.
+  const sorted = Object.fromEntries(Object.keys(map).sort().map((k) => [k, map[k]]));
+  await writeFile(
+    CLICKS_PATH,
+    JSON.stringify({ note: "게임 상세 페이지 버튼별 누른 횟수(GA4 download_click 누적) — 빌드가 자동 생성합니다. 직접 수정하지 마세요.", since: GA4_SINCE, games: sorted }) + "\n",
+    "utf8"
+  );
+  if (counts) {
+    const tot = { download: 0, play: 0, info: 0 };
+    Object.values(map).forEach((c) => CLICK_KINDS.forEach((k) => (tot[k] += c[k] || 0)));
+    console.log(`✓ 버튼 누른 횟수 반영(GA4) — 게임 ${Object.keys(map).length}개, 다운로드 ${tot.download} · 플레이 ${tot.play} · 정보 ${tot.info}`);
+  }
+}
+
 async function main() {
   console.log("→ Notion에서 데이터를 가져오는 중…");
   const pages = await fetchAllPages();
@@ -1334,6 +1479,8 @@ async function main() {
   // 게임 좋아요 수(Firestore) — 카드 표시·'좋아요 많은 순' 정렬용
   await attachLikeCounts(games);
   await attachViewCounts(games);
+  // 상세 페이지 버튼별 누른 횟수(GA4) — clicks.json도 함께 씀
+  await attachClickCounts(games);
 
   const out = {
     generatedAt: new Date().toISOString(),
