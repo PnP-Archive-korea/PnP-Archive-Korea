@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T01:00:18.803Z",
+  "generatedAt": "2026-12-18T04:24:31.372Z",
   "count": 274,
   "facets": {
     "playtime": [
@@ -156,7 +156,7 @@
       "updatedAt": "2026-12-17T11:35:00.000Z",
       "publishedAt": "2026-12-17T11:36:27.684Z",
       "likes": 0,
-      "views": 0
+      "views": 4
     },
     {
       "id": "438aa7a15911807d9430e4d3493effb2",
@@ -203,7 +203,7 @@
       "updatedAt": "2026-12-16T04:18:00.000Z",
       "publishedAt": "2026-12-16T04:21:37.938Z",
       "likes": 0,
-      "views": 0
+      "views": 1
     },
     {
       "id": "436aa7a159118143bdaddf6cc9326cb8",
@@ -375,7 +375,7 @@
       "updatedAt": "2026-12-11T04:11:00.000Z",
       "publishedAt": "2026-12-11T04:11:40.538Z",
       "likes": 0,
-      "views": 0
+      "views": 1
     },
     {
       "id": "432aa7a159118103a7bff422c46ed055",
@@ -512,7 +512,7 @@
       "updatedAt": "2026-12-02T04:53:00.000Z",
       "publishedAt": "2026-12-02T04:54:10.129Z",
       "likes": 0,
-      "views": 0
+      "views": 1
     },
     {
       "id": "429aa7a1591180428704c3d42f7d7445",
@@ -648,7 +648,7 @@
       "updatedAt": "2026-11-27T01:07:00.000Z",
       "publishedAt": "2026-11-27T00:43:48.277Z",
       "likes": 1,
-      "views": 0
+      "views": 1
     },
     {
       "id": "421aa7a15911813d93a1d6de4b40fac9",
@@ -1417,7 +1417,7 @@
       "updatedAt": "2026-10-31T00:36:00.000Z",
       "publishedAt": "2026-10-31T00:38:05.861Z",
       "likes": 0,
-      "views": 0
+      "views": 1
     },
     {
       "id": "407aa7a159118107a4bcece4504ec528",
@@ -3666,7 +3666,7 @@
       "updatedAt": "2026-10-23T01:38:00.000Z",
       "publishedAt": "2026-09-02T01:15:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 1
     },
     {
       "id": "3cdaa7a1591180cd9bb9d1c7d79e2837",
@@ -8764,7 +8764,7 @@
       "updatedAt": "2026-10-17T23:54:00.000Z",
       "publishedAt": "2026-08-12T01:53:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 1
     },
     {
       "id": "3baaa7a15911816aa345dccf57e92b94",
