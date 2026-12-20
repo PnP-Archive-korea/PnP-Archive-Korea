@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T23:45:05.014Z",
+  "generatedAt": "2026-12-20T03:59:59.401Z",
   "count": 274,
   "facets": {
     "playtime": [
@@ -2334,7 +2334,7 @@
       "likes": 1,
       "views": 1,
       "clicks": {
-        "download": 18,
+        "download": 19,
         "info": 4
       }
     },
@@ -3553,7 +3553,7 @@
       "likes": 0,
       "views": 2,
       "clicks": {
-        "download": 13,
+        "download": 14,
         "info": 3
       }
     },
@@ -7112,7 +7112,7 @@
       "updatedAt": "2026-11-27T00:15:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "clicks": {
         "download": 7
       }
