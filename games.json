@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T01:03:06.800Z",
+  "generatedAt": "2026-12-22T01:09:32.528Z",
   "count": 277,
   "facets": {
     "playtime": [
@@ -117,15 +117,15 @@
   "games": [
     {
       "id": "43eaa7a1591181afbf0cc5c992e4d9b5",
-      "slug": "lnbw-43eaa7",
+      "slug": "little-note-big-world-43eaa7",
       "ko": "LNBW",
-      "en": "LNBW",
+      "en": "Little note, big world",
       "author": "네뤼",
       "desc": "천공·화염·청류·수목·강철·대지·태양 일곱 속성의 카드로 40장 덱을 짜서 겨루는 1대1 카드게임입니다. 매 턴 덱에서 마나를, 라이프에서 손패를 한 장씩 얻고, 마나를 써서 영웅을 소환하고 마법을 사용합니다. 라이프가 0장이 된 상대를 직접 공격하면 이기며, 뽑을 덱이 떨어지면 집니다.",
       "players": "2명",
       "playersMin": 2,
       "playersMax": 2,
-      "playtime": "",
+      "playtime": "30분 이하",
       "age": "",
       "mech": [
         "카드 사용",
@@ -147,13 +147,13 @@
       "origin": "국내 창작",
       "translator": "",
       "components": [],
-      "thumb": null,
-      "thumbLarge": null,
-      "thumbRaw": null,
+      "thumb": "/assets/thumbs/little-note-big-world-43eaa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/little-note-big-world-43eaa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/little-note-big-world-43eaa7-raw.webp",
       "grad": "linear-gradient(135deg,#E0A83C,#F3D08A)",
       "icon": "🧩",
       "createdAt": "2026-12-22T00:39:00.000Z",
-      "updatedAt": "2026-12-22T00:39:00.000Z",
+      "updatedAt": "2026-12-22T01:07:00.000Z",
       "publishedAt": "2026-12-22T01:03:00.535Z",
       "likes": 0,
       "views": 0
