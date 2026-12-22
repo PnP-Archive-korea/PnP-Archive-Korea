@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22T01:09:32.528Z",
-  "count": 277,
+  "generatedAt": "2026-12-22T01:41:34.854Z",
+  "count": 278,
   "facets": {
     "playtime": [
       "120분 이상",
@@ -116,6 +116,47 @@
   },
   "games": [
     {
+      "id": "43eaa7a15911804d8d9fc9e1f75b76d9",
+      "slug": "don-t-get-snaked-43eaa7",
+      "ko": "뒤통수 맞지 마",
+      "en": "Don’t Get Snaked",
+      "author": "Leo Cidner",
+      "desc": "친애하는 시민 여러분, 무한한 지혜를 지닌 세계 정부 HYDRA(Humanity's Youthful Democratic Republic Administration, 인류 청년 민주 공화국 행정부)가 즐거움이나 재미를 주는 모든 활동과 오락을 금지했음을 알려 드리게 되어 더없이 기쁩니다! “게임”이라는 단어를 쓰기만 해도 체포될 수 있습니다. 이 규칙이 지켜지도록, 매일 하루가 끝날 때마다 우리의 고결한 요원들이 여러분 가운데 가장 말 안 듣는 자들을 우리가 사랑하는 재교육 센터로 데려갑니다. 히드라 만세! \n\n<뒤통수 맞지 마>는 다른 활동을 하는 동안 그 뒤에서 진행되는 파티 게임입니다. 이 게임의 목표는 게임이 끝날 때 뒤통수 카드를 갖고 있지 않은 것입니다. 게임이 끝날 때 카드를 갖고 있는 플레이어가 패배하고, 나머지 플레이어는 모두 승리합니다.",
+      "players": "2명 이상",
+      "playersMin": 2,
+      "playersMax": 2,
+      "playtime": "120분 이상",
+      "age": "8세 이상",
+      "mech": [
+        "기타",
+        "블러핑"
+      ],
+      "theme": [
+        "유머/파티"
+      ],
+      "price": "무료",
+      "year": 2025,
+      "lang": [
+        "한국어"
+      ],
+      "url": "https://www.dropbox.com/scl/fo/0soyixv00a2cv8jzpez4q/AJBQ05ta77Y3nZLIx5crSLQ?rlkey=s8moze4qdm9x8w6u7axhiss87&st=gnaukdcd&dl=0",
+      "infoUrl": "https://boardgamegeek.com/thread/3487751",
+      "playUrl": "",
+      "origin": "해외 번역",
+      "translator": "정성훈",
+      "components": [],
+      "thumb": "/assets/thumbs/don-t-get-snaked-43eaa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/don-t-get-snaked-43eaa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/don-t-get-snaked-43eaa7-raw.webp",
+      "grad": "linear-gradient(135deg,#E0A83C,#F3D08A)",
+      "icon": "🧩",
+      "createdAt": "2026-12-22T01:29:00.000Z",
+      "updatedAt": "2026-12-22T01:40:00.000Z",
+      "publishedAt": "2026-12-22T01:41:29.873Z",
+      "likes": 0,
+      "views": 0
+    },
+    {
       "id": "43eaa7a1591181afbf0cc5c992e4d9b5",
       "slug": "little-note-big-world-43eaa7",
       "ko": "LNBW",
@@ -155,8 +196,8 @@
       "createdAt": "2026-12-22T00:39:00.000Z",
       "updatedAt": "2026-12-22T01:07:00.000Z",
       "publishedAt": "2026-12-22T01:03:00.535Z",
-      "likes": 0,
-      "views": 0
+      "likes": 1,
+      "views": 1
     },
     {
       "id": "43eaa7a15911811ea8ccf82c0a0fe2d3",
