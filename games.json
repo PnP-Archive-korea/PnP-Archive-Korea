@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T11:05:47.691Z",
+  "generatedAt": "2026-12-22T18:53:21.157Z",
   "count": 278,
   "facets": {
     "playtime": [
@@ -156,7 +156,8 @@
       "likes": 1,
       "views": 4,
       "clicks": {
-        "download": 1
+        "download": 1,
+        "info": 1
       }
     },
     {
@@ -243,7 +244,8 @@
       "likes": 1,
       "views": 2,
       "clicks": {
-        "play": 1
+        "play": 1,
+        "info": 2
       }
     },
     {
@@ -383,7 +385,7 @@
       "views": 5,
       "clicks": {
         "download": 3,
-        "info": 1
+        "info": 2
       }
     },
     {
@@ -565,7 +567,10 @@
       "updatedAt": "2026-12-11T04:11:00.000Z",
       "publishedAt": "2026-12-11T04:11:40.538Z",
       "likes": 1,
-      "views": 3
+      "views": 3,
+      "clicks": {
+        "info": 1
+      }
     },
     {
       "id": "432aa7a159118103a7bff422c46ed055",
@@ -662,7 +667,7 @@
       "views": 3,
       "clicks": {
         "download": 2,
-        "info": 1
+        "info": 2
       }
     },
     {
@@ -712,7 +717,7 @@
       "likes": 1,
       "views": 6,
       "clicks": {
-        "info": 1
+        "info": 2
       }
     },
     {
@@ -951,7 +956,7 @@
       "updatedAt": "2026-11-23T02:11:00.000Z",
       "publishedAt": "2026-11-23T02:11:52.565Z",
       "likes": 0,
-      "views": 1,
+      "views": 2,
       "clicks": {
         "play": 1
       }
@@ -1003,7 +1008,8 @@
       "likes": 2,
       "views": 1,
       "clicks": {
-        "download": 2
+        "download": 2,
+        "info": 1
       }
     },
     {
@@ -1289,7 +1295,7 @@
       "clicks": {
         "download": 6,
         "play": 7,
-        "info": 2
+        "info": 3
       }
     },
     {
@@ -1685,7 +1691,7 @@
       "likes": 0,
       "views": 3,
       "clicks": {
-        "info": 11
+        "info": 12
       }
     },
     {
@@ -2051,7 +2057,7 @@
       "views": 3,
       "clicks": {
         "download": 42,
-        "info": 2
+        "info": 3
       }
     },
     {
@@ -2407,7 +2413,7 @@
       "likes": 0,
       "views": 3,
       "clicks": {
-        "download": 17,
+        "download": 18,
         "info": 3
       }
     },
