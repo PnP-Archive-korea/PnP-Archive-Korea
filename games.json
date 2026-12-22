@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-21T21:30:04.225Z",
-  "count": 274,
+  "generatedAt": "2026-12-22T01:03:06.800Z",
+  "count": 277,
   "facets": {
     "playtime": [
       "120분 이상",
@@ -115,6 +115,133 @@
     ]
   },
   "games": [
+    {
+      "id": "43eaa7a1591181afbf0cc5c992e4d9b5",
+      "slug": "lnbw-43eaa7",
+      "ko": "LNBW",
+      "en": "LNBW",
+      "author": "네뤼",
+      "desc": "천공·화염·청류·수목·강철·대지·태양 일곱 속성의 카드로 40장 덱을 짜서 겨루는 1대1 카드게임입니다. 매 턴 덱에서 마나를, 라이프에서 손패를 한 장씩 얻고, 마나를 써서 영웅을 소환하고 마법을 사용합니다. 라이프가 0장이 된 상대를 직접 공격하면 이기며, 뽑을 덱이 떨어지면 집니다.",
+      "players": "2명",
+      "playersMin": 2,
+      "playersMax": 2,
+      "playtime": "",
+      "age": "",
+      "mech": [
+        "카드 사용",
+        "핸드 관리",
+        "자원 관리"
+      ],
+      "theme": [
+        "카드게임",
+        "판타지"
+      ],
+      "price": "무료",
+      "year": 2026,
+      "lang": [
+        "한국어"
+      ],
+      "url": "",
+      "infoUrl": "https://arca.live/b/boardgame/192899801",
+      "playUrl": "https://claude.ai/artifact/63QDrbK1tCoJWbXTrSoczw",
+      "origin": "국내 창작",
+      "translator": "",
+      "components": [],
+      "thumb": null,
+      "thumbLarge": null,
+      "thumbRaw": null,
+      "grad": "linear-gradient(135deg,#E0A83C,#F3D08A)",
+      "icon": "🧩",
+      "createdAt": "2026-12-22T00:39:00.000Z",
+      "updatedAt": "2026-12-22T00:39:00.000Z",
+      "publishedAt": "2026-12-22T01:03:00.535Z",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "43eaa7a15911811ea8ccf82c0a0fe2d3",
+      "slug": "age-of-technology-from-steam-to-space-43eaa7",
+      "ko": "기술의 시대: 증기에서 우주까지",
+      "en": "Age of Technology: From Steam to Space",
+      "author": "쥬",
+      "desc": "증기기관부터 우주 개척까지 이어지는 기술 발전을 다루는 엔진 빌딩 게임. 르아브르에서 영감을 받았습니다.",
+      "players": "2-4명",
+      "playersMin": 2,
+      "playersMax": 4,
+      "playtime": "60분~120분",
+      "age": "",
+      "mech": [
+        "자원 관리"
+      ],
+      "theme": [
+        "건설",
+        "SF"
+      ],
+      "price": "무료",
+      "year": 2026,
+      "lang": [
+        "한국어"
+      ],
+      "url": "",
+      "infoUrl": "https://boardlife.co.kr/bbs_detail.php?tb=board_design&bbs_num=2080",
+      "playUrl": "https://jw-board-games.netlify.app/",
+      "origin": "국내 창작",
+      "translator": "",
+      "components": [],
+      "thumb": null,
+      "thumbLarge": null,
+      "thumbRaw": null,
+      "grad": "linear-gradient(135deg,#8C4A5B,#C4818F)",
+      "icon": "🔖",
+      "createdAt": "2026-12-22T00:35:00.000Z",
+      "updatedAt": "2026-12-22T00:57:00.000Z",
+      "publishedAt": "2026-12-22T01:03:00.535Z",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "43caa7a159118170a49bd4ae07b67156",
+      "slug": "subvert-the-system-from-street-to-parliament-43caa7",
+      "ko": "세상을 바꾸다: 광장에서 국회까지",
+      "en": "Subvert The System: From Street To Parliament",
+      "author": "쥬",
+      "desc": "사회운동 테마 협력 게임입니다. 각자 역할을 맡은 활동가·단체가 되어 교육·연대·모금·행동·조직 거점을 돌며 인력을 조직하고 자원을 모으고, 카드 시너지와 주사위 판정으로 비폭력 행동을 펼쳐 운동을 1단계에서 8단계까지 이끕니다. 정해진 라운드가 끝날 때 운동이 7~8단계에 도달해 있으면 모두 함께 승리합니다.",
+      "players": "3-5명",
+      "playersMin": 3,
+      "playersMax": 5,
+      "playtime": "30~60분",
+      "age": "",
+      "mech": [
+        "협력",
+        "카드 사용",
+        "주사위 굴림",
+        "자원 관리"
+      ],
+      "theme": [
+        "현대"
+      ],
+      "price": "무료",
+      "year": 2019,
+      "lang": [
+        "한국어"
+      ],
+      "url": "",
+      "infoUrl": "https://boardlife.co.kr/bbs_detail.php?tb=info_files&bbs_num=10222",
+      "playUrl": "https://jw-board-games.netlify.app/",
+      "origin": "국내 창작",
+      "translator": "",
+      "components": [],
+      "thumb": "/assets/thumbs/subvert-the-system-from-street-to-parliament-43caa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/subvert-the-system-from-street-to-parliament-43caa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/subvert-the-system-from-street-to-parliament-43caa7-raw.webp",
+      "grad": "linear-gradient(135deg,#8C4A5B,#C4818F)",
+      "icon": "🏙️",
+      "createdAt": "2026-12-20T23:54:00.000Z",
+      "updatedAt": "2026-12-22T00:57:00.000Z",
+      "publishedAt": "2026-12-22T01:03:00.535Z",
+      "likes": 0,
+      "views": 0
+    },
     {
       "id": "439aa7a159118161a333c1455fd3d096",
       "slug": "rebellion-439aa7",
@@ -8859,16 +8986,16 @@
         "주사위",
         "필기구"
       ],
-      "thumb": null,
-      "thumbLarge": null,
-      "thumbRaw": null,
+      "thumb": "/assets/thumbs/the-earth-is-ours-3baaa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/the-earth-is-ours-3baaa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/the-earth-is-ours-3baaa7-raw.webp",
       "grad": "linear-gradient(135deg,#2E3A4E,#5B6E8C)",
       "icon": "🔷",
       "createdAt": "2026-08-12T01:58:00.000Z",
-      "updatedAt": "2026-10-18T00:37:00.000Z",
+      "updatedAt": "2026-12-22T00:37:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 1
     },
     {
       "id": "3baaa7a1591181caa8d3f8460e6e00ef",
