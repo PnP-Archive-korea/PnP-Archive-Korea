@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T05:10:18.440Z",
+  "generatedAt": "2026-12-23T13:16:32.527Z",
   "count": 279,
   "facets": {
     "playtime": [
@@ -155,7 +155,10 @@
       "updatedAt": "2026-12-23T02:48:00.000Z",
       "publishedAt": "2026-12-23T02:32:18.444Z",
       "likes": 1,
-      "views": 1
+      "views": 2,
+      "clicks": {
+        "info": 1
+      }
     },
     {
       "id": "43eaa7a15911804d8d9fc9e1f75b76d9",
@@ -197,7 +200,7 @@
       "updatedAt": "2026-12-23T02:31:00.000Z",
       "publishedAt": "2026-12-22T01:41:29.873Z",
       "likes": 2,
-      "views": 5,
+      "views": 6,
       "clicks": {
         "download": 1,
         "info": 1
@@ -375,7 +378,7 @@
       "updatedAt": "2026-12-17T11:35:00.000Z",
       "publishedAt": "2026-12-17T11:36:27.684Z",
       "likes": 0,
-      "views": 10,
+      "views": 11,
       "clicks": {
         "play": 4
       }
@@ -562,7 +565,7 @@
       "updatedAt": "2026-12-14T01:47:00.000Z",
       "publishedAt": "2026-12-14T01:48:57.078Z",
       "likes": 0,
-      "views": 1,
+      "views": 2,
       "clicks": {
         "play": 1
       }
@@ -708,7 +711,7 @@
       "updatedAt": "2026-12-11T04:11:00.000Z",
       "publishedAt": "2026-12-08T02:23:51.935Z",
       "likes": 1,
-      "views": 3,
+      "views": 4,
       "clicks": {
         "download": 2,
         "info": 2
@@ -2150,7 +2153,7 @@
       "likes": 1,
       "views": 1,
       "clicks": {
-        "download": 29,
+        "download": 30,
         "info": 6
       }
     },
@@ -5121,7 +5124,7 @@
       "likes": 0,
       "views": 2,
       "clicks": {
-        "download": 14
+        "download": 15
       }
     },
     {
@@ -8903,9 +8906,9 @@
       "updatedAt": "2026-10-12T04:19:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 1,
+      "views": 2,
       "clicks": {
-        "download": 1
+        "download": 2
       }
     },
     {
@@ -10204,7 +10207,7 @@
       "updatedAt": "2026-10-12T04:15:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 1,
-      "views": 2,
+      "views": 3,
       "clicks": {
         "download": 10
       }
