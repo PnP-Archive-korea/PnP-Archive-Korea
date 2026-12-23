@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-22T23:42:19.908Z",
-  "count": 278,
+  "generatedAt": "2026-12-23T02:32:28.115Z",
+  "count": 279,
   "facets": {
     "playtime": [
       "120분 이상",
@@ -116,6 +116,48 @@
   },
   "games": [
     {
+      "id": "43faa7a15911805aaab3c605eb65cafd",
+      "slug": "flip-fart-43faa7",
+      "ko": "방귀 뒤집기",
+      "en": "Flip Fart",
+      "author": "Felipe Llanos",
+      "desc": "깊은 숲속의 스컹크들은 발톱을 세우거나 으르렁거리며 다툼을 해결하지 않습니다...\n가스로 결판을 냅니다!\n방귀 뒤집기에서는 상대와 겨루며, 단단히 작정한 스컹크의 구린내 공격을 피해야 합니다.\n시간이 다 되기 전에 꼬리를 상대방에게 돌려, 지독한 한 방을 먹일 수 있을까요?",
+      "players": "2명",
+      "playersMin": 2,
+      "playersMax": 2,
+      "playtime": "30분 이하",
+      "age": "8세 이상",
+      "mech": [
+        "기타"
+      ],
+      "theme": [
+        "동물",
+        "유머/파티"
+      ],
+      "price": "무료",
+      "year": 2025,
+      "lang": [
+        "한국어",
+        "영어"
+      ],
+      "url": "https://www.dropbox.com/scl/fo/8yvxpbvxtzgpq4pb9l5tq/ALYI1lpzf57p3RwgQZNbnZ4?rlkey=a4oxxhxb11w9ny9gl0kye0yem&st=9y4x6pzh&dl=0",
+      "infoUrl": "https://boardgamegeek.com/thread/3515359",
+      "playUrl": "",
+      "origin": "해외 번역",
+      "translator": "정성훈",
+      "components": [],
+      "thumb": "/assets/thumbs/flip-fart-43faa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/flip-fart-43faa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/flip-fart-43faa7-raw.webp",
+      "grad": "linear-gradient(135deg,#C4593A,#E0A83C)",
+      "icon": "🦊",
+      "createdAt": "2026-12-23T02:26:00.000Z",
+      "updatedAt": "2026-12-23T02:31:00.000Z",
+      "publishedAt": "2026-12-23T02:32:18.444Z",
+      "likes": 0,
+      "views": 0
+    },
+    {
       "id": "43eaa7a15911804d8d9fc9e1f75b76d9",
       "slug": "don-t-get-snaked-43eaa7",
       "ko": "뒤통수 맞지 마",
@@ -137,7 +179,8 @@
       "price": "무료",
       "year": 2025,
       "lang": [
-        "한국어"
+        "한국어",
+        "영어"
       ],
       "url": "https://www.dropbox.com/scl/fo/0soyixv00a2cv8jzpez4q/AJBQ05ta77Y3nZLIx5crSLQ?rlkey=s8moze4qdm9x8w6u7axhiss87&st=gnaukdcd&dl=0",
       "infoUrl": "https://boardgamegeek.com/thread/3487751",
@@ -151,10 +194,10 @@
       "grad": "linear-gradient(135deg,#E0A83C,#F3D08A)",
       "icon": "🧩",
       "createdAt": "2026-12-22T01:29:00.000Z",
-      "updatedAt": "2026-12-22T01:40:00.000Z",
+      "updatedAt": "2026-12-23T02:31:00.000Z",
       "publishedAt": "2026-12-22T01:41:29.873Z",
       "likes": 1,
-      "views": 4,
+      "views": 5,
       "clicks": {
         "download": 1,
         "info": 1
@@ -362,7 +405,8 @@
       "price": "무료",
       "year": 2025,
       "lang": [
-        "한국어"
+        "한국어",
+        "영어"
       ],
       "url": "https://www.dropbox.com/scl/fo/c9c26mk34n26zkgmu0903/AG0QoqmQilrWcNEh7Y-xHRE?rlkey=9tbk3fvv3xc8sb0fdxflvogz6&st=wlg9tdoe&dl=0",
       "infoUrl": "https://boardgamegeek.com/thread/3505950",
@@ -379,7 +423,7 @@
       "grad": "linear-gradient(135deg,#5B6E8C,#8A9BB8)",
       "icon": "🦊",
       "createdAt": "2026-12-16T03:47:00.000Z",
-      "updatedAt": "2026-12-16T04:18:00.000Z",
+      "updatedAt": "2026-12-23T02:31:00.000Z",
       "publishedAt": "2026-12-16T04:21:37.938Z",
       "likes": 1,
       "views": 5,
@@ -5481,7 +5525,7 @@
       "id": "3c1aa7a1591181d88b16e6760f6e9c0d",
       "slug": "cut-3c1aa7",
       "ko": "CUT!",
-      "en": "",
+      "en": "CUT!",
       "author": "화목",
       "desc": "내가 잘라야 할 전선은 나만 모르니, 말 없이 행동만으로 힌트를 주고받으며 함께 폭탄을 해체하세요!",
       "players": "2-4명",
@@ -5511,16 +5555,16 @@
         "주사위",
         "큐브·토큰·미플"
       ],
-      "thumb": null,
-      "thumbLarge": null,
-      "thumbRaw": null,
+      "thumb": "/assets/thumbs/cut-3c1aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/cut-3c1aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/cut-3c1aa7-raw.webp",
       "grad": "linear-gradient(135deg,#C4593A,#E0A83C)",
       "icon": "🏙️",
       "createdAt": "2026-08-19T02:51:00.000Z",
-      "updatedAt": "2026-10-19T03:24:00.000Z",
+      "updatedAt": "2026-12-23T01:02:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 1
     },
     {
       "id": "3c1aa7a1591181dd9fa1c461b0d7eadb",
@@ -5701,7 +5745,7 @@
       "updatedAt": "2026-10-12T04:20:00.000Z",
       "publishedAt": "2026-08-18T01:42:00.000Z",
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "clicks": {
         "download": 1
       }
@@ -9662,7 +9706,7 @@
       "updatedAt": "2026-10-17T23:54:00.000Z",
       "publishedAt": "2026-08-12T01:53:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 1
     },
     {
       "id": "3baaa7a1591181aeba8fe177a67fdcd6",
