@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T23:59:36.671Z",
+  "generatedAt": "2026-12-24T05:52:42.930Z",
   "count": 279,
   "facets": {
     "playtime": [
@@ -155,7 +155,7 @@
       "updatedAt": "2026-12-23T02:48:00.000Z",
       "publishedAt": "2026-12-23T02:32:18.444Z",
       "likes": 1,
-      "views": 2,
+      "views": 3,
       "clicks": {
         "info": 1
       }
@@ -200,7 +200,7 @@
       "updatedAt": "2026-12-23T02:31:00.000Z",
       "publishedAt": "2026-12-22T01:41:29.873Z",
       "likes": 2,
-      "views": 7,
+      "views": 8,
       "clicks": {
         "download": 1,
         "info": 1
@@ -378,7 +378,7 @@
       "updatedAt": "2026-12-17T11:35:00.000Z",
       "publishedAt": "2026-12-17T11:36:27.684Z",
       "likes": 0,
-      "views": 11,
+      "views": 12,
       "clicks": {
         "play": 4
       }
@@ -565,7 +565,7 @@
       "updatedAt": "2026-12-14T01:47:00.000Z",
       "publishedAt": "2026-12-14T01:48:57.078Z",
       "likes": 0,
-      "views": 2,
+      "views": 3,
       "clicks": {
         "play": 1
       }
@@ -614,7 +614,7 @@
       "updatedAt": "2026-12-11T04:11:00.000Z",
       "publishedAt": "2026-12-11T04:11:40.538Z",
       "likes": 1,
-      "views": 3,
+      "views": 4,
       "clicks": {
         "info": 1
       }
@@ -1389,7 +1389,7 @@
       "updatedAt": "2026-11-02T00:55:00.000Z",
       "publishedAt": "2026-11-02T00:56:24.593Z",
       "likes": 1,
-      "views": 1,
+      "views": 3,
       "clicks": {
         "download": 5,
         "play": 4,
@@ -2151,7 +2151,7 @@
       "updatedAt": "2026-10-19T03:06:00.000Z",
       "publishedAt": "2026-10-19T03:03:30.574Z",
       "likes": 1,
-      "views": 3,
+      "views": 4,
       "clicks": {
         "download": 30,
         "info": 6
@@ -2204,7 +2204,7 @@
       "updatedAt": "2026-11-05T00:31:00.000Z",
       "publishedAt": "2026-10-14T23:58:18.045Z",
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "clicks": {
         "download": 8,
         "info": 1
@@ -2458,7 +2458,7 @@
       "updatedAt": "2026-11-05T00:31:00.000Z",
       "publishedAt": "2026-10-12T03:12:35.559Z",
       "likes": 0,
-      "views": 4,
+      "views": 5,
       "clicks": {
         "download": 19,
         "info": 3
@@ -3150,7 +3150,7 @@
       "updatedAt": "2026-10-06T01:52:00.000Z",
       "publishedAt": "2026-10-03T01:30:00.000Z",
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "clicks": {
         "play": 7,
         "info": 5
@@ -3730,9 +3730,9 @@
       "updatedAt": "2026-10-08T00:48:00.000Z",
       "publishedAt": "2026-09-08T04:30:00.000Z",
       "likes": 0,
-      "views": 3,
+      "views": 4,
       "clicks": {
-        "download": 8,
+        "download": 9,
         "info": 4
       }
     },
@@ -3778,7 +3778,7 @@
       "updatedAt": "2026-10-08T00:48:00.000Z",
       "publishedAt": "2026-09-07T01:48:00.000Z",
       "likes": 0,
-      "views": 3,
+      "views": 4,
       "clicks": {
         "download": 14,
         "info": 3
@@ -5432,7 +5432,7 @@
       "updatedAt": "2026-10-12T04:21:00.000Z",
       "publishedAt": "2026-08-19T02:51:00.000Z",
       "likes": 0,
-      "views": 1,
+      "views": 2,
       "clicks": {
         "download": 3
       }
@@ -6741,7 +6741,7 @@
       "updatedAt": "2026-10-12T04:19:00.000Z",
       "publishedAt": "2026-08-12T02:23:00.000Z",
       "likes": 0,
-      "views": 1,
+      "views": 2,
       "clicks": {
         "download": 3,
         "play": 5
@@ -7339,7 +7339,7 @@
       "updatedAt": "2026-11-27T00:15:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 1,
+      "views": 2,
       "clicks": {
         "download": 7
       }
@@ -7386,7 +7386,7 @@
       "updatedAt": "2026-11-24T23:24:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 1,
-      "views": 0
+      "views": 1
     },
     {
       "id": "3baaa7a15911816594dae61a62e9a268",
@@ -7662,7 +7662,7 @@
       "ko": "가챠즈 러쉬!",
       "en": "Gacha's Rush!",
       "author": "구름병아리",
-      "desc": "2024 PnP 공모전 참가작. 가챠 게임에 있을 법한 캐릭터들의 깃발 쟁탈전. 주사위를 사용해 선택한 캐릭터를 이동하거나 기술을 사용하고, 깃발을 획득해 상대 진영에 꾂으면 승리. '가챠즈 듀얼!'의 사이드 프로젝트.",
+      "desc": "2024 PnP 공모전 참가작. 가챠 게임에 있을 법한 캐릭터들의 깃발 쟁탈전. 주사위를 사용해 선택한 캐릭터를 이동하거나 기술을 사용하고, 깃발을 획득해 상대 진영에 꽂으면 승리. '가챠즈 듀얼!'의 사이드 프로젝트.",
       "players": "2명",
       "playersMin": 2,
       "playersMax": 2,
@@ -7694,7 +7694,7 @@
       "grad": "linear-gradient(135deg,#4C7A3F,#8FB77F)",
       "icon": "🎲",
       "createdAt": "2026-08-12T02:10:00.000Z",
-      "updatedAt": "2026-10-12T04:19:00.000Z",
+      "updatedAt": "2026-12-24T00:58:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
       "views": 0,
@@ -8533,7 +8533,7 @@
       "updatedAt": "2026-10-12T04:18:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "clicks": {
         "download": 1
       }
@@ -10663,7 +10663,7 @@
       "updatedAt": "2026-10-17T23:54:00.000Z",
       "publishedAt": "2026-08-04T05:49:00.000Z",
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "clicks": {
         "download": 3
       }
@@ -12326,7 +12326,7 @@
       "updatedAt": "2026-10-17T03:24:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "clicks": {
         "download": 3
       }
