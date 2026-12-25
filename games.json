@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T13:15:42.584Z",
+  "generatedAt": "2026-12-25T19:36:56.039Z",
   "count": 279,
   "facets": {
     "playtime": [
@@ -155,7 +155,7 @@
       "updatedAt": "2026-12-23T02:48:00.000Z",
       "publishedAt": "2026-12-23T02:32:18.444Z",
       "likes": 1,
-      "views": 4,
+      "views": 5,
       "clicks": {
         "info": 1
       }
@@ -335,7 +335,10 @@
       "updatedAt": "2026-12-22T00:57:00.000Z",
       "publishedAt": "2026-12-22T01:03:00.535Z",
       "likes": 0,
-      "views": 0
+      "views": 1,
+      "clicks": {
+        "info": 1
+      }
     },
     {
       "id": "439aa7a159118161a333c1455fd3d096",
@@ -429,7 +432,7 @@
       "updatedAt": "2026-12-23T02:31:00.000Z",
       "publishedAt": "2026-12-16T04:21:37.938Z",
       "likes": 1,
-      "views": 5,
+      "views": 6,
       "clicks": {
         "download": 3,
         "info": 2
@@ -864,7 +867,7 @@
       "likes": 1,
       "views": 10,
       "clicks": {
-        "download": 6,
+        "download": 7,
         "play": 6
       }
     },
@@ -958,7 +961,10 @@
       "updatedAt": "2026-11-24T01:51:00.000Z",
       "publishedAt": "2026-11-24T01:30:49.052Z",
       "likes": 0,
-      "views": 1
+      "views": 2,
+      "clicks": {
+        "info": 1
+      }
     },
     {
       "id": "421aa7a15911818f8502e4fc3a6058dc",
@@ -1442,9 +1448,9 @@
       "updatedAt": "2026-10-31T00:36:00.000Z",
       "publishedAt": "2026-10-31T00:38:05.861Z",
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "clicks": {
-        "info": 5
+        "info": 6
       }
     },
     {
@@ -1487,7 +1493,7 @@
       "updatedAt": "2026-10-31T00:36:00.000Z",
       "publishedAt": "2026-10-31T00:38:05.861Z",
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "clicks": {
         "info": 5
       }
@@ -1957,9 +1963,9 @@
       "updatedAt": "2026-10-29T01:40:00.000Z",
       "publishedAt": "2026-10-29T01:33:27.903Z",
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "clicks": {
-        "info": 1
+        "info": 2
       }
     },
     {
