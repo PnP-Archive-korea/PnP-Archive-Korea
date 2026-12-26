@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-25T23:44:57.499Z",
-  "count": 279,
+  "generatedAt": "2026-12-26T01:03:00.772Z",
+  "count": 280,
   "facets": {
     "playtime": [
       "120분 이상",
@@ -115,6 +115,50 @@
     ]
   },
   "games": [
+    {
+      "id": "440aa7a1591181ec8591c6c8b1564dba",
+      "slug": "yacht-baseball-440aa7",
+      "ko": "야추야구",
+      "en": "Yacht Baseball",
+      "author": "께륵",
+      "desc": "요트다이스 족보로 치는 2인용 주사위 야구 게임.",
+      "players": "2명",
+      "playersMin": 2,
+      "playersMax": 2,
+      "playtime": "30~60분",
+      "age": "",
+      "mech": [
+        "주사위 굴림",
+        "푸시 유어 럭"
+      ],
+      "theme": [
+        "스포츠"
+      ],
+      "price": "무료",
+      "year": 2026,
+      "lang": [
+        "한국어"
+      ],
+      "url": "",
+      "infoUrl": "https://kkerruek.github.io/yachu-baseball/",
+      "playUrl": "https://kkerruek.github.io/yachu-baseball/",
+      "origin": "국내 창작",
+      "translator": "",
+      "components": [
+        "주사위",
+        "필기구"
+      ],
+      "thumb": "/assets/thumbs/yacht-baseball-440aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/yacht-baseball-440aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/yacht-baseball-440aa7-raw.webp",
+      "grad": "linear-gradient(135deg,#4C7A3F,#8FB77F)",
+      "icon": "📦",
+      "createdAt": "2026-12-24T12:30:00.000Z",
+      "updatedAt": "2026-12-26T00:19:00.000Z",
+      "publishedAt": "2026-12-26T01:02:56.698Z",
+      "likes": 0,
+      "views": 0
+    },
     {
       "id": "43faa7a15911805aaab3c605eb65cafd",
       "slug": "flip-fart-43faa7",
