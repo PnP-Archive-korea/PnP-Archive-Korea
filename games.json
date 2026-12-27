@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-26T21:29:49.122Z",
-  "count": 280,
+  "generatedAt": "2026-12-27T00:36:56.564Z",
+  "count": 281,
   "facets": {
     "playtime": [
       "120분 이상",
@@ -116,6 +116,49 @@
   },
   "games": [
     {
+      "id": "442aa7a15911818bb373e0dd69274bca",
+      "slug": "hiddeno-travel-buddies-442aa7",
+      "ko": "히든오 여행 메이트",
+      "en": "hiddenO Travel Buddies",
+      "author": "foreducator",
+      "desc": "“여행 일정에 낮잠 시간을 넣자!” 함께 떠날 네 사람 중 몇 명이나 찬성할까요? 제가 만든 히든오를 종이로 옮겼습니다. 각자 O나 X를 뒤집어 내고, 표를 섞은 뒤 내 답까지 포함한 O의 개수를 손가락으로 동시에 보여 주세요. 딱 맞히면 2점, 한 명 차이면 1점. 여섯 장을 마치면 남은 여섯 장으로 한 판 더 할 수 있어요. 약 10분. 링크 글 하단의 hiddenO-Travel-Buddies.pdf를 A4 두 장에 단면 인쇄하면 한영 질문 12장, 투표 카드 12장과 점수판이 나옵니다. QR로는 같은 주제의 웹 게임을 할 수 있어요. 종이판과 웹판의 점수 규칙은 다릅니다.",
+      "players": "3~6명",
+      "playersMin": 3,
+      "playersMax": 6,
+      "playtime": "30분 이하",
+      "age": "10세 이상",
+      "mech": [
+        "동시 액션 선택"
+      ],
+      "theme": [
+        "유머/파티"
+      ],
+      "price": "무료",
+      "year": 2026,
+      "lang": [
+        "한국어",
+        "영어"
+      ],
+      "url": "https://foreducator.tistory.com/62#:~:text=hiddenO-Travel-Buddies.pdf",
+      "infoUrl": "https://foreducator.tistory.com/62",
+      "playUrl": "https://www.hiddeno.com/?lang=ko&pack=trip&utm_source=pnparchive&utm_medium=community&utm_campaign=travel26",
+      "origin": "국내 창작",
+      "translator": "",
+      "components": [
+        "필기구"
+      ],
+      "thumb": "/assets/thumbs/hiddeno-travel-buddies-442aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/hiddeno-travel-buddies-442aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/hiddeno-travel-buddies-442aa7-raw.webp",
+      "grad": "linear-gradient(135deg,#2E3A4E,#5B6E8C)",
+      "icon": "🎲",
+      "createdAt": "2026-12-26T08:51:00.000Z",
+      "updatedAt": "2026-12-27T00:29:00.000Z",
+      "publishedAt": "2026-12-27T00:36:52.383Z",
+      "likes": 0,
+      "views": 0
+    },
+    {
       "id": "440aa7a1591181ec8591c6c8b1564dba",
       "slug": "yacht-baseball-440aa7",
       "ko": "야추야구",
@@ -202,7 +245,7 @@
       "updatedAt": "2026-12-23T02:48:00.000Z",
       "publishedAt": "2026-12-23T02:32:18.444Z",
       "likes": 2,
-      "views": 8,
+      "views": 9,
       "clicks": {
         "info": 1
       }
@@ -2616,7 +2659,7 @@
       "updatedAt": "2026-10-10T15:00:00.000Z",
       "publishedAt": "2026-10-10T01:25:33.692Z",
       "likes": 2,
-      "views": 4,
+      "views": 5,
       "clicks": {
         "download": 19,
         "info": 4
@@ -7347,7 +7390,7 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "clicks": {
         "download": 2
       }
@@ -7443,7 +7486,7 @@
       "updatedAt": "2026-11-24T23:24:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
       "likes": 1,
-      "views": 3
+      "views": 4
     },
     {
       "id": "3baaa7a15911816594dae61a62e9a268",
@@ -12652,7 +12695,7 @@
       "updatedAt": "2026-11-24T01:40:00.000Z",
       "publishedAt": "2026-08-04T05:41:00.000Z",
       "likes": 0,
-      "views": 0
+      "views": 1
     },
     {
       "id": "3b2aa7a15911815bb1fcf94101b01dfc",
