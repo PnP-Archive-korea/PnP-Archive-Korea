@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T08:23:16.889Z",
+  "generatedAt": "2026-12-27T15:55:36.102Z",
   "count": 281,
   "facets": {
     "playtime": [
@@ -245,7 +245,7 @@
       "updatedAt": "2026-12-23T02:48:00.000Z",
       "publishedAt": "2026-12-23T02:32:18.444Z",
       "likes": 2,
-      "views": 9,
+      "views": 10,
       "clicks": {
         "info": 1
       }
@@ -290,7 +290,7 @@
       "updatedAt": "2026-12-23T02:31:00.000Z",
       "publishedAt": "2026-12-22T01:41:29.873Z",
       "likes": 2,
-      "views": 11,
+      "views": 12,
       "clicks": {
         "download": 1,
         "info": 1
@@ -525,10 +525,10 @@
       "updatedAt": "2026-12-23T02:31:00.000Z",
       "publishedAt": "2026-12-16T04:21:37.938Z",
       "likes": 1,
-      "views": 8,
+      "views": 9,
       "clicks": {
         "download": 3,
-        "info": 2
+        "info": 3
       }
     },
     {
@@ -711,7 +711,7 @@
       "updatedAt": "2026-12-11T04:11:00.000Z",
       "publishedAt": "2026-12-11T04:11:40.538Z",
       "likes": 1,
-      "views": 8,
+      "views": 10,
       "clicks": {
         "info": 1
       }
@@ -906,12 +906,12 @@
       "createdAt": "2026-12-01T02:34:00.000Z",
       "updatedAt": "2026-12-11T04:10:00.000Z",
       "publishedAt": "2026-12-01T03:01:32.167Z",
-      "likes": 1,
-      "views": 3,
+      "likes": 2,
+      "views": 5,
       "clicks": {
         "download": 7,
         "play": 7,
-        "info": 3
+        "info": 4
       }
     },
     {
@@ -959,7 +959,7 @@
       "updatedAt": "2026-12-11T04:10:00.000Z",
       "publishedAt": "2026-11-29T02:53:43.952Z",
       "likes": 1,
-      "views": 12,
+      "views": 13,
       "clicks": {
         "download": 7,
         "play": 6
@@ -1249,10 +1249,11 @@
       "updatedAt": "2026-12-11T04:10:00.000Z",
       "publishedAt": "2026-11-16T07:19:24.032Z",
       "likes": 1,
-      "views": 3,
+      "views": 5,
       "clicks": {
         "download": 3,
-        "play": 2
+        "play": 2,
+        "info": 1
       }
     },
     {
@@ -1489,9 +1490,9 @@
       "updatedAt": "2026-11-02T00:55:00.000Z",
       "publishedAt": "2026-11-02T00:56:24.593Z",
       "likes": 1,
-      "views": 5,
+      "views": 6,
       "clicks": {
-        "download": 7,
+        "download": 8,
         "play": 4,
         "info": 3
       }
@@ -2149,11 +2150,11 @@
       "createdAt": "2026-10-26T02:32:00.000Z",
       "updatedAt": "2026-11-05T00:30:00.000Z",
       "publishedAt": "2026-10-26T02:42:20.965Z",
-      "likes": 1,
-      "views": 0,
+      "likes": 2,
+      "views": 2,
       "clicks": {
-        "download": 6,
-        "info": 1
+        "download": 7,
+        "info": 2
       }
     },
     {
@@ -2355,11 +2356,11 @@
       "createdAt": "2026-10-14T23:28:00.000Z",
       "updatedAt": "2026-11-05T00:31:00.000Z",
       "publishedAt": "2026-10-14T23:38:32.204Z",
-      "likes": 0,
-      "views": 2,
+      "likes": 1,
+      "views": 4,
       "clicks": {
         "download": 14,
-        "info": 3
+        "info": 4
       }
     },
     {
@@ -2506,8 +2507,8 @@
       "createdAt": "2026-10-12T03:01:00.000Z",
       "updatedAt": "2026-11-05T00:31:00.000Z",
       "publishedAt": "2026-10-12T03:12:35.559Z",
-      "likes": 0,
-      "views": 1,
+      "likes": 1,
+      "views": 3,
       "clicks": {
         "download": 9
       }
@@ -2756,8 +2757,8 @@
       "createdAt": "2026-10-08T01:29:00.000Z",
       "updatedAt": "2026-10-08T01:46:00.000Z",
       "publishedAt": "2026-10-08T01:47:14.057Z",
-      "likes": 0,
-      "views": 1,
+      "likes": 1,
+      "views": 3,
       "clicks": {
         "download": 4
       }
@@ -2806,8 +2807,8 @@
       "createdAt": "2026-10-08T01:29:00.000Z",
       "updatedAt": "2026-10-08T01:46:00.000Z",
       "publishedAt": "2026-10-08T01:47:14.057Z",
-      "likes": 0,
-      "views": 1,
+      "likes": 1,
+      "views": 3,
       "clicks": {
         "download": 7,
         "info": 1
@@ -2854,10 +2855,11 @@
       "createdAt": "2026-10-08T01:27:00.000Z",
       "updatedAt": "2026-10-08T01:46:00.000Z",
       "publishedAt": "2026-10-08T01:47:14.057Z",
-      "likes": 0,
-      "views": 1,
+      "likes": 1,
+      "views": 3,
       "clicks": {
-        "download": 13
+        "download": 13,
+        "info": 1
       }
     },
     {
@@ -3101,11 +3103,11 @@
       "createdAt": "2026-10-08T01:26:00.000Z",
       "updatedAt": "2026-10-08T01:46:00.000Z",
       "publishedAt": "2026-10-08T01:47:14.057Z",
-      "likes": 0,
-      "views": 0,
+      "likes": 1,
+      "views": 2,
       "clicks": {
         "download": 5,
-        "info": 1
+        "info": 2
       }
     },
     {
@@ -4077,11 +4079,11 @@
       "createdAt": "2026-09-04T02:28:00.000Z",
       "updatedAt": "2026-10-08T00:43:00.000Z",
       "publishedAt": "2026-09-04T02:28:00.000Z",
-      "likes": 0,
-      "views": 2,
+      "likes": 1,
+      "views": 4,
       "clicks": {
         "download": 29,
-        "info": 3
+        "info": 4
       }
     },
     {
@@ -7389,8 +7391,8 @@
       "createdAt": "2026-08-12T02:10:00.000Z",
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T02:10:00.000Z",
-      "likes": 0,
-      "views": 1,
+      "likes": 1,
+      "views": 3,
       "clicks": {
         "download": 2
       }
