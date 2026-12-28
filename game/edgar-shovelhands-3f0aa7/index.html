@@ -64,21 +64,24 @@ a{color:inherit}
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--nav-bg);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line);line-height:1.65}
 .nav a{text-decoration:none}
 .nav-wrap{max-width:1240px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
-.nav-bar{height:68px;display:flex;align-items:center;gap:24px}
+.nav-bar{height:68px;display:flex;align-items:center;gap:20px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:17px;white-space:nowrap}
 .brand img{width:36px;height:36px;border-radius:50%;display:block}
 .links{display:flex;gap:2px}
-.links a{padding:8px 12px;border-radius:999px;font-size:15px;font-weight:500;color:var(--ink-soft);white-space:nowrap;transition:background .2s,color .2s}
+.links a{padding:8px 10px;border-radius:999px;font-size:15px;font-weight:500;color:var(--ink-soft);white-space:nowrap;transition:background .2s,color .2s}
 .links a:hover{background:var(--surface-2);color:var(--ink)}
 .links a[aria-current="page"]{color:var(--ink);font-weight:700;background:var(--surface-2)}
-.nav-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.nav-right{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:8px}
+/* 상단 인스타그램은 아이콘만 (글자는 화면 읽기용으로 유지) — 1160px 안에 검색창까지 들어가게 */
+.nav-right .btn-insta{flex:none;width:40px;padding:0;justify-content:center}
+.nav-right .btn-insta span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lang{display:inline-flex;height:40px;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
 .lang button{min-width:38px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:600 13px/1 Outfit,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background .2s,color .2s}
 .lang button[aria-pressed="true"]{background:var(--brand);color:var(--on-brand)}
 .lang button:not([aria-pressed="true"]):hover{color:var(--ink)}
-.search{position:relative;display:flex;align-items:center}
+.search{position:relative;display:flex;align-items:center;flex:0 1 200px;min-width:120px}
 .search .ic{position:absolute;left:14px;color:var(--muted);font-size:16px;pointer-events:none}
-.search input{width:200px;height:40px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:0 16px 0 38px;font:inherit;font-size:14px}
+.search input{width:100%;min-width:0;height:40px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:0 16px 0 38px;font:inherit;font-size:14px}
 .search input::placeholder{color:var(--muted)}
 .search input:focus{outline:none;border-color:var(--brand-mid);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-hi) 25%,transparent)}
 .btn-insta{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px 0 14px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap;background:var(--gold);color:var(--on-gold);border:1px solid var(--gold-deep);transition:background .2s,transform .15s}
@@ -92,11 +95,11 @@ a{color:inherit}
 .mobile-menu a{display:block;padding:12px 4px;font-weight:500;color:var(--ink-soft)}
 .mobile-menu a[aria-current="page"]{color:var(--ink);font-weight:700}
 .m-lang{display:none}
-@media (max-width:1480px){.search{display:none}}
+@media (max-width:959px){.search{display:none}}
 @media (max-width:1060px){.links a{padding:8px 9px;font-size:14px}.brand{font-size:16px}}
-@media (max-width:1180px){.nav-bar{gap:14px}.links a{padding:8px 8px;font-size:14px}.brand{font-size:16px}.nav-right .btn-insta,.nav-right .btn-brand{padding:0 13px;font-size:13.5px}}
-@media (max-width:1040px){.nav-bar{flex-wrap:wrap;height:auto;padding-block:12px 0;row-gap:6px}.links{order:3;flex-basis:100%;overflow-x:auto;scrollbar-width:none;margin-inline:-6px;padding:0 6px 8px}.links::-webkit-scrollbar{display:none}}
-@media (max-width:1720px){html[lang="en"] .search{display:none}}
+@media (max-width:1180px){.nav-bar{gap:14px}.links a{padding:8px 8px;font-size:14px}.brand{font-size:16px}.nav-right .btn-brand{padding:0 13px;font-size:13.5px}}
+@media (max-width:1240px){.nav-bar{flex-wrap:wrap;height:auto;padding-block:12px 0;row-gap:6px}.links{order:3;flex-basis:100%;overflow-x:auto;scrollbar-width:none;margin-inline:-6px;padding:0 6px 8px}.links::-webkit-scrollbar{display:none}}
+@media (min-width:1271px){html[lang="en"] .search{display:none}}
 @media (max-width:1270px){html[lang="en"] .nav-bar{flex-wrap:wrap;height:auto;padding-block:12px 0;row-gap:6px}html[lang="en"] .links{order:3;flex-basis:100%;overflow-x:auto;scrollbar-width:none;margin-inline:-6px;padding:0 6px 8px}}
 @media (max-width:640px){.links{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}.nav-right .btn-insta{display:none}.nav-bar{column-gap:12px}.menu-btn{display:inline-flex}}
 @media (max-width:540px){.nav-right .lang{display:none}.m-lang{display:inline-flex;margin-top:8px}}
@@ -165,7 +168,6 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-si
       <a href="/#/home" data-en="Home">홈</a>
       <a href="/#/archive" data-en="Game Archive">게임 아카이브</a>
       <a href="/#/translated" aria-current="page" data-en="Translated PnP">해외 번역 PnP</a>
-      <a href="/#/submit" data-en="Submit a Game">게임 등록하기</a>
       <a href="/#/about" data-en="About · Contact">소개 · 문의</a>
     </nav>
     <div class="nav-right">
