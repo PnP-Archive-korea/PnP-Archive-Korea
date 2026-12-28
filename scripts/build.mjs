@@ -470,6 +470,10 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:8px}
 ::selection{background:var(--gold);color:var(--on-gold)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#main{scroll-margin-top:120px}
+#main:focus{outline:none}
+.skip{position:fixed;left:16px;top:calc(10px + env(safe-area-inset-top,0px));z-index:40;padding:12px 20px;border-radius:999px;background:var(--brand);color:var(--on-brand);font-size:15px;font-weight:700;text-decoration:none;transform:translateY(-200%)}
+.skip:focus{transform:none}
 .ic{width:1em;height:1em;display:inline-block;flex:none;vertical-align:-.125em}
 /* ---------- 상단 메뉴: index.html의 .nav와 같은 모양 (클래스·수치 그대로) ---------- */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--nav-bg);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line);line-height:1.65}
@@ -602,7 +606,8 @@ function siteHeaderHtml(g) {
   );
   const lang = (cls) =>
     `<div class="lang${cls}" role="group" aria-label="Language"><button type="button" data-lang="ko" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>`;
-  return `<header class="nav">
+  return `<a class="skip" href="#main"${enAttr("Skip to content")}>본문으로 건너뛰기</a>
+<header class="nav">
   <div class="nav-wrap nav-bar">
     <a class="brand" href="/#/home">
       ${LOGO_SRC ? `<img src="${LOGO_SRC}" alt="" width="36" height="36">` : ""}
@@ -705,7 +710,8 @@ ${BASE_CSS}
 .hero-empty{height:220px;font-size:84px}
 @media(max-width:920px){.hero{margin:20px 16px 0}}
 @media(max-width:600px){.hero{height:250px;border-radius:20px}.hero-empty{height:160px;font-size:60px}}
-.wrap{max-width:880px;margin:0 auto;padding:28px 24px 72px}
+.wrap{max-width:880px;margin:0 auto;padding:28px 24px 0}
+.foot{padding:0 24px 72px}
 .crumb{font-size:14px;color:var(--muted);margin-bottom:24px}
 .crumb a{color:var(--gold-deep);text-decoration:none;font-weight:700}
 h1{font-size:clamp(30px,5vw,46px);font-weight:900;letter-spacing:-.045em;line-height:1.2}
@@ -724,7 +730,7 @@ th{width:32%;color:var(--muted);font-weight:500}
 .btn.off{background:var(--surface);color:var(--muted);border:1px solid var(--line);box-shadow:none}
 .btn.sub{background:var(--surface);color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
 .btn.sub:hover{border-color:var(--brand-mid)}
-.btn-n{margin-left:10px;padding-left:10px;border-left:1px solid currentColor;font-family:Outfit,"Noto Sans KR",sans-serif;font-size:13px;font-weight:600;opacity:.72}
+.btn-n{margin-left:10px;padding-left:10px;border-left:1px solid currentColor;font-family:Outfit,"Noto Sans KR",sans-serif;font-size:13px;font-weight:600;opacity:.9}
 .btn-n[hidden]{display:none}
 .takedown-note{margin:8px 0;font-size:12.5px;color:var(--muted)}
 .back{display:inline-block;margin-top:28px;color:var(--gold-deep);text-decoration:none;font-weight:700}
@@ -754,6 +760,7 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-si
 </head>
 <body>
 ${siteHeaderHtml(g)}
+<main id="main" tabindex="-1">
 ${heroHtml(g)}
 <div class="wrap">
   <div class="crumb"><a href="${escHtml(SITE_URL)}/archive/"${enAttr("Game Archive")}>게임 아카이브</a> › <span${enAttr(g.en)}>${escHtml(g.ko)}</span></div>
@@ -807,6 +814,9 @@ ${heroHtml(g)}
   </div>`
       : ""
   }
+</div>
+</main>
+<div class="wrap foot">
   <footer>
     ${snsLinksHtml()}
     <p${enAttr("© 2026 PnP Archive KOREA · All rights to each game belong to its creator. Listings are non-exclusive, and creators may request removal at any time. Submitting games that infringe third-party copyrights, and bulk collecting or redistributing information from this site, are prohibited.")}>© 2026 PnP 아카이브 KOREA · 모든 게임의 권리는 각 창작자에게 있습니다. 등록은 비독점적이며, 창작자는 언제든지 게시 중단을 요청할 수 있습니다. 제3자의 저작권 등을 침해하는 게임 등록, 본 사이트 제공 정보를 대량 수집 및 재배포하는 행위를 금지합니다.</p>
@@ -975,7 +985,7 @@ footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-si
 </head>
 <body>
 ${siteHeaderHtml({ origin: "" })}
-<main class="hub">
+<main class="hub" id="main" tabindex="-1">
   <h1${enAttr("Game Archive")}>게임 아카이브</h1>
   <p class="hub-lead"><span${enAttr(`PnP Archive KOREA gathers ${games.length} Korean-language print-and-play (PnP) board games in one place. Pick a game to download its rules and components, print them, and play.`)}>PnP 아카이브 KOREA는 한국어 PnP(Print and Play) 보드게임 ${games.length}개를 한곳에 모았어요. 게임을 누르면 규칙서·구성물 다운로드와 상세 정보를 볼 수 있어요.</span></p>
   <a class="hub-cta" href="/#/archive"${enAttr("Filter by players, time & mechanism →")}>인원·시간·메커니즘으로 찾기 →</a>
