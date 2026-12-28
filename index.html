@@ -1685,10 +1685,9 @@ function renderHomeGrids(){
   if (!LOADED){ rnd.innerHTML = skeletons(pickCount()); trg.innerHTML = skeletons(pickCount()); return; }
   if (LOAD_ERROR){ rnd.innerHTML = `<p class="load-err">${L.loadErr()}</p>`; trg.innerHTML = ""; return; }
   rnd.innerHTML = seededPick(GAMES, todaySeed(), pickCount()).map(gameCard).join("");
-  // 매트 위 신작 카드에 이미 나온 게임은 건너뜀(남는 번역작이 모자라면 그대로 보여 줌)
-  const onMat = newThisWeek().slice(0, 4), left = TR.filter(g => !onMat.includes(g)), n = pickCount();
-  const pool = left.length >= n ? left : TR, lead = pool.find(g => safeUrl(g.thumb)) || pool[0]; // 큰 자리에는 표지가 있는 게임만
-  trg.innerHTML = (lead ? [lead, ...pool.filter(g => g !== lead)] : []).slice(0, n).map(trCard).join("");
+  // 최신 번역작부터(매트 위 신작 카드와 겹쳐도 그대로 보여 줌). 큰 자리에는 표지가 있는 게임만
+  const lead = TR.find(g => safeUrl(g.thumb)) || TR[0];
+  trg.innerHTML = (lead ? [lead, ...TR.filter(g => g !== lead)] : []).slice(0, pickCount()).map(trCard).join("");
   icons();
 }
 let lastPickCount = pickCount(), resizeTimer = null;
