@@ -46,7 +46,7 @@ gtag("config", "G-NJDJMDKBE0");
 <style>
 /* 사이트(index.html)와 같은 브랜드 토큰 — 골드 메인 + 그린 보조, 커팅 매트 모티프.
    다크: 기기 설정을 따르되, 사이트 설정(localStorage pnp-theme → <html data-theme>)이 있으면 그 값이 우선 */
-:root{--bg:#F1F3E8;--surface:#FBFCF5;--surface-2:#E6EBD6;--ink:#1B2410;--muted:#5C6747;--line:#D9DEC8;--brand:#314D03;--brand-mid:#476814;--gold:#F9B365;--gold-hi:#FCC175;--gold-deep:#A85F1A;--on-gold:#26360A;--mat:#2D4708;--mat-line:rgb(243 238 220 / .09);--mat-line-strong:rgb(243 238 220 / .2)}
+:root{--bg:#F1F3E8;--surface:#FBFCF5;--surface-2:#E6EBD6;--ink:#1B2410;--muted:#5C6747;--line:#D9DEC8;--brand:#314D03;--brand-mid:#476814;--gold:#F9B365;--gold-hi:#FCC175;--gold-deep:#96520F;--on-gold:#26360A;--mat:#2D4708;--mat-line:rgb(243 238 220 / .09);--mat-line-strong:rgb(243 238 220 / .2)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10160B;--surface:#182112;--surface-2:#222D19;--ink:#ECEFE0;--muted:#A3AD8C;--line:#2C3823;--brand:#9DC45A;--brand-mid:#B5D57E;--gold-deep:#F2A65A;--mat:#1E3205}}
 :root[data-theme="dark"]{--bg:#10160B;--surface:#182112;--surface-2:#222D19;--ink:#ECEFE0;--muted:#A3AD8C;--line:#2C3823;--brand:#9DC45A;--brand-mid:#B5D57E;--gold-deep:#F2A65A;--mat:#1E3205}
 /* 상단 메뉴에서만 쓰는 추가 토큰 (index.html 값) — 아래 본문 색에는 영향 없음 */
@@ -57,7 +57,8 @@ gtag("config", "G-NJDJMDKBE0");
 body{font-family:"Noto Sans KR",system-ui,-apple-system,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all}
 a{color:inherit}
 [hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:8px}
+::selection{background:var(--gold);color:var(--on-gold)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ic{width:1em;height:1em;display:inline-block;flex:none;vertical-align:-.125em}
 /* ---------- 상단 메뉴: index.html의 .nav와 같은 모양 (클래스·수치 그대로) ---------- */
@@ -102,8 +103,14 @@ a{color:inherit}
 @media (min-width:1271px){html[lang="en"] .search{display:none}}
 @media (max-width:1270px){html[lang="en"] .nav-bar{flex-wrap:wrap;height:auto;padding-block:12px 0;row-gap:6px}html[lang="en"] .links{order:3;flex-basis:100%;overflow-x:auto;scrollbar-width:none;margin-inline:-6px;padding:0 6px 8px}}
 @media (max-width:640px){.links{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}.nav-right .btn-insta{display:none}.nav-bar{column-gap:12px}.menu-btn{display:inline-flex}}
-@media (max-width:540px){.nav-right .lang{display:none}.m-lang{display:inline-flex;margin-top:8px}}
-@media (max-width:420px){.brand .kr{display:none}}
+@media (max-width:580px){.nav-right .lang{display:none}.m-lang{display:inline-flex;margin-top:8px}}
+/* 폰: 로고·로그인·등록·메뉴가 한 줄에 들어가게. 그래도 모자란 폭에서는 등록 버튼을 메뉴 안의 것으로 대신함 */
+@media (max-width:480px){.brand .kr{display:none}}
+@media (max-width:430px){.brand{gap:8px;font-size:15px}.brand img{width:32px;height:32px}.nav-bar{column-gap:8px}.nav-right{gap:6px}.nav-right .btn-brand{padding:0 11px}}
+@media (max-width:357px){.nav-right .btn-brand{display:none}}
+@media (max-width:381px){html[lang="en"] .nav-right .btn-brand{display:none}}
+/* 폰: 아래로 읽는 동안 상단 메뉴의 둘째 줄을 접음 (index.html과 같음) */
+@media (max-width:640px){.nav.compact{clip-path:inset(0 0 44px)}.nav.compact .links{visibility:hidden}}
 .hero{position:relative;overflow:hidden;height:360px;display:flex;align-items:center;justify-content:center;max-width:880px;margin:28px auto 0;border-radius:28px;background-color:var(--mat);background-image:linear-gradient(var(--mat-line) 1px,transparent 1px),linear-gradient(90deg,var(--mat-line) 1px,transparent 1px),linear-gradient(var(--mat-line-strong) 1px,transparent 1px),linear-gradient(90deg,var(--mat-line-strong) 1px,transparent 1px);background-size:20px 20px,20px 20px,100px 100px,100px 100px}
 .hero-bg{position:absolute;inset:-48px;background-size:cover;background-position:center;filter:blur(34px) brightness(.62) saturate(1.1);transform:scale(1.08)}
 .hero-art{position:relative;height:calc(100% - 48px);width:auto;max-width:calc(100% - 48px);object-fit:contain;border-radius:6px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.4))}
@@ -290,6 +297,18 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-si
   btn.addEventListener("click", function(){
     var open = mm.hidden; mm.hidden = !open; btn.setAttribute("aria-expanded", String(open));
   });
+
+  /* 폰 상단 메뉴 접기: 내려가면 한 줄, 올라오거나 맨 위·메뉴가 열려 있으면 두 줄 */
+  var nav = document.querySelector(".nav"), lastY = 0;
+  function expand(){ nav.classList.remove("compact"); }
+  nav.addEventListener("click", expand); nav.addEventListener("focusin", expand);
+  window.addEventListener("scroll", function(){
+    var y = Math.max(0, window.scrollY);
+    if (y < 120 || nav.querySelector("[aria-expanded=true]")) expand();
+    else if (Math.abs(y - lastY) < 6) return;
+    else nav.classList.toggle("compact", y > lastY);
+    lastY = y;
+  }, { passive: true });
 
   document.getElementById("navSearch").addEventListener("submit", function(e){
     e.preventDefault();
