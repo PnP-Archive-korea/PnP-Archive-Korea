@@ -203,6 +203,8 @@ html[lang="en"] .hero .mark{margin-top:.2em}
 @media (max-width:959px){.hero .hero-search{display:block}}
 @media (min-width:1271px){html[lang="en"] .hero .hero-search{display:block}}
 
+/* 불러오기 전에 자리만 잡아 두는 글자 — 데이터가 오면 아래 내용이 밀리지 않게 */
+.wait{visibility:hidden}
 .deal-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:clamp(36px,4.4vw,60px)}
 .deal-head h2{font-size:clamp(1.15rem,1.7vw,1.4rem);font-weight:700;letter-spacing:-.025em}
 .deal-head h2 b{font-family:var(--f-display);color:var(--gold);margin-left:8px}
@@ -222,7 +224,7 @@ html[lang="en"] .hero .mark{margin-top:.2em}
 .ncard.sk{pointer-events:none;animation:none}
 .ncard.sk .cover{background:var(--surface-2)}.ncard.sk .cover::after{display:none}
 .ncard.sk i{display:block;height:12px;margin:20px 8px 0;border-radius:6px;background:var(--surface-2);width:62%}
-.ncard.sk i+i{margin:14px 8px 40px;width:42%}
+.ncard.sk i+i{margin:14px 8px 39px;width:42%}
 .ncard h3{margin:14px 8px 0;font-size:18px;font-weight:900;letter-spacing:-.03em;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ncard .by{margin:3px 8px 0;font-size:13.5px;color:var(--card-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ncard .play{display:flex;flex-wrap:wrap;gap:2px 12px;margin:auto 8px 0;padding-top:12px;font-size:13.5px;font-weight:500;color:var(--card-ink)}
@@ -953,12 +955,12 @@ footer{margin-top:clamp(72px,10vw,128px);border-top:1px solid var(--line);paddin
         </div>
       </div>
       <div class="deal-head">
-        <h2 id="newTitle">최근 일주일 동안 새로 들어온 게임<b id="newCount"></b></h2>
-        <div class="tally" id="tally" data-dyn></div>
-        <a class="deal-more" id="dealMore" href="#/archive?new=1" data-dyn hidden></a>
+        <h2 id="newTitle">최근 일주일 동안 새로 들어온 게임<b id="newCount" class="wait">0</b></h2>
+        <div class="tally" id="tally" data-dyn><span class="wait">국내 창작 <b>0</b></span><span class="wait">해외 번역 <b>0</b></span></div>
+        <a class="deal-more wait" id="dealMore" href="#/archive?new=1" data-dyn>신작 모두 보기<i data-lucide="arrow-right" class="ic"></i></a>
       </div>
       <div class="deal-row">
-        <div class="deal" id="deal" data-dyn></div>
+        <div class="deal" id="deal" data-dyn><div class="ncard sk" aria-hidden="true"><div class="cover"></div><i></i><i></i></div><div class="ncard sk" aria-hidden="true"><div class="cover"></div><i></i><i></i></div><div class="ncard sk" aria-hidden="true"><div class="cover"></div><i></i><i></i></div><div class="ncard sk" aria-hidden="true"><div class="cover"></div><i></i><i></i></div></div>
         <a class="nslot" href="#/submit"><i data-lucide="scissors" class="ic"></i><b>게임 등록하기<i data-lucide="arrow-right" class="ic"></i></b></a>
       </div>
     </div>
@@ -968,7 +970,7 @@ footer{margin-top:clamp(72px,10vw,128px);border-top:1px solid var(--line);paddin
     <div class="wrap">
       <div class="gauge-head">
         <p class="total"><span class="num"><span id="statTotal">–</span><small>개</small></span><span class="lbl">아카이브에 있는 게임</span></p>
-        <p class="note" id="statAsOf" data-dyn></p>
+        <p class="note wait" id="statAsOf" data-dyn>2026년 12월 28일 기준</p>
       </div>
       <svg class="gauge" id="gauge" aria-hidden="true" data-dyn></svg>
       <div class="gauge-key">
@@ -1713,6 +1715,7 @@ function ncard(g, i){
 function renderDeal(){
   const deal = document.getElementById("deal"), more = document.getElementById("dealMore");
   document.querySelector(".stats").hidden = LOAD_ERROR;
+  if (!LOADED && deal.querySelector(".sk")) return; // HTML에 적어 둔 빈 카드를 그대로 둠
   if (!LOADED || LOAD_ERROR){
     document.getElementById("newCount").textContent = ""; document.getElementById("tally").innerHTML = ""; more.hidden = true;
     deal.classList.toggle("is-empty", LOAD_ERROR);
@@ -1722,7 +1725,8 @@ function renderDeal(){
   }
   const list = newThisWeek();
   const kr = list.filter(n=>!n.tr).length, tr = list.length - kr;
-  document.getElementById("newCount").textContent = list.length;
+  const count = document.getElementById("newCount"); count.textContent = list.length;
+  [count, more].forEach(el => el.classList.remove("wait"));
   document.getElementById("tally").innerHTML = list.length ? `<span>${T("국내 창작")} <b>${kr}</b></span><span>${T("해외 번역")} <b>${tr}</b></span>` : "";
   deal.classList.toggle("is-empty", !list.length);
   const MAX = 4; // 매트에 펼치는 장수(1100px 이하에서는 CSS가 3장만 보임). 옆의 창작자 자리(.nslot)는 HTML에 있음
@@ -1758,7 +1762,7 @@ function renderCounts(){
   document.getElementById("trCount").textContent = trn;
   drawGauge();
   const d = META.generatedAt ? new Date(META.generatedAt) : null;
-  document.getElementById("statAsOf").textContent = d ? L.asOf(d) : "";
+  const asOf = document.getElementById("statAsOf"); asOf.textContent = d ? L.asOf(d) : ""; asOf.classList.remove("wait");
   document.getElementById("syncNote").textContent = d ? L.sync(d, total, kr, trn) : "";
 }
 
