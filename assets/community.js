@@ -290,7 +290,7 @@ const CSS = `
 .pc-seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 .pc-seg span{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong,var(--line));background:var(--surface);color:var(--ink);font-size:14px;font-weight:500}
 .pc-seg input:checked+span{background:var(--brand);border-color:var(--brand);color:var(--on-brand,#fff);font-weight:700}
-.pc-seg input:focus-visible+span{outline:2px solid var(--gold,var(--brand-mid));outline-offset:2px}
+.pc-seg input:focus-visible+span{outline:2px solid var(--brand,var(--brand-mid));outline-offset:2px}
 .pc-set-danger{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:6px;padding:18px 0 16px;border-top:1px dashed var(--line-strong,var(--line))}
 .pc-set-wd{border:0;background:none;padding:6px 0;font:inherit;font-size:13.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;border-radius:6px}
 .pc-set-wd:hover,.pc-set-wd:focus-visible{color:#B83A36}
