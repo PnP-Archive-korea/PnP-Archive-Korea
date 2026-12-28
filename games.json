@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28T00:42:17.710Z",
-  "count": 281,
+  "generatedAt": "2026-12-28T02:15:17.676Z",
+  "count": 282,
   "facets": {
     "playtime": [
       "120분 이상",
@@ -115,6 +115,53 @@
     ]
   },
   "games": [
+    {
+      "id": "444aa7a1591181868d4bf764f4fa30ef",
+      "slug": "sliminal-pursuit-444aa7",
+      "ko": "슬라임 추격전",
+      "en": "Sliminal Pursuit",
+      "author": "Felipe Llanos",
+      "desc": "세상에서 가장 끈적끈적한 트랙에 오신 것을 환영합니다!\n슬라임 추격전에서는 귀여운 얼굴로 늘 배고파하는 슬라임들이 가장 좋아하는 간식을 찾아 나섭니다. 전속력으로 달리고, 구르고, 미끄러질 준비도 마쳤습니다. 하지만 조심해야 합니다... 혼자가 아니니까요. 경쟁 슬라임들도 배고픕니다. 한눈을 팔면 망설임 없이 짓누르고, 먹이를 빼앗고, 심지어 끌고 가기까지 합니다!\n주사위를 굴려 누가 달릴지, 다음 먹을거리가 어디에 나타날지 정합니다. 말랑말랑한 먹보들이 펼치는 전략, 속도 끈적함이 가득한 만찬이 시작됩니다!\n트랙 2개.\n차례마다 주사위 2개.\n먹이는 모두의 것… 아니면 가장 영리한 자의 것.\n\n간식 7개를 가장 먼저 먹어 치운 플레이어가 맛의 제왕 슬라임 칭호를 얻습니다!\n승리를 향해 달리고, 먹고, 미끄러질 준비가 되셨습니까? 그렇다면… 트랙으로!",
+      "players": "2명",
+      "playersMin": 2,
+      "playersMax": 2,
+      "playtime": "30분 이하",
+      "age": "8세 이상",
+      "mech": [
+        "롤 앤 무브",
+        "주사위 관리",
+        "트랙 이동"
+      ],
+      "theme": [
+        "판타지",
+        "유머/파티"
+      ],
+      "price": "무료",
+      "year": 2025,
+      "lang": [
+        "한국어",
+        "영어"
+      ],
+      "url": "https://www.dropbox.com/scl/fo/y903rmwt9zrd1qp8n5jof/AKqnfWaK5YLHxGtWg_1-enc?rlkey=inc2h10n5difqyd2rv6zfqv7a&st=vob7zx5v&dl=0",
+      "infoUrl": "https://boardgamegeek.com/thread/3513981",
+      "playUrl": "",
+      "origin": "해외 번역",
+      "translator": "정성훈",
+      "components": [
+        "주사위",
+        "큐브·토큰·미플"
+      ],
+      "thumb": "/assets/thumbs/sliminal-pursuit-444aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/sliminal-pursuit-444aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/sliminal-pursuit-444aa7-raw.webp",
+      "grad": "linear-gradient(135deg,#4C7A3F,#8FB77F)",
+      "icon": "🏰",
+      "createdAt": "2026-12-28T01:39:00.000Z",
+      "updatedAt": "2026-12-28T02:02:00.000Z",
+      "publishedAt": "2026-12-28T02:15:12.760Z",
+      "likes": 0,
+      "views": 0
+    },
     {
       "id": "442aa7a15911818bb373e0dd69274bca",
       "slug": "hiddeno-travel-buddies-442aa7",
