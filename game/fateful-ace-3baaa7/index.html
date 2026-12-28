@@ -193,7 +193,7 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-si
       <a class="btn-insta" href="https://www.instagram.com/pnp_archive_korea/" target="_blank" rel="noopener" data-insta="nav"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg><span data-en="Instagram">인스타그램</span></a>
       <span data-acct hidden></span>
       <a class="btn-brand" href="/#/submit" data-en="Submit a Game">게임 등록하기</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
     </div>
   </div>
   <div class="nav-wrap mobile-menu" id="mobileMenu" hidden>
@@ -300,6 +300,10 @@ footer{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-si
   var btn = document.getElementById("menuBtn"), mm = document.getElementById("mobileMenu");
   btn.addEventListener("click", function(){
     var open = mm.hidden; mm.hidden = !open; btn.setAttribute("aria-expanded", String(open));
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape" || mm.hidden) return;
+    mm.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.focus();
   });
 
   /* 폰 상단 메뉴 접기: 내려가면 한 줄, 올라오거나 맨 위·메뉴가 열려 있으면 두 줄 */
