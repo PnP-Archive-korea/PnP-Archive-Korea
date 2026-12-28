@@ -46,6 +46,10 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:8px}
 ::selection{background:var(--gold);color:var(--on-gold)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#main{scroll-margin-top:120px}
+#main:focus{outline:none}
+.skip{position:fixed;left:16px;top:calc(10px + env(safe-area-inset-top,0px));z-index:40;padding:12px 20px;border-radius:999px;background:var(--brand);color:var(--on-brand);font-size:15px;font-weight:700;text-decoration:none;transform:translateY(-200%)}
+.skip:focus{transform:none}
 .ic{width:1em;height:1em;display:inline-block;flex:none;vertical-align:-.125em}
 /* ---------- 상단 메뉴: index.html의 .nav와 같은 모양 (클래스·수치 그대로) ---------- */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--nav-bg);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid var(--line);line-height:1.65}
@@ -119,6 +123,7 @@ footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-si
 </style>
 </head>
 <body>
+<a class="skip" href="#main" data-en="Skip to content">본문으로 건너뛰기</a>
 <header class="nav">
   <div class="nav-wrap nav-bar">
     <a class="brand" href="/#/home">
@@ -154,7 +159,7 @@ footer{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-si
     <div class="lang m-lang" role="group" aria-label="Language"><button type="button" data-lang="ko" aria-pressed="true">KO</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
   </div>
 </header>
-<main class="hub">
+<main class="hub" id="main" tabindex="-1">
   <h1 data-en="Game Archive">게임 아카이브</h1>
   <p class="hub-lead"><span data-en="PnP Archive KOREA gathers 282 Korean-language print-and-play (PnP) board games in one place. Pick a game to download its rules and components, print them, and play.">PnP 아카이브 KOREA는 한국어 PnP(Print and Play) 보드게임 282개를 한곳에 모았어요. 게임을 누르면 규칙서·구성물 다운로드와 상세 정보를 볼 수 있어요.</span></p>
   <a class="hub-cta" href="/#/archive" data-en="Filter by players, time &amp; mechanism →">인원·시간·메커니즘으로 찾기 →</a>
