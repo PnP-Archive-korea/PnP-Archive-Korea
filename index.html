@@ -45,7 +45,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Outfit:wght@500;600;700&display=swap">
 <style>
-/* Layout: 커팅 매트 히어로(신작 카드 펼침) + 숫자 밴드 + 원래 3열 카드 그리드. 하위 페이지는 같은 토큰을 공유하고 해시로 전환
+/* Layout(홈): 매트 히어로(신작 카드 + 창작자 자리) + 눈금자 통계 + 인쇄 시트(랜덤 6) + 만드는 순서 + 번역 목록 + 함께하기. 하위 페이지는 같은 토큰을 공유하고 해시로 전환
    Shape rule: 버튼·칩·입력 = pill / 카드·타일 = 16px / 매트 패널 = 28px
    Color rule: 골드 = 페이지당 메인 CTA와 강조 1곳 / 그린 = 브랜드 바탕, 보조 버튼, 링크 */
 :root{
@@ -159,69 +159,79 @@ html[lang="en"] .ab-mission h1{font-size:clamp(2rem,3.5vw,3.1rem)}
 @media (max-width:540px){.nav-right .lang{display:none}.m-lang{display:inline-flex;margin-top:8px}}
 @media (max-width:420px){.brand .kr{display:none}}
 
-/* ---------- Hero ---------- */
-.hero{padding-block:clamp(40px,7vw,88px) clamp(40px,6vw,72px)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,64px);align-items:center}
-.hero h1{font-weight:900;font-size:clamp(2.4rem,4.2vw,3.7rem);line-height:1.18;letter-spacing:-.04em}
-.hero h1 .line{display:block}
-@media (min-width:1024px){.hero h1 .line{white-space:nowrap}}
-.mark{background:linear-gradient(transparent 62%,var(--mark) 62%,var(--mark) 92%,transparent 92%)}
-.hero .sub{margin-top:22px;font-size:clamp(1.05rem,1.35vw,1.175rem);font-weight:400;line-height:1.75;color:var(--ink-soft);letter-spacing:-.01em}
-.hero .cta{margin-top:36px}
-/* 상단 메뉴에 검색창이 들어가지 않을 때만(959px 이하, 영문 한 줄 메뉴) 히어로에 표시 */
-.hero-search{display:none}
-@media (max-width:959px){.hero-search{display:block}}
-@media (min-width:1271px){html[lang="en"] .hero-search{display:block}}
-
-/* Cutting mat */
-.mat{position:relative;border-radius:28px;background-color:var(--mat);color:var(--on-mat);padding:44px clamp(20px,3vw,32px) 28px;overflow:hidden;
+/* ---------- Home: 작업대 (매트 위 신작 카드 → 눈금자 통계 → 인쇄 시트 → 만드는 순서 → 번역작 → 함께하기) ---------- */
+.bench{position:relative;overflow-x:clip;color:var(--on-mat);background-color:var(--mat);
   background-image:linear-gradient(var(--mat-line-strong) 1px,transparent 1px),linear-gradient(90deg,var(--mat-line-strong) 1px,transparent 1px),linear-gradient(var(--mat-line) 1px,transparent 1px),linear-gradient(90deg,var(--mat-line) 1px,transparent 1px);
-  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:-1px -1px;
-  box-shadow:inset 0 0 0 1px rgb(255 255 255 / .06),0 30px 60px -30px rgb(var(--shadow) / .55)}
-.ruler{position:absolute;top:0;left:0;right:0;height:22px;display:flex;pointer-events:none;background-image:repeating-linear-gradient(90deg,var(--mat-line-strong) 0 1px,transparent 1px 24px);background-size:100% 7px;background-repeat:repeat-x}
-.ruler span{flex:0 0 120px;font-family:var(--f-display);font-size:10px;font-weight:600;color:var(--on-mat-soft);padding:6px 0 0 4px;opacity:.75}
-.mat-head{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px}
-.mat-head h2{font-size:clamp(1.1rem,1.6vw,1.3rem);font-weight:700;letter-spacing:-.02em}
-.mat-head h2 b{font-family:var(--f-display);color:var(--gold);margin-left:6px}
-.tally{display:flex;gap:8px;flex-wrap:wrap}
-.tally span{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:500;background:rgb(255 255 255 / .08);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .12)}
-.tally b{font-family:var(--f-display);font-weight:700;color:var(--gold)}
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;background-position:0 28px}
+.hero{padding-block:calc(28px + clamp(32px,4.4vw,60px)) clamp(40px,5vw,68px)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-weight:900;font-size:clamp(3.4rem,7vw,5.6rem);line-height:1.14;letter-spacing:-.04em;color:var(--on-mat)}
+.hero h1 .line{display:block}
+@media (min-width:768px){.hero h1 .line{white-space:nowrap}}
+.mark{background:linear-gradient(transparent 62%,var(--mark) 62%,var(--mark) 92%,transparent 92%)}
+/* 히어로의 강조는 매트에 올려 둔 종이 띠 */
+.hero .mark{display:inline-block;margin:.06em 0 0 -.04em;padding:0 .16em .05em;background:var(--gold);color:var(--on-gold);transform:rotate(-1.6deg);transform-origin:0 100%;box-shadow:0 2px 3px rgb(0 0 0 / .2),0 18px 26px -16px rgb(0 0 0 / .7)}
+.hero .sub{text-wrap:pretty;font-size:clamp(1.05rem,1.35vw,1.175rem);line-height:1.75;color:var(--on-mat);letter-spacing:-.01em}
+.hero-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero-act .cta{height:54px;padding:0 22px 0 24px;font-size:16px;gap:10px;box-shadow:0 14px 24px -14px rgb(0 0 0 / .7),inset 0 -2px 0 rgb(0 0 0 / .08)}
+.btn-mat{display:inline-flex;align-items:center;height:54px;padding:0 22px;border-radius:999px;border:1.5px solid rgb(243 238 220 / .5);color:var(--on-mat);font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;background:var(--mat);transition:border-color .2s,background .2s,transform .15s}
+.btn-mat:hover{border-color:var(--on-mat);background:color-mix(in srgb,var(--mat) 86%,#fff)}
+.btn-mat:active{transform:scale(.98)}
+/* 상단 메뉴에 검색창이 들어가지 않을 때만(959px 이하, 영문 한 줄 메뉴) 히어로에 표시 */
+.hero .hero-search{display:none;margin-top:14px}
+@media (max-width:959px){.hero .hero-search{display:block}}
+@media (min-width:1271px){html[lang="en"] .hero .hero-search{display:block}}
 
-.deal{position:relative;margin-top:24px;height:var(--deal-h,330px)}
-.ncard{position:absolute;top:12px;left:50%;width:var(--cw,210px);height:var(--ch,290px);border-radius:16px;background:var(--card);color:var(--card-ink);display:flex;flex-direction:column;padding:16px 16px 14px;
-  box-shadow:0 18px 30px -12px rgb(0 0 0 / .45),0 2px 6px rgb(0 0 0 / .18);
-  transform:translateX(calc(-50% + var(--x,0px))) translateY(var(--y,0px)) rotate(var(--r,0deg));
-  transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .3s;animation:deal .8s cubic-bezier(.16,1,.3,1) both;animation-delay:var(--d,0s)}
-.ncard:hover,.ncard:focus-visible{transform:translateX(calc(-50% + var(--x,0px))) translateY(-14px) rotate(0deg);z-index:9!important;box-shadow:0 28px 40px -14px rgb(0 0 0 / .55),0 2px 6px rgb(0 0 0 / .18)}
-@keyframes deal{from{transform:translateX(-50%) translateY(50px) rotate(0deg);opacity:0}}
-/* 넓은 화면은 겹치지 않게 3장만 펼치고 나머지는 아래 링크로, 폰은 옆으로 넘겨 보기 */
-@media (min-width:768px){.ncard.m-only{display:none}}
-.deal-more{position:relative;display:flex;width:fit-content;margin:4px 0 0 auto;padding:6px 2px;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--gold)}
+.deal-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:clamp(36px,4.4vw,60px)}
+.deal-head h2{font-size:clamp(1.15rem,1.7vw,1.4rem);font-weight:700;letter-spacing:-.025em}
+.deal-head h2 b{font-family:var(--f-display);color:var(--gold);margin-left:8px}
+.tally{display:flex;gap:14px;font-size:14px;color:var(--on-mat-soft)}
+.tally b{font-family:var(--f-display);font-weight:700;color:var(--on-mat)}
+.deal-more{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 2px;font-size:15px;font-weight:700;color:var(--gold)}
 .deal-more .ic{transition:transform .25s cubic-bezier(.16,1,.3,1)}
 .deal-more:hover .ic{transform:translateX(3px)}
-@media (max-width:767px){.deal-more{display:none}}
-.nc-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.new{font-family:var(--f-display);font-size:11px;font-weight:700;letter-spacing:.08em;padding:3px 8px;border-radius:999px;background:var(--gold);color:var(--on-gold)}
-.origin{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--surface-2);color:var(--brand)}
-.origin.tr{background:var(--tint-gold);color:var(--gold-deep)}
-.ncard h3{margin-top:2px;font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.ncard .by{margin-top:2px;font-size:13px;color:var(--card-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nchips{margin-top:auto;padding-top:14px;display:flex;flex-wrap:wrap;gap:6px}
-.nchip{display:inline-flex;align-items:center;gap:5px;max-width:100%;height:26px;padding:0 9px;border-radius:999px;background:var(--surface-2);font-size:12.5px;font-weight:500;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nchip .nt{overflow:hidden;text-overflow:ellipsis}
-.nchip .ic{flex:none;color:var(--brand-mid);font-size:13px}
-.spec div{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:8px;font-size:13px}
-.spec dt{color:var(--card-muted);white-space:nowrap}
-.spec dd{margin:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ncard.back{background:var(--brand);color:var(--on-brand);align-items:center;justify-content:center;text-align:center;gap:6px;
-  background-image:repeating-linear-gradient(45deg,rgb(255 255 255 / .06) 0 10px,transparent 10px 20px);outline:2px solid rgb(249 179 101 / .5);outline-offset:-10px}
-.ncard.back b{font-family:var(--f-display);font-size:44px;line-height:1;color:var(--gold)}
-.ncard.back span{font-size:14px;font-weight:700}
-.empty-slot{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:min(340px,100%);height:var(--ch,290px);border:2px dashed rgb(243 238 220 / .35);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px}
-.empty-slot .ic{font-size:28px;color:var(--gold)}
-.empty-slot p{font-weight:700;font-size:16px}
-.empty-slot small{font-size:13.5px;color:var(--on-mat-soft)}
+.deal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.6vw,20px);margin-top:20px;min-height:300px}
+.ncard{--r:-1.6deg;display:flex;flex-direction:column;min-width:0;padding:8px 8px 16px;border-radius:16px;background:var(--card);color:var(--card-ink);transform:rotate(var(--r));
+  box-shadow:0 0 0 1px var(--card-line),0 2px 5px rgb(0 0 0 / .2),0 22px 30px -16px rgb(0 0 0 / .65);transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+.ncard:nth-child(2){--r:1.1deg}.ncard:nth-child(3){--r:-.7deg}.ncard:nth-child(4){--r:1.7deg}
+.ncard:hover,.ncard:focus-visible{transform:translateY(-10px);box-shadow:0 0 0 1px var(--card-line),0 3px 6px rgb(0 0 0 / .2),0 34px 40px -18px rgb(0 0 0 / .75)}
+.ncard .cover{aspect-ratio:1/1}
+.ncard h3{margin:14px 8px 0;font-size:18px;font-weight:900;letter-spacing:-.03em;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ncard .by{margin:3px 8px 0;font-size:13.5px;color:var(--card-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ncard .play{display:flex;flex-wrap:wrap;gap:2px 12px;margin:auto 8px 0;padding-top:12px;font-size:13.5px;font-weight:500;color:var(--card-ink)}
+.ncard .play span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.ncard .play .ic{color:var(--brand-mid);font-size:14px}
+/* 비워 둔 마지막 칸: 창작자를 위한 자리 */
+.nslot{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-width:0;padding:20px 14px;border:2px dashed rgb(243 238 220 / .5);border-radius:16px;text-align:center;color:var(--on-mat);transition:border-color .2s,background .2s}
+.nslot:hover{border-color:var(--gold);background:rgb(249 179 101 / .1)}
+.nslot>.ic{font-size:28px;color:var(--gold)}
+.nslot b{display:inline-flex;align-items:center;gap:6px;font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--gold)}
+.nslot b .ic{transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.nslot:hover b .ic{transform:translateX(3px)}
+.empty-slot{grid-column:span 4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;border-radius:16px;background:color-mix(in srgb,var(--mat) 88%,#fff)}
+.empty-slot>.ic{font-size:28px;color:var(--gold)}
+.empty-slot p{font-weight:700;font-size:17px}
+.empty-slot small{font-size:14px;color:var(--on-mat-soft)}
 .empty-slot a{margin-top:6px;font-size:14px;font-weight:700;color:var(--gold);display:inline-flex;align-items:center;gap:6px}
+@media (prefers-reduced-motion:no-preference){
+  .ncard{animation:deal .9s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(.12s + var(--i,0) * .08s)}
+  @keyframes deal{from{transform:translate(calc(var(--i,0) * -70%),46px) rotate(-7deg);box-shadow:0 0 0 rgb(0 0 0 / 0)}}
+}
+@media (max-width:1100px){.deal{grid-template-columns:repeat(4,minmax(0,1fr))}.ncard:nth-child(4){display:none}.empty-slot{grid-column:span 3}}
+@media (max-width:1180px){.hero-top{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px}.hero-act .cta,.btn-mat{padding-inline:17px;font-size:15px}}
+@media (max-width:900px){.hero-top{grid-template-columns:1fr;align-items:start}}
+@media (max-width:767px){
+  .hero h1{font-size:min(11.6vw,5rem)}
+  .hero-act .cta,.btn-mat{flex:1 1 auto;justify-content:center;padding-inline:18px}
+  .deal-head{align-items:baseline}
+  .deal{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(228px,64vw);gap:14px;margin-inline:calc(-1 * clamp(16px,4vw,40px));padding:8px clamp(16px,4vw,40px) 28px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;scrollbar-width:none}
+  .deal::-webkit-scrollbar{display:none}
+  .ncard,.nslot{scroll-snap-align:start}
+  .ncard:nth-child(4){display:flex}
+  .hero{padding-bottom:20px}
+  .deal.is-empty{grid-auto-flow:row;grid-auto-columns:auto}
+  .deal.is-empty .empty-slot{grid-column:auto;min-height:220px}.deal.is-empty .nslot{min-height:150px}
+}
 
 /* review panel (시안 확인용) */
 .review{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:calc(100% - 32px);padding:8px 10px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:12.5px;box-shadow:0 10px 30px -10px rgb(0 0 0 / .4)}
@@ -230,23 +240,85 @@ html[lang="en"] .ab-mission h1{font-size:clamp(2rem,3.5vw,3.1rem)}
 .review button[aria-pressed="true"]{background:var(--gold);color:var(--on-gold)}
 .review .x{background:transparent}
 
-/* ---------- Stats band ---------- */
-.stats{padding-block:8px}
-.stats .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.stat{padding:28px 24px;display:flex;flex-direction:column;gap:4px;min-width:0}
-.stat + .stat{border-left:1px solid var(--line)}
-.stat .num{font-family:var(--f-display);font-weight:700;font-size:clamp(2.4rem,4vw,3.4rem);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.stat .num small{font-family:var(--f-body);font-size:.4em;font-weight:700;margin-left:4px;color:var(--ink-soft)}
-.stat:first-child .num{color:var(--brand-mid)}
-.stat .lbl{font-size:15px;font-weight:700;color:var(--ink-soft)}
-.stat .note{font-size:13px;color:var(--muted)}
+/* ---------- 눈금자 통계: 눈금 하나가 게임 하나 ---------- */
+.stats{padding-block:clamp(44px,5.5vw,76px) 0}
+.gauge-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px}
+.gauge-head .total{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.stats .num{font-family:var(--f-display);font-weight:700;font-size:clamp(3.6rem,7vw,5.4rem);line-height:.95;letter-spacing:-.035em;color:var(--brand-mid);font-variant-numeric:tabular-nums}
+.stats .num small{font-family:var(--f-body);font-size:.34em;font-weight:900;letter-spacing:0;margin-left:4px}
+.stats .lbl{font-size:clamp(1.1rem,1.8vw,1.4rem);font-weight:900;letter-spacing:-.03em}
+.gauge-head .note{font-size:14px;color:var(--muted)}
+.gauge{display:block;width:100%;height:74px;margin-top:20px;border-radius:4px;background:var(--card);box-shadow:0 0 0 1px var(--line-strong),0 16px 24px -18px rgb(var(--shadow) / .6)}
+.gauge text{font:600 12px var(--f-display);fill:var(--muted)}
+.gauge .kr{stroke:var(--brand-mid)}.gauge .tr{stroke:var(--gold-deep)}.gauge .tr-bg{fill:var(--tint-gold)}
+.gauge-key{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:16px;font-weight:700}
+.gauge-key p{display:flex;align-items:baseline;gap:8px}
+.gauge-key b{font-family:var(--f-display);font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums}
+.gauge-key .k1 b{color:var(--brand-mid)}.gauge-key .k2 b{color:var(--gold-deep)}
 
 /* ---------- Sections ---------- */
 .sec{padding-block:clamp(56px,8vw,104px) 0}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px}
 .h2{font-size:clamp(1.6rem,2.8vw,2.25rem);font-weight:900;letter-spacing:-.04em;line-height:1.25}
 .sec-head p{margin-top:8px;color:var(--muted);font-size:15.5px}
+#page-home .h2{font-size:clamp(1.9rem,4vw,3.1rem);line-height:1.2}
 
+/* 오늘의 랜덤 PnP: 재단선이 인쇄된 시트 한 장 */
+.sheet-sec{margin-top:clamp(56px,7vw,96px);padding-block:clamp(44px,6vw,84px);background:var(--surface-2)}
+.psheet{position:relative;isolation:isolate;padding:clamp(40px,4.6vw,60px) clamp(28px,4.4vw,56px) clamp(32px,4vw,52px);border-radius:4px;background:var(--card);box-shadow:0 1px 3px rgb(var(--shadow) / .16),0 34px 50px -34px rgb(var(--shadow) / .7)}
+.psheet::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:4px;background:color-mix(in srgb,var(--card) 90%,var(--brand-hi));transform:rotate(.9deg);box-shadow:0 20px 34px -26px rgb(var(--shadow) / .6)}
+.psheet::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:4px;background:var(--card)}
+.psheet-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:clamp(16px,2vw,24px)}
+.psheet-head p{margin-top:8px;color:var(--card-muted);font-size:15.5px}
+.cutgrid{--dv:repeating-linear-gradient(180deg,var(--line-strong) 0 8px,transparent 8px 14px);--dh:repeating-linear-gradient(90deg,var(--line-strong) 0 8px,transparent 8px 14px);position:relative;
+  background:var(--dh) 0 0/100% 2px no-repeat,var(--dv) 33.333% 0/2px 100% no-repeat,var(--dv) 66.666% 0/2px 100% no-repeat,var(--dh) 0 50%/100% 2px no-repeat,var(--dh) 0 100%/100% 2px no-repeat}
+.cutgrid .ggrid{gap:0;grid-auto-rows:1fr}
+.cutgrid .snip{position:absolute;left:-13px;top:50%;margin-top:-13px;width:26px;height:26px;padding:3px;background:var(--card);color:var(--brand-mid);z-index:1}
+.cutgrid .gc{margin:14px;border-color:transparent;background:var(--card);border-radius:14px;padding:8px 8px 0}
+.cutgrid .gc-body{padding-inline:0}
+.cutgrid .gc:not(.sk):hover,.cutgrid .gc:focus-visible{z-index:2;transform:translateY(-8px) rotate(-1.2deg);border-color:var(--card-line);box-shadow:0 2px 5px rgb(var(--shadow) / .18),0 30px 36px -20px rgb(var(--shadow) / .7)}
+#page-home .gc h3{font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.35}
+/* 표지가 없는 게임: 눌러 떼는 토큰 */
+#page-home .cover:not(.has-img)::after{inset:auto;width:min(58%,136px);aspect-ratio:1;border-radius:50%;border-width:2px}
+#page-home .cover:not(.has-img) .emo{display:grid;place-items:center;width:min(46%,108px);aspect-ratio:1;border-radius:50%;background:var(--card);font-size:clamp(28px,4vw,50px);filter:none;box-shadow:0 2px 4px rgb(0 0 0 / .2),0 10px 16px -8px rgb(0 0 0 / .45)}
+#page-home .cover:not(.has-img)>*{grid-area:1/1}
+#page-home .cover:not(.has-img)::after{position:static;grid-area:1/1}
+
+/* 해외 번역: 큰 표지 하나 + 큰 제목 목록 */
+#trHomeSec .sec-head{margin-bottom:clamp(28px,3.4vw,48px)}
+#page-home :is(#howTitle,#trTitle){font-size:clamp(2.35rem,6vw,4.6rem);line-height:1.12}
+.trlist{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-auto-rows:auto;column-gap:clamp(32px,5vw,72px);align-items:stretch}
+.trlist .trc{display:grid;grid-column:2;grid-template-columns:minmax(0,1fr) clamp(104px,10vw,132px);gap:0 24px;align-items:center;padding:16px 0;border:0;border-top:2px solid var(--ink);border-radius:0;background:none;box-shadow:none}
+.trlist .trc:last-child{border-bottom:2px solid var(--ink)}
+.trlist .trc:hover{transform:none;box-shadow:none}
+.trc .cover{order:2;aspect-ratio:1;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+.trc:hover .cover{transform:rotate(-4deg) scale(1.08);box-shadow:0 18px 24px -14px rgb(var(--shadow) / .8)}
+.trc .gc-body{padding:0;gap:0}
+#page-home .trc h3{font-size:clamp(1.5rem,2.5vw,2.05rem);letter-spacing:-.04em;line-height:1.2}
+.trc .orig{margin-top:3px;font-family:var(--f-display);font-size:16px;font-weight:600;line-height:1.35;color:var(--gold-deep);overflow-wrap:anywhere}
+#page-home .trc .by{margin-top:8px;white-space:normal;font-size:14px;color:var(--ink-soft)}
+.trc .play{margin-top:2px;font-size:14px;color:var(--muted)}
+.trlist .trc.lead{grid-column:1;grid-row:1/span 8;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:28px;padding:0;border:0}
+.trc.lead .cover{order:0;flex:1 1 auto;aspect-ratio:auto;min-height:clamp(300px,40vw,460px);border-radius:16px;transform:rotate(-1.6deg);box-shadow:0 2px 5px rgb(var(--shadow) / .2),0 34px 44px -26px rgb(var(--shadow) / .85)}
+.trc.lead:hover .cover{transform:rotate(0) scale(1.01)}
+.trc.lead .gc-body{flex:0 0 auto}
+#page-home .trc.lead h3{font-size:clamp(2.3rem,5.2vw,4.2rem);letter-spacing:-.05em;line-height:1.1}
+.trc.lead .orig{margin-top:8px;font-size:clamp(1.15rem,2vw,1.6rem)}
+#page-home .trc.lead .by{margin-top:14px;font-size:16px}
+.trc.lead .play{font-size:16px}
+.trlist .gc.sk{grid-column:auto}
+
+/* 함께하기: 매트에 테이프로 붙인 큰 종이 두 장 */
+.join{margin-top:clamp(80px,10vw,144px);margin-bottom:calc(-1 * clamp(72px,10vw,128px));padding-block:clamp(64px,8vw,116px) clamp(72px,9vw,132px)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)}
+.slip2{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:clamp(320px,33vw,460px);padding:clamp(44px,5vw,72px) clamp(28px,4.4vw,64px) clamp(32px,4vw,56px);border-radius:4px;background:var(--gold);color:var(--on-gold);box-shadow:0 2px 4px rgb(0 0 0 / .16),0 34px 48px -22px rgb(0 0 0 / .75);transform:rotate(-2.2deg)}
+.slip2 + .slip2{margin:56px 0 -32px -20px;background:var(--card);color:var(--card-ink);transform:rotate(1.8deg)}
+.slip2 p{margin:0 0 40px;font-size:clamp(1.75rem,3.3vw,2.75rem);font-weight:900;letter-spacing:-.045em;line-height:1.28;text-wrap:balance}
+.slip2 .btn-brand{margin-top:auto;height:60px;padding:0 30px;font-size:18px}
+.slip2:first-child .btn-brand{background:var(--on-gold);border-color:var(--on-gold);color:var(--gold)}
+.slip2:first-child .btn-brand:hover{background:color-mix(in srgb,var(--on-gold) 86%,#fff)}
+.slip2 .tape{z-index:1;width:112px;height:32px;top:-15px;background:rgb(243 238 220 / .72)}
+.slip2 + .slip2 .tape{background:rgb(249 179 101 / .85)}
 /* Game card (원래 구성) */
 .ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .gc{display:flex;flex-direction:column;border-radius:16px;background:var(--surface);border:1px solid var(--line);padding:10px 10px 0;transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .2s,box-shadow .25s;min-width:0}
@@ -269,16 +341,23 @@ html[lang="en"] .ab-mission h1{font-size:clamp(2rem,3.5vw,3.1rem)}
 .gc-stats{display:flex;gap:14px;margin-top:auto;padding-top:14px;font-size:13px;color:var(--muted);white-space:nowrap}
 .gc-stats b{font-family:Outfit,"Noto Sans KR",sans-serif;font-weight:600;color:var(--ink-soft)}
 
-/* How (재단선 단계) */
-.how{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:start}
-.how .lead{margin-top:10px;color:var(--muted);font-size:15.5px}
-.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
-.steps::before{content:"";position:absolute;top:27px;left:28px;right:28px;border-top:2px dashed var(--line-strong)}
-.steps li{position:relative;display:flex;flex-direction:column;gap:8px}
-.steps .dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--surface);border:1px solid var(--line);color:var(--brand-mid);position:relative}
-.steps h3{margin-top:8px;font-size:17px;font-weight:700;letter-spacing:-.02em}
-.steps p{font-size:14.5px;color:var(--muted);line-height:1.65}
-
+/* How: 화면을 가로지르는 색면 네 칸 (종이 → 인쇄 → 재단 → 매트 위 플레이) */
+.how .lead{margin-top:14px;color:var(--ink-soft);font-size:clamp(1.05rem,1.6vw,1.3rem)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:clamp(32px,4vw,56px) 0 0;padding:0}
+.steps li{--c-sheet:var(--card);--c-line:var(--line-strong);--c-cut:var(--brand-hi);--c-a:var(--brand);--c-b:var(--brand-hi);--c-pop:var(--gold);display:flex;flex-direction:column;justify-content:flex-end;min-width:0;padding:clamp(28px,3.4vw,52px) clamp(18px,2.4vw,40px) clamp(28px,3.2vw,48px);background:var(--surface-2);color:var(--ink)}
+.steps li:nth-child(2){background:var(--card)}
+.steps li:nth-child(3){--c-sheet:#FCFCF7;--c-line:#D9A05A;--c-cut:#476814;--c-a:#314D03;--c-b:#5F8426;--c-pop:#314D03;background:var(--gold);color:var(--on-gold)}
+.steps li:nth-child(4){--c-sheet:#FCFCF7;--c-line:#FCFCF7;--c-a:#86A84A;--c-b:#CBD8A8;color:var(--on-mat);background-color:var(--mat);background-image:linear-gradient(var(--mat-line-strong) 1px,transparent 1px),linear-gradient(90deg,var(--mat-line-strong) 1px,transparent 1px),linear-gradient(var(--mat-line) 1px,transparent 1px),linear-gradient(90deg,var(--mat-line) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.steps svg{display:block;width:100%;max-width:400px;aspect-ratio:1.12;height:auto;margin:0 auto auto;overflow:visible}
+.steps .p{fill:var(--c-sheet);stroke:var(--c-line);stroke-width:1.2}
+.steps .ln{fill:none;stroke:var(--c-line);stroke-width:2.4;stroke-linecap:round}
+.steps .cut{fill:none;stroke:var(--c-cut);stroke-width:1.5;stroke-dasharray:5 4}
+.steps .g{fill:var(--c-a)}.steps .g2{fill:var(--c-b)}.steps .y{fill:var(--c-pop)}.steps .w{fill:var(--c-sheet)}.steps .t{fill:rgb(49 77 3 / .16)}
+.steps .pip{fill:#314D03}
+.steps .st{stroke:var(--c-sheet);stroke-width:2}
+.steps .ar{fill:none;stroke:var(--on-gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.steps h3{margin-top:clamp(20px,2.4vw,36px);font-size:clamp(1.5rem,2.7vw,2.4rem);font-weight:900;letter-spacing:-.045em;line-height:1.2}
+.steps p{margin-top:8px;min-height:3.3em;font-size:16px;line-height:1.65;max-width:24ch}
 /* ---------- Page header (하위 페이지) ---------- */
 .phead{padding-block:clamp(40px,6vw,72px) clamp(24px,3vw,36px)}
 .phead h1,.trhead h1{font-size:clamp(2.1rem,4vw,3.2rem);font-weight:900;letter-spacing:-.045em;line-height:1.2}
@@ -728,31 +807,26 @@ footer{margin-top:clamp(72px,10vw,128px);border-top:1px solid var(--line);paddin
   .rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}
   @keyframes rise{from{opacity:0;transform:translateY(16px)}}
 }
-@media (prefers-reduced-motion:reduce){.ncard{animation:none;transition:none}.gc{transition:none}}
+@media (prefers-reduced-motion:reduce){.ncard,.gc,.trc .cover{transition:none}}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1100px){.arch .ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1023px){
-  .hero .wrap,.sub-hero,.trhead,.essay,.contact{grid-template-columns:1fr}
+  .sub-hero,.trhead,.essay,.contact{grid-template-columns:1fr}
   .trhead .big{justify-self:start;text-align:left}
   .mailbox{justify-content:flex-start}
-  .how{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trlist{grid-template-columns:1fr}.trlist .trc,.trlist .trc.lead{grid-column:1;grid-row:auto}.trlist .trc.lead{padding-bottom:36px}
+  .cutgrid{background:var(--dh) 0 0/100% 2px no-repeat,var(--dv) 50% 0/2px 100% no-repeat,var(--dh) 0 33.333%/100% 2px no-repeat,var(--dh) 0 66.666%/100% 2px no-repeat,var(--dh) 0 100%/100% 2px no-repeat}
+  .cutgrid .snip{top:33.333%}
   .ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
   .foot .about{grid-column:1/-1}
   .arch{grid-template-columns:1fr}
   .ffbtn{display:inline-flex!important}
 }
+@media (max-width:640px){.cutgrid{background:var(--dh) 0 0/100% 2px no-repeat,var(--dv) 50% 0/2px 100% no-repeat,var(--dh) 0 50%/100% 2px no-repeat,var(--dh) 0 100%/100% 2px no-repeat}.cutgrid .snip{top:50%}}
 @media (max-width:767px){
-  .deal{height:auto!important;display:grid;grid-auto-flow:column;grid-auto-columns:min(210px,66%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px}
-  .ncard{position:relative;left:auto;top:auto;width:auto;height:auto;min-height:220px;transform:none!important;animation:none;scroll-snap-align:start}
-  .deal.is-empty{display:block}
-  .empty-slot{position:relative;left:auto;top:auto;transform:none;width:100%;height:240px}
-  .ruler span:nth-child(n+4){display:none}
-  .stats .grid{grid-template-columns:1fr 1fr}
-  .stat{padding:22px 16px}
-  .stat:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}
-  .stat:nth-child(2){border-left:0}
   .sec-head{flex-direction:column;align-items:flex-start}
   .ggrid,.arch .ggrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .gc{padding:6px 6px 0}
@@ -767,10 +841,16 @@ footer{margin-top:clamp(72px,10vw,128px);border-top:1px solid var(--line);paddin
   .tags{margin-top:8px;gap:4px}
   .tag{height:24px;padding:0 8px;font-size:12px}
   .gc-stats{gap:10px;padding-top:10px;font-size:12px}
-  .steps{grid-template-columns:1fr;gap:24px}
-  .steps::before{top:28px;bottom:28px;left:27px;right:auto;border-top:0;border-left:2px dashed var(--line-strong)}
-  .steps li{flex-direction:row;align-items:flex-start;gap:16px}
-  .steps h3{margin-top:4px}
+  .steps{grid-template-columns:1fr}
+  .steps li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto 1fr;column-gap:20px;padding:28px clamp(16px,4vw,40px)}
+  .steps svg{grid-row:1/3;align-self:center;margin:0}.steps h3{margin-top:0;align-self:end;font-size:1.65rem}.steps p{min-height:0;font-size:15px}
+  .steps li:nth-child(even) svg{order:2;grid-column:2}.steps li:nth-child(even){grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.steps li:nth-child(even) :is(h3,p){grid-column:1}
+  .join .wrap{grid-template-columns:1fr}.slip2{min-height:0;transform:rotate(-1.4deg)}.slip2 + .slip2{margin:28px 0 0;transform:rotate(1.2deg)}.slip2 .btn-brand{height:54px;font-size:16px}
+  .psheet{padding:40px 12px 44px;margin-inline:-6px}.psheet-head{flex-direction:column;align-items:flex-start;padding-inline:12px}
+  .cutgrid .gc{margin:7px 5px;padding:4px 4px 0}#page-home .gc h3{font-size:16px}
+  .trlist .trc{grid-template-columns:minmax(0,1fr) 104px;gap:0 16px;padding:14px 0}
+  .trlist .trc.lead{gap:22px}.trc.lead .cover{flex:none;min-height:0;aspect-ratio:1}
+  #page-home .trc h3{font-size:1.4rem}
   .rules{grid-template-columns:1fr}
   .slip:nth-child(2){transform:rotate(.8deg)}
   .foot{grid-template-columns:1fr 1fr}
@@ -818,63 +898,78 @@ footer{margin-top:clamp(72px,10vw,128px);border-top:1px solid var(--line);paddin
 <main>
 <!-- ================= HOME ================= -->
 <div id="page-home" data-page>
-  <section class="hero">
+  <section class="hero bench">
+    <div class="rule-x" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span><span>35</span><span>40</span><span>45</span><span>50</span><span>55</span><span>60</span><span>65</span><span>70</span><span>75</span><span>80</span><span>85</span><span>90</span><span>95</span><span>100</span><span>105</span></div>
     <div class="wrap">
-      <div>
+      <div class="hero-top">
         <h1>
-          <span class="line rise">당신의 보드게임을</span>
-          <span class="line rise d1"><span class="mark">탐색하세요</span></span>
+          <span class="line">당신의 보드게임을</span>
+          <span class="line"><span class="mark">탐색하세요</span></span>
         </h1>
-        <p class="sub rise d2">한국어로 된 PnP 게임을 한 곳에서<br>찾고, 인쇄하고, 플레이하세요.</p>
-        <a class="cta rise d3" href="#/archive">게임 둘러보기<i data-lucide="arrow-right" class="ic"></i></a>
-        <form class="arch-search hero-search rise d3" role="search" id="heroSearch">
-          <label class="sr" for="hq">게임 검색</label>
-          <i data-lucide="search" class="ic"></i>
-          <input class="field" id="hq" type="search" enterkeyhint="search" placeholder="게임 이름, 작가로 검색">
-        </form>
-      </div>
-      <div class="mat" aria-labelledby="newTitle">
-        <div class="ruler" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div>
-        <div class="mat-head">
-          <h2 id="newTitle">최근 일주일 동안 새로 들어온 게임<b id="newCount"></b></h2>
-          <div class="tally" id="tally" data-dyn></div>
+        <div>
+          <p class="sub">한국어로 된 PnP 게임을 한 곳에서<br>찾고, 인쇄하고, 플레이하세요.</p>
+          <div class="hero-act">
+            <a class="cta" href="#/archive">게임 둘러보기<i data-lucide="arrow-right" class="ic"></i></a>
+            <a class="btn-mat" href="/discord" target="_blank" rel="noopener" data-discord="home-hero">디스코드 참여하기</a>
+          </div>
+          <form class="arch-search hero-search" role="search" id="heroSearch">
+            <label class="sr" for="hq">게임 검색</label>
+            <i data-lucide="search" class="ic"></i>
+            <input class="field" id="hq" type="search" enterkeyhint="search" placeholder="게임 이름, 작가로 검색">
+          </form>
         </div>
-        <div class="deal" id="deal" data-dyn></div>
+      </div>
+      <div class="deal-head">
+        <h2 id="newTitle">최근 일주일 동안 새로 들어온 게임<b id="newCount"></b></h2>
+        <div class="tally" id="tally" data-dyn></div>
         <a class="deal-more" id="dealMore" href="#/archive" data-dyn hidden></a>
       </div>
+      <div class="deal" id="deal" data-dyn></div>
     </div>
   </section>
 
   <section class="stats" aria-label="아카이브 현황">
     <div class="wrap">
-      <div class="grid">
-        <div class="stat"><span class="num"><span id="statTotal">–</span><small>개</small></span><span class="lbl">아카이브에 있는 게임</span><span class="note" id="statAsOf" data-dyn></span></div>
-        <div class="stat"><span class="num" id="statKr">–</span><span class="lbl">국내 창작</span></div>
-        <div class="stat"><span class="num" id="statTr">–</span><span class="lbl">해외 번역</span></div>
+      <div class="gauge-head">
+        <p class="total"><span class="num"><span id="statTotal">–</span><small>개</small></span><span class="lbl">아카이브에 있는 게임</span></p>
+        <p class="note" id="statAsOf" data-dyn></p>
+      </div>
+      <svg class="gauge" id="gauge" aria-hidden="true" data-dyn></svg>
+      <div class="gauge-key">
+        <p class="k1"><span>국내 창작</span><b id="statKr">–</b></p>
+        <p class="k2"><span>해외 번역</span><b id="statTr">–</b></p>
       </div>
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="rndTitle">
+  <section class="sheet-sec" aria-labelledby="rndTitle">
     <div class="wrap">
-      <div class="sec-head">
-        <div><h2 class="h2" id="rndTitle">오늘의 랜덤 PnP</h2><p>매일 아침 8시(한국시간)에 새로운 조합으로 바뀝니다.</p></div>
-        <a class="more" href="#/archive">전체 보기<i data-lucide="arrow-right" class="ic"></i></a>
+      <div class="psheet"><span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+        <div class="psheet-head">
+          <div><h2 class="h2" id="rndTitle">오늘의 랜덤 PnP</h2><p>매일 아침 8시(한국시간)에 새로운 조합으로 바뀝니다.</p></div>
+          <a class="more" href="#/archive">전체 보기<i data-lucide="arrow-right" class="ic"></i></a>
+        </div>
+        <div class="cutgrid"><i data-lucide="scissors" class="snip"></i><div class="ggrid" id="rndGrid" data-dyn></div></div>
       </div>
-      <div class="ggrid" id="rndGrid" data-dyn></div>
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="howTitle">
-    <div class="wrap how">
-      <div><h2 class="h2" id="howTitle">프린트에서 플레이까지</h2><p class="lead">가정용 프린터와 가위면 충분해요.</p></div>
+  <section class="sec how" aria-labelledby="howTitle">
+    <div class="wrap"><h2 class="h2" id="howTitle">프린트에서 플레이까지</h2><p class="lead">가정용 프린터와 가위면 충분해요.</p></div>
       <ol class="steps">
-        <li><span class="dot"><i data-lucide="download" class="ic"></i></span><div><h3>다운로드</h3><p>원하는 게임의 규칙서와 구성물 시트를 내려받아요.</p></div></li>
-        <li><span class="dot"><i data-lucide="printer" class="ic"></i></span><div><h3>인쇄</h3><p>집에 있는 프린터로 출력해요.</p></div></li>
-        <li><span class="dot"><i data-lucide="scissors" class="ic"></i></span><div><h3>제작</h3><p>가위, 칼, 풀로 카드와 말을 만들어요.</p></div></li>
-        <li><span class="dot"><i data-lucide="dices" class="ic"></i></span><div><h3>플레이 &amp; 공유</h3><p>즐긴 뒤 커뮤니티에 후기와 피드백을 남겨요.</p></div></li>
+        <li>
+          <svg viewBox="44 6 178 159" aria-hidden="true"><g transform="rotate(-7 90 80)"><rect class="p" x="48" y="22" width="84" height="116" rx="3"/><path class="ln" d="M62 44h40M62 60h56M62 74h56M62 88h48M62 102h56"/></g><g transform="rotate(5 142 82)"><rect class="p" x="98" y="20" width="88" height="122" rx="3"/><path class="cut" d="M110 32h64v98h-64zM131.3 32v98M152.6 32v98M110 64.6h64M110 97.3h64"/></g><circle class="y" cx="186" cy="116" r="27"/><path class="ar" d="M186 103v25M175 118l11 11 11-11"/></svg>
+          <h3>다운로드</h3><p>원하는 게임의 규칙서와 구성물 시트를 내려받아요.</p></li>
+        <li>
+          <svg viewBox="34 4 172 154" aria-hidden="true"><rect class="p" x="76" y="14" width="88" height="50" rx="3"/><rect class="g" x="42" y="46" width="156" height="62" rx="12"/><rect class="g2" x="42" y="84" width="156" height="24" rx="8"/><circle class="y" cx="180" cy="65" r="5"/><rect class="p" x="70" y="90" width="100" height="62" rx="3"/><path class="cut" d="M82 98h76v46h-76zM107.3 98v46M132.6 98v46M82 121h76"/></svg>
+          <h3>인쇄</h3><p>집에 있는 프린터로 출력해요.</p></li>
+        <li>
+          <svg viewBox="30 4 178 159" aria-hidden="true"><g transform="rotate(-3 100 80)"><rect class="p" x="38" y="16" width="118" height="128" rx="3"/><path class="cut" d="M52 30h90v100H52zM82 30v100M112 30v100M52 80h90"/><rect class="t" x="113" y="31" width="28" height="48"/></g><g transform="rotate(13 174 66)"><rect class="y" x="154" y="36" width="42" height="62" rx="5"/><circle class="w" cx="175" cy="67" r="10"/></g><g transform="rotate(38 150 118)"><rect class="g" x="142" y="112" width="15" height="52" rx="6"/><path class="g2" d="M143.500 112h12l-1-13-8-7z"/></g></svg>
+          <h3>제작</h3><p>가위, 칼, 풀로 카드와 말을 만들어요.</p></li>
+        <li>
+          <svg viewBox="18 -2 206 176" aria-hidden="true"><g transform="translate(16 0)"><g transform="rotate(-16 92 140)"><rect class="g2 st" x="52" y="34" width="62" height="90" rx="8"/></g><rect class="g st" x="68" y="28" width="62" height="90" rx="8"/><g transform="rotate(16 104 140)"><rect class="y st" x="84" y="30" width="62" height="90" rx="8"/><circle class="w" cx="115" cy="75" r="15"/></g></g><g transform="translate(14 2) rotate(-9 186 122)"><rect class="p" x="164" y="100" width="42" height="42" rx="9"/><g class="pip"><circle cx="175" cy="111" r="3.600"/><circle cx="195" cy="111" r="3.600"/><circle cx="185" cy="121" r="3.600"/><circle cx="175" cy="131" r="3.600"/><circle cx="195" cy="131" r="3.600"/></g></g><path class="w" d="M22 148c0-13 8-15 9-27a11 11 0 1 1 10 0c1 12 9 14 9 27z"/></svg>
+          <h3>플레이 &amp; 공유</h3><p>즐긴 뒤 커뮤니티에 후기와 피드백을 남겨요.</p></li>
       </ol>
-    </div>
   </section>
 
   <section class="sec" aria-labelledby="trTitle" id="trHomeSec">
@@ -883,7 +978,20 @@ footer{margin-top:clamp(72px,10vw,128px);border-top:1px solid var(--line);paddin
         <div><h2 class="h2" id="trTitle">해외에서 건너온 번역 PnP</h2><p>원저작자 허가를 받아 직접 한국어로 옮긴 게임들이에요.</p></div>
         <a class="more" href="#/translated">전체 보기<i data-lucide="arrow-right" class="ic"></i></a>
       </div>
-      <div class="ggrid" id="trGrid" data-dyn></div>
+      <div class="trlist" id="trGrid" data-dyn></div>
+    </div>
+  </section>
+
+  <section class="join bench">
+    <div class="wrap">
+      <div class="slip2"><span class="tape l"></span><span class="tape r"></span>
+        <p>규칙만 완성되면 실물 제작 없이도 발표하고 피드백을 받을 수 있어요.</p>
+        <a class="btn-brand" href="#/submit">게임 등록하기</a>
+      </div>
+      <div class="slip2"><span class="tape l"></span><span class="tape r"></span>
+        <p>디스코드에서는 창작자, 플레이어들과 편하게 이야기할 수 있어요.</p>
+        <a class="btn-brand" href="/discord" target="_blank" rel="noopener" data-discord="home-join"><i data-lucide="message-circle" class="ic"></i>디스코드 참여하기</a>
+      </div>
     </div>
   </section>
 </div>
@@ -1161,6 +1269,7 @@ const EN = {
   "제작":"Craft", "가위, 칼, 풀로 카드와 말을 만들어요.":"Cut and glue your cards and pieces.",
   "플레이 & 공유":"Play & share", "즐긴 뒤 커뮤니티에 후기와 피드백을 남겨요.":"Then leave a review and feedback for the community.",
   "해외에서 건너온 번역 PnP":"Translated from around the world", "원저작자 허가를 받아 직접 한국어로 옮긴 게임들이에요.":"Games we translated into Korean with the original designers’ permission.",
+  "디스코드에서는 창작자, 플레이어들과 편하게 이야기할 수 있어요.":"On Discord, you can chat freely with creators and players.",
   "시안 확인용 · 신작 개수":"Preview only · new game count", "시안 확인용 신작 개수":"Preview: new game count",
   // archive / translated
   "한국어 PnP 게임을 검색하고 발견해 보세요.":"Search and discover Korean-language PnP games.",
@@ -1426,7 +1535,7 @@ function trackPageview(){
   if (typeof gtag !== "function" || !window.GA_MEASUREMENT_ID) return;
   gtag("event", "page_view", { page_title: document.title, page_location: location.href, page_path: location.pathname + location.hash, language: LANG });
 }
-// 디스코드 링크 클릭: link_location = about / footer
+// 디스코드 링크 클릭: link_location = home-hero / home-join / about / footer
 document.addEventListener("click", e => {
   const d = e.target && e.target.closest ? e.target.closest("a[data-discord]") : null;
   if (!d || typeof gtag !== "function" || !window.GA_MEASUREMENT_ID) return;
@@ -1448,7 +1557,7 @@ function adapt(r){
     id: r.id, slug: r.slug || "", t: r.ko || "", en: r.en || "", a: r.author || "", tl: r.translator || "", p: r.price || "무료",
     tr: r.origin === TRANSLATED_ORIGIN, pl: r.players || "", plMin: r.playersMin, plMax: r.playersMax ?? r.playersMin,
     tm: r.playtime || "", age: r.age ? [r.age] : [], th: r.theme || [], me: r.mech || [], lg: r.lang || [], cp: r.components || [],
-    e: r.icon || "🎲", thumb: r.thumb || "", createdAt: r.createdAt || "", publishedAt: r.publishedAt || "", year: r.year || 0, lk: Number(r.likes) || 0, vw: Number(r.views) || 0
+    e: r.icon || "🎲", thumb: r.thumb || "", big: r.thumbLarge || "", createdAt: r.createdAt || "", publishedAt: r.publishedAt || "", year: r.year || 0, lk: Number(r.likes) || 0, vw: Number(r.views) || 0
   };
 }
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1474,16 +1583,24 @@ function byLine(g){
   return `<p class="by" title="${esc(full)}"><span class="author">${esc(g.a)}</span>${tl}</p>`;
 }
 // game-card / author 클래스는 운영 도구(데일리 소개 스킬)가 홈에서 카드를 읽을 때 쓰므로 유지
-function gameCard(g){
+function coverHtml(g){
   const [c1,c2,ci] = COVERS[hash(g.id || g.t) % COVERS.length];
   const img = safeUrl(g.thumb);
-  const cover = img ? "" : `<span class="emo" aria-hidden="true">${esc(g.e)}</span>`;
   const coverStyle = img ? `;background:center/cover no-repeat url(&quot;${esc(img)}&quot;)` : "";
+  return `<div class="cover${img?" has-img":""}" style="--c1:${c1};--c2:${c2};--ci:${ci}${coverStyle}">${img ? "" : `<span class="emo" aria-hidden="true">${esc(g.e)}</span>`}</div>`;
+}
+function gameCard(g){
   const tags = [g.tr ? `<span class="tag tr">${ic("globe")}${T("해외 번역")}</span>` : "", g.pl ? `<span class="tag">${esc(TG(g.pl))}</span>` : "", g.tm ? `<span class="tag">${esc(TG(g.tm))}</span>` : ""].join("");
   return `<a class="gc game-card" href="${esc(href(g))}">
-    <div class="cover${img?" has-img":""}" style="--c1:${c1};--c2:${c2};--ci:${ci}${coverStyle}">${cover}</div>
+    ${coverHtml(g)}
     <div class="gc-body"><div class="gc-top"><h3>${esc(TT(g))}</h3><span class="price">${esc(TG(g.p))}</span></div>
     ${byLine(g)}${tags ? `<div class="tags">${tags}</div>` : ""}${statsLine(g)}</div></a>`;
+}
+// 홈 '해외에서 건너온 번역 PnP' 목록: 한국어 제목 아래 원제, 원작자와 번역자를 모두 보여 줌
+function trCard(g, i){
+  const orig = LANG === "en" ? g.t : g.en, play = [g.pl, g.tm].filter(Boolean).map(v => esc(TG(v))).join(" · ");
+  return `<a class="gc game-card trc${i ? "" : " lead"}" href="${esc(href(g))}">${coverHtml(i ? g : { ...g, thumb: g.big || g.thumb })}
+    <div class="gc-body"><h3>${esc(TT(g))}</h3>${orig && orig !== TT(g) ? `<p class="orig">${esc(orig)}</p>` : ""}${byLine(g)}${play ? `<p class="play">${play}</p>` : ""}</div></a>`;
 }
 // 카드 아래 "조회 N · 좋아요 N" (games.json 값 — 최대 1시간 늦을 수 있음). 등록 미리보기처럼 slug가 없는 카드는 숨김
 const NUM = n => new Intl.NumberFormat(LANG === "en" ? "en-US" : "ko-KR").format(n || 0);
@@ -1500,7 +1617,9 @@ function renderHomeGrids(){
   if (LOAD_ERROR){ rnd.innerHTML = `<p class="load-err">${L.loadErr()}</p>`; trg.innerHTML = ""; return; }
   rnd.innerHTML = seededPick(GAMES, todaySeed(), pickCount()).map(gameCard).join("");
   document.getElementById("trHomeSec").hidden = !TR.length;
-  trg.innerHTML = TR.slice(0, pickCount()).map(gameCard).join("");
+  // 매트 위 신작 카드에 이미 나온 게임은 건너뜀(남는 번역작이 모자라면 그대로 보여 줌)
+  const onMat = newThisWeek().slice(0, 4), rest = TR.filter(g => !onMat.includes(g)), n = pickCount();
+  trg.innerHTML = (rest.length >= n ? rest : TR).slice(0, n).map(trCard).join("");
   icons();
 }
 let lastPickCount = pickCount(), resizeTimer = null;
@@ -1518,11 +1637,11 @@ function newThisWeek(){
   const since = Date.now() - NEW_DAYS * 864e5;
   return GAMES.filter(g => publishedTime(g) >= since).sort((a, b) => publishedTime(b) - publishedTime(a));
 }
-function ncard(g, mOnly){
-  const chips = [["users", g.pl], ["clock", g.tm], ["shapes", g.th[0]], ["puzzle", g.me[0]]].filter(r => r[1]);
-  return `<a class="ncard${mOnly ? " m-only" : ""}" href="${esc(href(g))}">
-    <h3>${esc(TT(g))}</h3>${byLine(g)}
-    <div class="nchips">${chips.map(([i,v])=>`<span class="nchip">${ic(i)}<span class="nt">${esc(TG(v))}</span></span>`).join("")}</div></a>`;
+function ncard(g, i){
+  const play = [["users", g.pl], ["clock", g.tm]].filter(r => r[1]);
+  return `<a class="ncard" style="--i:${i}" href="${esc(href(g))}">
+    ${coverHtml(g)}<h3>${esc(TT(g))}</h3>${byLine(g)}
+    ${play.length ? `<p class="play">${play.map(([n, v]) => `<span>${ic(n)}${esc(TG(v))}</span>`).join("")}</p>` : ""}</a>`;
 }
 function renderDeal(){
   const deal = document.getElementById("deal"), more = document.getElementById("dealMore");
@@ -1532,41 +1651,29 @@ function renderDeal(){
   document.getElementById("newCount").textContent = list.length;
   document.getElementById("tally").innerHTML = list.length ? `<span>${T("국내 창작")} <b>${kr}</b></span><span>${T("해외 번역")} <b>${tr}</b></span>` : "";
   deal.classList.toggle("is-empty", !list.length);
-  const WIDE = 3; // 넓은 화면에서 제목이 가려지지 않게 펼치는 장수
-  more.hidden = list.length <= WIDE;
+  const MAX = 4; // 매트에 펼치는 장수(1100px 이하에서는 CSS가 3장만 보임). 마지막 칸은 창작자 자리
+  more.hidden = list.length < MAX;
   more.innerHTML = L.allNew() + ic("arrow-right");
-  if (!list.length){
-    deal.innerHTML = `<div class="empty-slot">${ic("scissors")}<p>${L.emptyT()}</p><small>${L.emptyS()}</small><a href="#/archive">${L.emptyA()}${ic("arrow-right")}</a></div>`;
-  } else {
-    const MAX = 4, shown = list.length > MAX + 1 ? list.slice(0, MAX) : list;
-    const rest = list.length - shown.length;
-    deal.innerHTML = shown.map((g, i) => ncard(g, i >= WIDE)).join("") + (rest ? `<a class="ncard back m-only" href="#/archive"><b>+${rest}</b><span>${L.allNew()}</span></a>` : "");
+  const slot = `<a class="nslot" href="#/submit">${ic("scissors")}<b>${T("게임 등록하기")}${ic("arrow-right")}</b></a>`;
+  deal.innerHTML = (list.length ? list.slice(0, MAX).map(ncard).join("")
+    : `<div class="empty-slot">${ic("scissors")}<p>${L.emptyT()}</p><small>${L.emptyS()}</small><a href="#/archive">${L.emptyA()}${ic("arrow-right")}</a></div>`) + slot;
+  icons();
+}
+
+/* ---------- 눈금자 통계: 앞쪽은 국내 창작, 뒤쪽은 해외 번역. 좁은 화면은 눈금 하나가 게임 5개 ---------- */
+function drawGauge(){
+  const svg = document.getElementById("gauge"), W = svg.clientWidth, n = GAMES.length;
+  if (!W || !n) return;
+  const step = W / n, unit = step >= 3 ? 1 : 5, kr = n - TR.length, x = i => Math.round(i * step) + .5;
+  let a = "", b = "", nums = "";
+  for (let i = unit; i < n; i += unit){
+    const h = i % 50 === 0 ? 38 : i % 10 === 0 ? 26 : 15;
+    if (i <= kr) a += `M${x(i)} 0v${h}`; else b += `M${x(i)} 0v${h}`;
+    if (i % 50 === 0 && x(i) < W - 24) nums += `<text x="${x(i)}" y="58" text-anchor="middle">${i}</text>`;
   }
-  layoutDeal(); icons();
+  svg.innerHTML = `<rect class="tr-bg" x="${x(kr)}" width="${Math.max(0, W - x(kr))}" height="74"/><path class="kr" d="${a}"/><path class="tr" d="${b}"/>${nums}`;
 }
-function layoutDeal(){
-  const deal = document.getElementById("deal");
-  const cards = [...deal.querySelectorAll(".ncard:not(.m-only)")];
-  if (matchMedia("(max-width:767px)").matches) { deal.style.removeProperty("--deal-h"); return; }
-  if (!cards.length) { deal.style.setProperty("--ch", "260px"); deal.style.setProperty("--deal-h", "290px"); return; }
-  const W = deal.clientWidth, k = cards.length;
-  const gap = 14;
-  const cw = Math.round(k <= 3 ? Math.min(210, (W - gap * 2) / 3) : Math.min(196, W / 2.9)), ch = Math.round(Math.max(cw * 1.3, 250));
-  const step = k > 1 ? (k <= 3 ? cw + gap : (W - cw) / (k - 1)) : 0;
-  const rot = k <= 3 ? 3 : 4;
-  const maxO = (k - 1) / 2;
-  cards.forEach((c, i) => {
-    const o = i - maxO;
-    c.style.setProperty("--x", (o * step) + "px");
-    c.style.setProperty("--y", (Math.abs(o) ** 1.6 * 9) + "px");
-    c.style.setProperty("--r", (k === 1 ? -2 : o * rot) + "deg");
-    c.style.setProperty("--d", (0.2 + i * 0.1) + "s");
-    c.style.zIndex = i + 1;
-  });
-  deal.style.setProperty("--cw", cw + "px"); deal.style.setProperty("--ch", ch + "px");
-  deal.style.setProperty("--deal-h", Math.round(ch + 12 + maxO ** 1.6 * 9 + 20) + "px");
-}
-new ResizeObserver(() => layoutDeal()).observe(document.getElementById("deal"));
+new ResizeObserver(drawGauge).observe(document.getElementById("gauge"));
 
 /* ---------- 숫자(통계 밴드·번역 수·푸터 동기화 줄) ---------- */
 function renderCounts(){
@@ -1576,6 +1683,7 @@ function renderCounts(){
   document.getElementById("statKr").textContent = kr;
   document.getElementById("statTr").textContent = trn;
   document.getElementById("trCount").textContent = trn;
+  drawGauge();
   const d = META.generatedAt ? new Date(META.generatedAt) : null;
   document.getElementById("statAsOf").textContent = d ? L.asOf(d) : "";
   document.getElementById("syncNote").textContent = d ? L.sync(d, total, kr, trn) : "";
@@ -1812,7 +1920,7 @@ function route(){
   document.querySelectorAll("[data-page]").forEach(p => p.hidden = p.id !== "page-" + page);
   document.querySelectorAll(".links a, .nav-right .btn-brand, .mobile-menu a").forEach(a => { if (a.getAttribute("href") === "#/" + page) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   document.getElementById("mobileMenu").hidden = true; document.getElementById("menuBtn").setAttribute("aria-expanded","false");
-  if (page === "home") layoutDeal();
+  if (page === "home") drawGauge();
   if (page === "my") renderMy();
   if (page === "settings") renderSettingsPage();
   if (archiveB) archiveB.close(); if (trB) trB.close(); if (myB) myB.close();
