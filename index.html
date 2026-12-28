@@ -801,6 +801,7 @@ details.fmore .inner{display:grid;gap:20px;margin-top:16px}
 .my-empty{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:28px;border-radius:20px;background:var(--surface);border:1px dashed var(--line-strong);color:var(--ink-soft)}
 .my-empty b{color:var(--ink);font-size:1.1rem}
 .load-err{grid-column:1/-1;padding:28px;border-radius:16px;background:var(--surface);color:var(--ink-soft)}
+.load-err .btn-brand{height:44px;margin-top:16px}
 a.mail{color:inherit;text-decoration:none}
 
 /* About */
@@ -911,7 +912,7 @@ footer{margin-top:clamp(72px,10vw,128px);border-top:1px solid var(--line);paddin
       <a class="btn-insta" href="https://www.instagram.com/pnp_archive_korea/" target="_blank" rel="noopener" data-insta="nav"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg><span>인스타그램</span></a>
       <span data-acct hidden></span>
       <a class="btn-brand" href="#/submit">게임 등록하기</a>
-      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기"><i data-lucide="menu" class="ic"></i></button>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴"><i data-lucide="menu" class="ic"></i></button>
     </div>
   </div>
   <div class="wrap mobile-menu" id="mobileMenu" hidden>
@@ -952,7 +953,7 @@ footer{margin-top:clamp(72px,10vw,128px);border-top:1px solid var(--line);paddin
       <div class="deal-head">
         <h2 id="newTitle">최근 일주일 동안 새로 들어온 게임<b id="newCount"></b></h2>
         <div class="tally" id="tally" data-dyn></div>
-        <a class="deal-more" id="dealMore" href="#/archive" data-dyn hidden></a>
+        <a class="deal-more" id="dealMore" href="#/archive?new=1" data-dyn hidden></a>
       </div>
       <div class="deal-row">
         <div class="deal" id="deal" data-dyn></div>
@@ -1288,7 +1289,7 @@ const EN = {
   "홈":"Home", "전체 게임 목록":"All Games (List)", "게임 아카이브":"Game Archive", "해외 번역 PnP":"Translated PnP", "게임 등록하기":"Submit a Game", "소개 · 문의":"About · Contact",
   "좋아요 많은 순":"Most liked", "조회 많은 순":"Most viewed", "좋아요":"Likes", "조회":"Views", "내 즐겨찾기":"My favorites", "게임 상세 페이지에서 하트를 누른 게임이 여기에 모여요.":"Games you heart on their detail pages show up here.", "개인정보처리방침":"Privacy policy",
   "게임 검색":"Search games", "디스코드":"Discord", "디스코드 참여하기":"Join our Discord", "인스타그램":"Instagram",
-  "주요 메뉴":"Main menu", "메뉴 열기":"Open menu",
+  "주요 메뉴":"Main menu", "메뉴":"Menu",
   // home
   "당신의 보드게임을":"Find your next", "탐색하세요":"board game",
   "한국어로 된 PnP 게임을 한 곳에서":"Korean print-and-play games, all in one place.", "찾고, 인쇄하고, 플레이하세요.":"Find them, print them, play them.",
@@ -1468,6 +1469,7 @@ const L = {
   emptyS: () => LANG === "en" ? "New games will be laid out here as cards once they’re added." : "새 게임이 등록되면 여기에 카드로 놓여요.",
   emptyA: () => LANG === "en" ? "See recently added games" : "최근 등록된 게임 보기",
   allNew: () => LANG === "en" ? "See all new games" : "신작 모두 보기",
+  fresh: () => LANG === "en" ? "Past 7 days" : "최근 일주일",
   pvT: () => LANG === "en" ? "Game title" : "게임 이름",
   pvA: () => LANG === "en" ? "Designer" : "작가 이름",
   pvDefault: () => LANG === "en" ? "My First PnP" : "나의 첫 PnP",
@@ -1567,7 +1569,7 @@ const pickCount = () => window.innerWidth <= MOBILE_BREAKPOINT ? RANDOM_PICK_COU
    ══════════════════════════════════════════════ */
 function trackPageview(){
   if (typeof gtag !== "function" || !window.GA_MEASUREMENT_ID) return;
-  gtag("event", "page_view", { page_title: document.title, page_location: location.href, page_path: location.pathname + location.hash, language: LANG });
+  gtag("event", "page_view", { page_title: document.title, page_location: location.href.replace(/(#[^?]*)\?.*$/, "$1"), page_path: location.pathname + location.hash.split("?")[0], language: LANG }); // 주소에 적힌 검색어·필터는 보내지 않음
 }
 // 디스코드 링크 클릭: link_location = home-hero / home-join / about / footer
 document.addEventListener("click", e => {
@@ -1645,6 +1647,8 @@ function statsLine(g){
 }
 const skeletons = n => Array.from({length:n}, () => `<div class="gc sk" aria-hidden="true"><div class="cover"></div><div class="gc-body"><i></i><i></i></div></div>`).join("");
 
+const loadErrHtml = () => `<div class="load-err" role="alert"><p>${L.loadErr()}</p><button type="button" class="btn-brand" data-retry>${L.retry()}</button></div>`;
+
 /* ---------- Home ---------- */
 function renderHomeGrids(){
   const rnd = document.getElementById("rndGrid"), trg = document.getElementById("trGrid");
@@ -1669,9 +1673,9 @@ window.addEventListener("resize", () => {
    지금 시각에서 7×24시간 안에 게시된 게임을 최신 게시순으로 보여 준다.
    publishedAt이 없는 예전 games.json이면 등록일(createdAt)로 대신한다. */
 const publishedTime = g => Date.parse(g.publishedAt || g.createdAt || "");
+const isFresh = g => publishedTime(g) >= Date.now() - NEW_DAYS * 864e5;
 function newThisWeek(){
-  const since = Date.now() - NEW_DAYS * 864e5;
-  return GAMES.filter(g => publishedTime(g) >= since).sort((a, b) => publishedTime(b) - publishedTime(a));
+  return GAMES.filter(isFresh).sort((a, b) => publishedTime(b) - publishedTime(a));
 }
 function ncard(g, i){
   const play = [["users", g.pl], ["clock", g.tm]].filter(r => r[1]);
@@ -1752,7 +1756,29 @@ const PAGE = 24;
 function makeBrowser(root, base, pid, opt = {}){
   const $ = sel => root.querySelector(sel);
   const page = document.getElementById("page-" + pid);
-  const st = { q:"", sort: opt.sort || "new", shown:0, sel:Object.fromEntries(FACETS.map(f=>[f.k,new Set()])) };
+  const st = { q:"", fresh:false, sort: opt.sort || "new", shown:0, sel:Object.fromEntries(FACETS.map(f=>[f.k,new Set()])) }; // fresh: 최근 일주일 게임만(홈의 '신작 모두 보기')
+
+  // 검색·필터를 주소에 적어 둠(#/archive?q=다이스&pl=2&sort=likes) → 뒤로 가기·새로고침·공유 때 그대로 열림
+  let saveTimer = 0;
+  function save(){
+    clearTimeout(saveTimer);
+    if (currentPage !== pid) return;
+    const p = new URLSearchParams();
+    if (st.q.trim()) p.set("q", st.q.trim());
+    if (st.fresh) p.set("new", "1");
+    FACETS.forEach(f=>st.sel[f.k].forEach(v=>p.append(f.k, v)));
+    if (st.sort !== (opt.sort || "new")) p.set("sort", st.sort);
+    const qs = p.toString(), h = "#/" + pid + (qs && "?" + qs);
+    if (h !== location.hash) history.replaceState(history.state, "", h);
+  }
+  function load(qs){
+    clearTimeout(saveTimer);
+    const p = new URLSearchParams(qs), sort = p.get("sort"), sel = $(".b-sort");
+    st.q = p.get("q") || ""; st.fresh = p.get("new") === "1";
+    FACETS.forEach(f=>{ st.sel[f.k] = new Set(p.getAll(f.k).filter(v=>f.opts.some(o=>o[0]===v))); });
+    st.sort = [...sel.options].some(o=>o.value===sort) ? sort : opt.sort || "new"; sel.value = st.sort;
+    render();
+  }
   const panel = $(".b-filters"), ff = $(".b-ff"), backdrop = page.querySelector(".b-backdrop");
 
   const openK = new Set(FACETS.filter(f=>f.open).map(f=>f.k));
@@ -1775,6 +1801,7 @@ function makeBrowser(root, base, pid, opt = {}){
   const passes = (g, skip) => {
     const q = st.q.trim().toLowerCase();
     if (q && ![g.t, g.en||"", g.a, g.tl||""].some(x=>x.toLowerCase().includes(q))) return false;
+    if (st.fresh && !isFresh(g)) return false;
     return FACETS.every(f => f.k===skip || !st.sel[f.k].size || [...st.sel[f.k]].some(v=>f.test(g,v)));
   };
   function list(){
@@ -1783,6 +1810,7 @@ function makeBrowser(root, base, pid, opt = {}){
     else if (st.sort === "year") l = [...l].sort((a,b)=>(b.year||0)-(a.year||0));
     else if (st.sort === "likes") l = [...l].sort((a,b)=>(b.lk||0)-(a.lk||0));
     else if (st.sort === "views") l = [...l].sort((a,b)=>(b.vw||0)-(a.vw||0));
+    else if (st.fresh && st.sort === "new") l = [...l].sort((a,b)=>publishedTime(b)-publishedTime(a)); // 홈 신작과 같은 순서
     return l;
   }
   let current = [];
@@ -1816,11 +1844,12 @@ function makeBrowser(root, base, pid, opt = {}){
     });
     const total = FACETS.reduce((a,f)=>a+st.sel[f.k].size,0);
     panel.querySelector(".f-sum").textContent = total ? L.selected(total) : L.noFilter();
-    panel.querySelector(".b-reset").disabled = !total && !st.q;
+    panel.querySelector(".b-reset").disabled = !total && !st.q && !st.fresh;
     panel.querySelector(".f-done").textContent = L.results(current.length);
     const ffn = ff.querySelector(".ff-n"); ffn.textContent = total; ffn.hidden = !total;
     const act = [];
     FACETS.forEach(f=>st.sel[f.k].forEach(v=>act.push([f.k, v, TG((f.opts.find(o=>o[0]===v)||[v,v])[1])])));
+    if (st.fresh) act.unshift(["new", "1", L.fresh()]);
     if (st.q) act.push(["q", st.q, L.q(st.q)]);
     const row = $(".b-active");
     row.innerHTML = act.map(([k,v,l])=>`<button data-k="${k}" data-v="${esc(v)}" aria-label="${esc(L.remove(l))}">${esc(l)}${ic("x")}</button>`).join("");
@@ -1828,10 +1857,10 @@ function makeBrowser(root, base, pid, opt = {}){
     if ($(".b-q").value !== st.q) $(".b-q").value = st.q;
     icons();
   }
-  function reset(){ st.q=""; FACETS.forEach(f=>st.sel[f.k].clear()); render(); }
+  function reset(){ st.q=""; st.fresh=false; FACETS.forEach(f=>st.sel[f.k].clear()); render(); save(); }
   panel.addEventListener("change", e=>{
     const inp = e.target.closest(".opt input"); if (!inp) return;
-    const k = inp.closest(".fsec").dataset.k; inp.checked ? st.sel[k].add(inp.value) : st.sel[k].delete(inp.value); render();
+    const k = inp.closest(".fsec").dataset.k; inp.checked ? st.sel[k].add(inp.value) : st.sel[k].delete(inp.value); render(); save();
   });
   panel.addEventListener("click", e=>{
     const h = e.target.closest(".fsec-h");
@@ -1843,21 +1872,28 @@ function makeBrowser(root, base, pid, opt = {}){
     if (!e.target.closest(".fsearch")) return;
     const q = e.target.value.trim().toLowerCase(); e.target.closest(".fsec-b").querySelectorAll(".opt").forEach(o=>o.hidden = q && !o.querySelector(".l").textContent.toLowerCase().includes(q));
   });
-  $(".b-q").addEventListener("input", e=>{ st.q=e.target.value; render(); });
+  // 글자를 치는 동안은 잠깐 모았다가, 입력칸을 벗어나면 바로 주소에 적음
+  $(".b-q").addEventListener("input", e=>{ st.q=e.target.value; render(); clearTimeout(saveTimer); saveTimer = setTimeout(save, 400); });
+  $(".b-q").addEventListener("change", save);
   $(".b-sort").value = st.sort;
-  $(".b-sort").addEventListener("change", e=>{ st.sort=e.target.value; render(); });
+  $(".b-sort").addEventListener("change", e=>{ st.sort=e.target.value; render(); save(); });
   $(".b-grid").addEventListener("click", e=>{ if(e.target.closest("[data-reset]")) reset(); });
-  $(".b-active").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; const {k,v}=b.dataset; if(k==="q") st.q=""; else st.sel[k].delete(v); render(); });
+  $(".b-active").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; const {k,v}=b.dataset; if(k==="q") st.q=""; else if(k==="new") st.fresh=false; else st.sel[k].delete(v); render(); save(); });
   function openSheet(){ panel.classList.add("open"); backdrop.hidden=false; ff.setAttribute("aria-expanded","true"); document.body.style.overflow="hidden"; }
   function closeSheet(){ panel.classList.remove("open"); backdrop.hidden=true; ff.setAttribute("aria-expanded","false"); document.body.style.overflow=""; }
   ff.addEventListener("click", openSheet); backdrop.addEventListener("click", closeSheet);
   // 무한 스크롤: 끝에 닿기 전(900px 앞)에 미리 다음 24개를 붙인다
   new IntersectionObserver(es=>{ if (es.some(e=>e.isIntersecting) && !page.hidden) appendMore(); }, { rootMargin:"0px 0px 900px 0px" }).observe($(".b-sentinel"));
   render();
-  return { search(q){ st.q=q; render(); }, close: closeSheet, relabel(){ build(); render(); }, setBase(b){ base = b; render(); } };
+  return { search(q){ st.q=q; render(); save(); }, load, close: closeSheet, relabel(){ build(); render(); }, setBase(b){ base = b; render(); } };
 }
-let archiveB = null, trB = null, pendingQ = "", pendingGame = "";
-[["navSearch","q"],["heroSearch","hq"]].forEach(([form, input]) => document.getElementById(form).addEventListener("submit", e=>{ e.preventDefault(); const q = document.getElementById(input).value; if (archiveB) archiveB.search(q); else pendingQ = q; location.hash = "#/archive"; }));
+let archiveB = null, trB = null, pendingGame = "";
+[["navSearch","q"],["heroSearch","hq"]].forEach(([form, input]) => document.getElementById(form).addEventListener("submit", e=>{
+  e.preventDefault();
+  const q = document.getElementById(input).value.trim();
+  if (archiveB && currentPage === "archive") archiveB.search(q); // 목록 화면에서는 고른 필터를 그대로 두고 검색어만 바꿈
+  else location.hash = "#/archive" + (q ? "?q=" + encodeURIComponent(q) : "");
+}));
 document.querySelectorAll(".b-grid").forEach(g => g.innerHTML = skeletons(6));
 
 async function loadData(){
@@ -1869,13 +1905,14 @@ async function loadData(){
   } catch (e) { console.error(e); LOAD_ERROR = true; }
   TR = GAMES.filter(g => g.tr);
   LOADED = true;
+  document.querySelectorAll(".toolbar").forEach(t => t.hidden = LOAD_ERROR); // 못 불러왔을 때 "0개의 게임"으로 보이지 않게
   if (!LOAD_ERROR){
     buildFacets();
     archiveB = makeBrowser(document.querySelector('[data-browser="all"]'), GAMES, "archive");
     trB = makeBrowser(document.querySelector('[data-browser="tr"]'), TR, "translated");
-    if (pendingQ) archiveB.search(pendingQ);
+    loadBrowser();
   } else {
-    document.querySelectorAll(".b-grid").forEach(g => g.innerHTML = `<p class="load-err">${L.loadErr()}</p>`);
+    document.querySelectorAll(".b-grid").forEach(g => g.innerHTML = loadErrHtml());
   }
   renderHomeGrids(); renderDeal(); renderCounts(); icons();
   if (currentPage === "my") renderMy();
@@ -1890,7 +1927,8 @@ document.addEventListener("click", async e => {
   document.querySelectorAll(".b-grid").forEach(g => g.innerHTML = skeletons(6));
   renderHomeGrids(); renderDeal();
   await loadData();
-  if (currentPage === "home") document.querySelector("#deal a, #deal button")?.focus({ preventScroll: true });
+  const area = { home: "#deal", my: "#page-my .wrap" }[currentPage] || `#page-${currentPage} .b-grid`;
+  document.querySelector(`${area} a, ${area} button`)?.focus({ preventScroll: true });
 });
 
 /* ---------- Submit: 실시간 카드 미리보기 (시안 A/B/C 공유 상태) ---------- */
@@ -1940,11 +1978,12 @@ function renderMy(){
   if (!st.authReady) return msg(`<p class="loadstate">${MY.wait()}</p>`);
   if (!st.signedIn) return msg(`<div class="my-empty"><b>${MY.loginT()}</b><span>${MY.loginP()}</span><button type="button" class="btn-brand" data-pc-login>${ic("log-in")}${MY.login()}</button></div>`);
   if (!LOADED || !st.favsReady) return msg(`<div class="ggrid">${skeletons(3)}</div>`);
+  if (LOAD_ERROR) return msg(loadErrHtml());
   const bySlug = new Map(GAMES.map(g => [g.slug, g]));
   const list = st.favs.slice().reverse().map(s => bySlug.get(s)).filter(Boolean); // 최근에 담은 순
   if (!list.length) return msg(`<div class="my-empty"><b>${MY.emptyT()}</b><span>${MY.emptyP()}</span><a class="btn-brand" href="#/archive">${MY.browse()}</a></div>`);
   box.hidden = true; box.innerHTML = ""; arch.hidden = false; search.hidden = false;
-  if (!myB) myB = makeBrowser(document.querySelector('[data-browser="my"]'), list, "my", { sort: "saved" });
+  if (!myB){ myB = makeBrowser(document.querySelector('[data-browser="my"]'), list, "my", { sort: "saved" }); loadBrowser(); }
   else myB.setBase(list);
 }
 ["pnp:auth","pnp:favs","pnp:ready"].forEach(ev => window.addEventListener(ev, () => { if (currentPage === "my") renderMy(); }));
@@ -1965,8 +2004,11 @@ function goGame(id){
   const g = GAMES.find(x => x.id === id || x.slug === id);
   location.replace(g ? href(g) : "#/archive");
 }
+const hashQuery = () => location.hash.split("?").slice(1).join("?");
+// 지금 보고 있는 목록에 주소의 검색·필터를 되살림
+function loadBrowser(){ const b = { archive: archiveB, translated: trB, my: myB }[currentPage]; if (b) b.load(hashQuery()); }
 function route(){
-  const raw = (location.hash || "#/home").replace(/^#\/?/, "");
+  const raw = (location.hash || "#/home").replace(/^#\/?/, "").split("?")[0];
   if (raw.startsWith("game/")) { goGame(decodeURIComponent(raw.split("/")[1] || "")); return; }
   const page = PAGES.includes(raw) ? raw : "home";
   currentPage = page;
@@ -1977,6 +2019,7 @@ function route(){
   if (page === "my") renderMy();
   if (page === "settings") renderSettingsPage();
   if (archiveB) archiveB.close(); if (trB) trB.close(); if (myB) myB.close();
+  loadBrowser();
   setDocMeta(page);
   window.scrollTo(0, 0);
   trackPageview();
@@ -1985,6 +2028,12 @@ window.addEventListener("hashchange", route);
 // 주소의 #은 화면 전환에 쓰므로 건너뛰기 링크는 직접 초점만 옮김
 document.getElementById("skipLink").addEventListener("click", e => { e.preventDefault(); document.getElementById("main").focus(); });
 document.getElementById("menuBtn").addEventListener("click", () => { const mm = document.getElementById("mobileMenu"); const open = mm.hidden; mm.hidden = !open; document.getElementById("menuBtn").setAttribute("aria-expanded", String(open)); });
+
+document.addEventListener("keydown", e => {
+  const mm = document.getElementById("mobileMenu"), btn = document.getElementById("menuBtn");
+  if (e.key !== "Escape" || mm.hidden) return;
+  mm.hidden = true; btn.setAttribute("aria-expanded","false"); btn.focus();
+});
 
 /* 폰 상단 메뉴 접기: 내려가면 한 줄, 올라오거나 맨 위·메뉴가 열려 있으면 두 줄 */
 const nav = document.querySelector(".nav");
@@ -2007,6 +2056,7 @@ function setLang(l){
   if (["나의 첫 PnP","My First PnP"].includes(tIn.value)) tIn.value = L.pvDefault();
   document.querySelectorAll("[data-pv] [data-k]").forEach(inp => pv[inp.dataset.k] = inp.value);
   renderHomeGrids(); renderDeal(); renderCounts(); if (archiveB) archiveB.relabel(); if (trB) trB.relabel(); if (myB) myB.relabel(); renderPreview();
+  if (LOAD_ERROR) document.querySelectorAll(".b-grid").forEach(g => g.innerHTML = loadErrHtml());
   setDocMeta(currentPage);
   if (currentPage === "my") renderMy();
   icons();

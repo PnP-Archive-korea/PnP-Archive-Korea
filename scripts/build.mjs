@@ -561,6 +561,10 @@ const NAV_JS = `/* 상단 메뉴 동작 — 모바일 메뉴 열기, 검색(아�
   btn.addEventListener("click", function(){
     var open = mm.hidden; mm.hidden = !open; btn.setAttribute("aria-expanded", String(open));
   });
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Escape" || mm.hidden) return;
+    mm.hidden = true; btn.setAttribute("aria-expanded", "false"); btn.focus();
+  });
 
   /* 폰 상단 메뉴 접기: 내려가면 한 줄, 올라오거나 맨 위·메뉴가 열려 있으면 두 줄 */
   var nav = document.querySelector(".nav"), lastY = 0;
@@ -617,7 +621,7 @@ function siteHeaderHtml(g) {
       <a class="btn-insta" href="${INSTAGRAM_URL}" target="_blank" rel="noopener" data-insta="nav">${ICON.instagram}<span${enAttr("Instagram")}>인스타그램</span></a>
       <span data-acct hidden></span>
       <a class="btn-brand" href="/#/submit"${enAttr("Submit a Game")}>게임 등록하기</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">${ICON.menu}</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴">${ICON.menu}</button>
     </div>
   </div>
   <div class="nav-wrap mobile-menu" id="mobileMenu" hidden>
