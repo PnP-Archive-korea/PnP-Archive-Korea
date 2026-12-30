@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T07:41:16.928Z",
+  "generatedAt": "2026-12-30T15:51:21.841Z",
   "count": 282,
   "facets": {
     "playtime": [
@@ -162,7 +162,7 @@
       "likes": 2,
       "views": 10,
       "clicks": {
-        "download": 1,
+        "download": 2,
         "info": 2
       }
     },
@@ -627,9 +627,9 @@
       "updatedAt": "2026-12-14T01:47:00.000Z",
       "publishedAt": "2026-12-14T01:48:57.078Z",
       "likes": 1,
-      "views": 5,
+      "views": 6,
       "clicks": {
-        "play": 2
+        "play": 3
       }
     },
     {
@@ -864,10 +864,10 @@
       "updatedAt": "2026-12-11T04:11:00.000Z",
       "publishedAt": "2026-12-08T02:23:51.935Z",
       "likes": 1,
-      "views": 7,
+      "views": 8,
       "clicks": {
         "download": 2,
-        "info": 2
+        "info": 3
       }
     },
     {
@@ -966,7 +966,7 @@
       "views": 6,
       "clicks": {
         "download": 7,
-        "play": 7,
+        "play": 8,
         "info": 4
       }
     },
@@ -1601,7 +1601,7 @@
       "updatedAt": "2026-10-31T00:36:00.000Z",
       "publishedAt": "2026-10-31T00:38:05.861Z",
       "likes": 0,
-      "views": 2,
+      "views": 3,
       "clicks": {
         "info": 7
       }
@@ -1646,7 +1646,7 @@
       "updatedAt": "2026-10-31T00:36:00.000Z",
       "publishedAt": "2026-10-31T00:38:05.861Z",
       "likes": 1,
-      "views": 2,
+      "views": 3,
       "clicks": {
         "info": 6
       }
@@ -1793,9 +1793,9 @@
       "updatedAt": "2026-10-31T00:36:00.000Z",
       "publishedAt": "2026-10-31T00:38:05.861Z",
       "likes": 1,
-      "views": 4,
+      "views": 5,
       "clicks": {
-        "info": 14
+        "info": 15
       }
     },
     {
@@ -2263,7 +2263,7 @@
       "updatedAt": "2026-11-05T00:30:00.000Z",
       "publishedAt": "2026-10-22T01:19:28.245Z",
       "likes": 1,
-      "views": 3,
+      "views": 4,
       "clicks": {
         "download": 42,
         "info": 3
@@ -2418,7 +2418,7 @@
       "updatedAt": "2026-11-05T00:31:00.000Z",
       "publishedAt": "2026-10-14T23:38:32.204Z",
       "likes": 1,
-      "views": 5,
+      "views": 6,
       "clicks": {
         "download": 14,
         "info": 5
@@ -8328,7 +8328,7 @@
       "updatedAt": "2026-10-17T23:54:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 1,
+      "views": 2,
       "clicks": {
         "download": 1
       }
@@ -8788,7 +8788,7 @@
       "updatedAt": "2026-10-12T04:18:00.000Z",
       "publishedAt": "2026-08-12T01:58:00.000Z",
       "likes": 0,
-      "views": 3,
+      "views": 4,
       "clicks": {
         "download": 1
       }
@@ -9596,7 +9596,7 @@
       "updatedAt": "2026-10-12T04:17:00.000Z",
       "publishedAt": "2026-08-12T01:53:00.000Z",
       "likes": 0,
-      "views": 0,
+      "views": 1,
       "clicks": {
         "download": 3
       }
@@ -13226,7 +13226,7 @@
       "likes": 1,
       "views": 0,
       "clicks": {
-        "download": 8
+        "download": 9
       }
     },
     {
