@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T02:15:40.287Z",
-  "count": 282,
+  "generatedAt": "2026-12-31T02:30:13.724Z",
+  "count": 283,
   "facets": {
     "playtime": [
       "120분 이상",
@@ -115,6 +115,52 @@
     ]
   },
   "games": [
+    {
+      "id": "447aa7a1591181fb9538db2715734d88",
+      "slug": "pass-the-dice-447aa7",
+      "ko": "패스 더 다이스",
+      "en": "Pass the Dice",
+      "author": "Szabolcs Kukucska",
+      "desc": "빠르게 주사위를 굴려 승점을 모으는 게임.",
+      "players": "2-4명",
+      "playersMin": 2,
+      "playersMax": 4,
+      "playtime": "30~60분",
+      "age": "8세 이상",
+      "mech": [
+        "주사위 관리",
+        "주사위 굴림",
+        "세트 수집",
+        "푸시 유어 럭"
+      ],
+      "theme": [
+        "추상"
+      ],
+      "price": "무료",
+      "year": 2025,
+      "lang": [
+        "한국어",
+        "영어"
+      ],
+      "url": "https://www.dropbox.com/scl/fo/eplnxvlrn0x2zguham4fg/APeSxQV5cwMrGEoIFouzP-o?rlkey=bo2lysi7pgwc9iayx7k27n67s&st=lj2chsbx&dl=0",
+      "infoUrl": "https://boardgamegeek.com/thread/3493787",
+      "playUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=3461399811",
+      "origin": "해외 번역",
+      "translator": "정성훈",
+      "components": [
+        "주사위"
+      ],
+      "thumb": "/assets/thumbs/pass-the-dice-447aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/pass-the-dice-447aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/pass-the-dice-447aa7-raw.webp",
+      "grad": "linear-gradient(135deg,#7A5C3E,#A8845C)",
+      "icon": "🔷",
+      "createdAt": "2026-12-31T00:49:00.000Z",
+      "updatedAt": "2026-12-31T02:29:00.000Z",
+      "publishedAt": "2026-12-31T02:30:08.288Z",
+      "likes": 0,
+      "views": 0
+    },
     {
       "id": "444aa7a1591181868d4bf764f4fa30ef",
       "slug": "sliminal-pursuit-444aa7",
