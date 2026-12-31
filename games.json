@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T02:30:13.724Z",
+  "generatedAt": "2026-12-31T04:56:00.166Z",
   "count": 283,
   "facets": {
     "playtime": [
@@ -142,7 +142,7 @@
         "한국어",
         "영어"
       ],
-      "url": "https://www.dropbox.com/scl/fo/eplnxvlrn0x2zguham4fg/APeSxQV5cwMrGEoIFouzP-o?rlkey=bo2lysi7pgwc9iayx7k27n67s&st=lj2chsbx&dl=0",
+      "url": "https://www.dropbox.com/scl/fo/eplnxvlrn0x2zguham4fg/APeSxQV5cwMrGEoIFouzP-o?rlkey=bo2lysi7pgwc9iayx7k27n67s&st=7wn6s7ak&dl=0",
       "infoUrl": "https://boardgamegeek.com/thread/3493787",
       "playUrl": "https://steamcommunity.com/sharedfiles/filedetails/?id=3461399811",
       "origin": "해외 번역",
@@ -156,10 +156,10 @@
       "grad": "linear-gradient(135deg,#7A5C3E,#A8845C)",
       "icon": "🔷",
       "createdAt": "2026-12-31T00:49:00.000Z",
-      "updatedAt": "2026-12-31T02:29:00.000Z",
+      "updatedAt": "2026-12-31T04:55:00.000Z",
       "publishedAt": "2026-12-31T02:30:08.288Z",
-      "likes": 0,
-      "views": 0
+      "likes": 1,
+      "views": 1
     },
     {
       "id": "444aa7a1591181868d4bf764f4fa30ef",
@@ -346,7 +346,7 @@
       "updatedAt": "2026-12-23T02:48:00.000Z",
       "publishedAt": "2026-12-23T02:32:18.444Z",
       "likes": 2,
-      "views": 17,
+      "views": 18,
       "clicks": {
         "info": 1
       }
@@ -1545,7 +1545,7 @@
       "likes": 2,
       "views": 2,
       "clicks": {
-        "download": 6,
+        "download": 7,
         "play": 7,
         "info": 3
       }
@@ -1596,7 +1596,7 @@
       "likes": 1,
       "views": 7,
       "clicks": {
-        "download": 8,
+        "download": 9,
         "play": 4,
         "info": 3
       }
@@ -1943,7 +1943,7 @@
       "likes": 1,
       "views": 6,
       "clicks": {
-        "info": 13
+        "info": 15
       }
     },
     {
@@ -3893,7 +3893,7 @@
       "likes": 0,
       "views": 3,
       "clicks": {
-        "download": 30,
+        "download": 31,
         "info": 5
       }
     },
@@ -5333,7 +5333,7 @@
       "likes": 0,
       "views": 4,
       "clicks": {
-        "download": 15
+        "download": 16
       }
     },
     {
