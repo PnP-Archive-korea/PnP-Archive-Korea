@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2027-01-01T22:35:14.841Z",
-  "count": 283,
+  "generatedAt": "2027-01-02T01:12:57.500Z",
+  "count": 286,
   "facets": {
     "playtime": [
       "120분 이상",
@@ -115,6 +115,139 @@
     ]
   },
   "games": [
+    {
+      "id": "449aa7a15911810ea5d4eddef571e4db",
+      "slug": "the-warlord-449aa7",
+      "ko": "The Warlord",
+      "en": "The Warlord",
+      "author": "포켓몬트레이너노아가승부를걸어왔",
+      "desc": "고블린이 되어 플레이하는 1인용 던전 크롤러 보드게임. 일곱 고블린 가운데 다섯을 골라, 드워프 왕이 되찾아 간 아흐트베르크 산성의 다섯 맵을 차례로 헤쳐 나갑니다. 주사위 없이 적을 가시로 끌고 구덩이로 밀어 싸우며, 대장이 갇히면 패배합니다.",
+      "players": "1명",
+      "playersMin": 1,
+      "playersMax": 1,
+      "playtime": "",
+      "age": "",
+      "mech": [
+        "솔로/솔로테어 게임",
+        "그리드 이동",
+        "탐험"
+      ],
+      "theme": [
+        "판타지",
+        "모험/탐험",
+        "전쟁/전투"
+      ],
+      "price": "무료",
+      "year": 2026,
+      "lang": [
+        "한국어"
+      ],
+      "url": "",
+      "infoUrl": "https://arca.live/b/boardgame/193783085",
+      "playUrl": "https://dhpark2510.github.io/The-Warlord/",
+      "origin": "국내 창작",
+      "translator": "",
+      "components": [],
+      "thumb": "/assets/thumbs/the-warlord-449aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/the-warlord-449aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/the-warlord-449aa7-raw.webp",
+      "grad": "linear-gradient(135deg,#E0A83C,#F3D08A)",
+      "icon": "🏰",
+      "createdAt": "2027-01-02T00:54:00.000Z",
+      "updatedAt": "2027-01-02T01:08:00.000Z",
+      "publishedAt": "2027-01-02T01:12:50.851Z",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "449aa7a159118150b2bafd69cd467ab5",
+      "slug": "ides-eve-449aa7",
+      "ko": "이데스 전야",
+      "en": "Ides Eve",
+      "author": "theancientcut",
+      "desc": "진행자 없이 즐기는 4인용 역사 머더 미스터리 무료 체험판. 카이사르 암살 전날 밤, 서재에서 숨진 서기 펠릭스의 사건을 두고 브루투스·카시우스·칼푸르니아·안토니우스 중 한 명을 맡아 연기하며, 공개된 단서로 범인을 밝혀냅니다.",
+      "players": "4명",
+      "playersMin": 4,
+      "playersMax": 4,
+      "playtime": "30~60분",
+      "age": "",
+      "mech": [
+        "추리",
+        "롤플레잉"
+      ],
+      "theme": [
+        "역사"
+      ],
+      "price": "무료",
+      "year": 2026,
+      "lang": [
+        "한국어"
+      ],
+      "url": "",
+      "infoUrl": "https://theancientcut.itch.io/ides-eve",
+      "playUrl": "",
+      "origin": "국내 창작",
+      "translator": "",
+      "components": [],
+      "thumb": "/assets/thumbs/ides-eve-449aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/ides-eve-449aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/ides-eve-449aa7-raw.webp",
+      "grad": "linear-gradient(135deg,#4C7A3F,#8FB77F)",
+      "icon": "🏯",
+      "createdAt": "2027-01-02T00:54:00.000Z",
+      "updatedAt": "2027-01-02T01:08:00.000Z",
+      "publishedAt": "2027-01-02T01:12:50.851Z",
+      "likes": 0,
+      "views": 0
+    },
+    {
+      "id": "449aa7a1591181de9551f6fb41cf72a7",
+      "slug": "twilight-of-the-idea-449aa7",
+      "ko": "이데아의 황혼",
+      "en": "Twilight of the Idea",
+      "author": "기보보기기 (Kibobokiki)",
+      "desc": "22세기의 세계는 연방과 제국, 두 개의 거대한 그림자로 찢어져 기계와 생체 병기들의 끝없는 대리전만이 이어지고 있습니다.\n당신은 영웅이 아닙니다. 이곳에서 살아남으려면 무엇이든 해야 합니다.",
+      "players": "3-5명",
+      "playersMin": 3,
+      "playersMax": 5,
+      "playtime": "",
+      "age": "18세 이상",
+      "mech": [
+        "롤플레잉",
+        "주사위 굴림",
+        "액션 포인트",
+        "그리드 이동"
+      ],
+      "theme": [
+        "SF",
+        "공포"
+      ],
+      "price": "무료",
+      "year": 2026,
+      "lang": [
+        "한국어",
+        "영어"
+      ],
+      "url": "",
+      "infoUrl": "https://www.postype.com/@proj-ti26/post/23803667",
+      "playUrl": "",
+      "origin": "국내 창작",
+      "translator": "",
+      "components": [
+        "주사위",
+        "필기구"
+      ],
+      "thumb": "/assets/thumbs/twilight-of-the-idea-449aa7-grid.webp",
+      "thumbLarge": "/assets/thumbs/twilight-of-the-idea-449aa7-detail.webp",
+      "thumbRaw": "/assets/thumbs/twilight-of-the-idea-449aa7-raw.webp",
+      "grad": "linear-gradient(135deg,#C4593A,#E0A83C)",
+      "icon": "🛰️",
+      "createdAt": "2027-01-02T00:54:00.000Z",
+      "updatedAt": "2027-01-02T01:08:00.000Z",
+      "publishedAt": "2027-01-02T01:12:50.851Z",
+      "likes": 0,
+      "views": 0
+    },
     {
       "id": "447aa7a1591181fb9538db2715734d88",
       "slug": "pass-the-dice-447aa7",
